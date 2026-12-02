@@ -1,0 +1,2699 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]> <html class="ie8"> <![endif]-->
+<!--[if IE 9]> <html class="ie9"> <![endif]-->
+<!--[if gt IE 9]><!-->
+<html>
+<!--<![endif]-->
+
+<head>
+  <meta charset="utf-8">
+  <meta content="IE=edge" http-equiv="X-UA-Compatible">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  
+  
+  
+  <title>Using OpenShift compliance - Managing compliance | Operating | Red Hat Advanced Cluster Security for Kubernetes Branch Build</title>
+  <link href="https://assets.openshift.net/content/subdomain.css" rel="stylesheet" type="text/css"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/search.css" rel="stylesheet" media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/autumn.css" rel="stylesheet"  media="screen"/>
+  <link href="https://assets.openshift.net/content/subdomain/touch-icon-precomposed.png" rel="apple-touch-icon-precomposed" type="image/png"/>
+  <link href="https://assets.openshift.net/content/subdomain/favicon32x32.png" rel="shortcut icon" type="text/css"/>
+  <link href="https://assets.openshift.net/content/osh-nav-footer.css" rel="stylesheet" type="text/css" media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/docs.css" rel="stylesheet"  media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/print.css" rel="stylesheet" type="text/css" media="print"/>
+  <!--[if IE]><link rel="shortcut icon" href="https://assets.openshift.net/content/subdomain/favicon.ico"><![endif]-->
+  <!-- or, set /favicon.ico for IE10 win -->
+  <meta content="OpenShift" name="application-name">
+  <meta content="#000000" name="msapplication-TileColor">
+  <meta content="https://assets.openshift.net/content/subdomain/touch-icon-precomposed.png" name="msapplication-TileImage">
+
+  <!-- Adobe DTM -->
+  <script src="//www.redhat.com/dtm.js" type="text/javascript"></script>
+  <!-- End Adobe DTM -->
+
+  <script id="trustarc" src="https://static.redhat.com/libs/redhat/marketing/latest/trustarc/trustarc.js"></script>
+
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined"
+        rel="stylesheet">
+
+</head>
+
+<body onload="selectVersion('Branch Build');">
+  <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-PMDVKG"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<nav id="main">
+  <div class="container">
+    <div class="row">
+      <div class="navbar navbar-default navbar-openshift" role="navigation">
+        <div class="navbar-header">
+            <a href="#nav-main" class="dropdown-toggle navbar-menu-toggle hidden visible-xs" data-toggle="collapse">
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+            </a>
+          <a class="navbar-brand" href="/"></a>
+        </div>
+        <div id="nav-main" class="navbar-collapse collapse">
+          <ul class="nav navbar-nav">
+            <li id="products" class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="true">
+                Products <span class="fa fa-angle-down"></span>
+              </a>
+              <div class="dropdown-menu">
+                <div class="row flex-column flex-md-row">
+                  <div class="col-xs-12 col-sm-3">
+                    <h3>Overview</h3>
+                    <ul class="nav flex-column">
+                      <li><a target="_blank" href="https://www.openshift.com/products/features/">Features</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/products/pricing/">Pricing</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-xs-12 col-sm-9">
+                    <h3>Featured Products</h3>
+                    <ul class="nav">
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/container-platform/">Red Hat OpenShift Container&nbsp;Platform</a>
+                        <p class="d-none d-md-block">Build, deploy and manage your applications across cloud- and on-premise infrastructure</p>
+                      </li>
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/dedicated/">Red Hat OpenShift Dedicated</a>
+                        <p class="d-none d-md-block">Single-tenant, high-availability Kubernetes clusters in the public cloud</p>
+                      </li>
+
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/online/">Red Hat OpenShift Online</a>
+                        <p class="d-none d-md-block">The fastest way for developers to build, host and scale applications in the public cloud</p>
+                      </li>
+
+                      <li class="nav-item">
+                        <a target="_blank" href="https://www.openshift.com/products/">All products <span class="fa fa-angle-right"></span></a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li id="learn" class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Learn <span class="fa fa-angle-down"></span>
+              </a>
+              <div class="dropdown-menu">
+                <div class="row flex-md-nowrap">
+                  <div class="col-xs-12 col-sm-6">
+                    <h3>Learn</h3>
+                    <ul class="nav">
+                      <li><a target="_blank" href="https://www.openshift.com/learn/what-is-openshift/">What is OpenShift</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/get-started/">Get started</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/partners/">Partners</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/success-stories/">Customer success stories</a></li>
+                      <li><a target="_blank" href="https://blog.openshift.com">Blog</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/resources/">Resources</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-xs-12 col-sm-6">
+                    <h3>Technology Topics</h3>
+                    <ul class="nav">
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/knative/">Knative</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/security/">Security</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/kubernetes/">Kubernetes</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/service-brokers/">Service Brokers</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Community <span class="fa fa-angle-down"></span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a target="_blank" href="https://commons.openshift.org">OpenShift Commons</a></li>
+                <li><a target="_blank" href="https://www.okd.io">Open Source (OKD)</a></li>
+                <li><a target="_blank" href="https://www.openshift.com/community/programs/startups/">Startups</a></li>
+                <li><a target="_blank" href="https://www.openshift.com/community/programs/grants/">Grants</a></li>
+              </ul>
+            </li>
+
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Support <span class="fa fa-angle-down"></span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a target="_blank" href="https://help.openshift.com">Help Center</a></li>
+                <li><a href="https://docs.openshift.com">OpenShift Docs</a></li>
+              </ul>
+            </li>
+
+            <li><a target="_blank" class="nav-sign-up" href="https://www.openshift.com/trial/">Free Trial</a></li>
+
+            <li><a target="_blank" href="https://manage.openshift.com" class="nav-sign-in">Log In <span class="fa fa-angle-right"></span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+  
+  <div class="container">
+    <button id="hc-open-btn" class="open-btn-sm" onclick="openNav()" aria-label="Open"><span class="fa fa-bars" /></button>
+    <ol class="breadcrumb hide-for-print">
+      
+
+      
+
+      
+
+      
+
+      
+        <span>
+          <div class="alert alert-info" role="primary" id="support-info">
+            <strong>Starting on March 12, 2025, OpenShift docs will only be available at <a href="https://docs.redhat.com/en/" style="color: #0C5460 !important" class="link-primary">docs.redhat.com</a>. From that time on, docs.openshift.com links will automatically redirect to their locations on docs.redhat.com.
+            </strong>
+          </div>
+        </span>
+      
+
+      
+
+      
+
+      
+      
+
+      
+
+      
+
+
+      
+
+      
+
+
+      
+
+      
+
+      <li class="sitename">
+        <a href="/">
+          Documentation</a>
+      </li>
+      <li class="hidden-xs active">
+        
+            <a href="https://docs.openshift.com/acs/Branch Build/welcome/index.html">
+              Red Hat Advanced Cluster Security for Kubernetes
+            </a>
+            <select id="version-selector" onchange="versionSelector(this);">
+              <option value="4.6">4.6</option>
+              <option value="4.5">4.5</option>
+              <option value="4.4">4.4</option>
+              <option value="4.3">4.3</option>
+              <option value="4.2">4.2</option>
+              <option value="4.1">4.1</option>
+              <option value="4.0">4.0</option>
+              <option value="3.74">3.74</option>
+              <option value="3.73">3.73</option>
+              <option value="3.72">3.72</option>
+              <option value="3.71">3.71</option>
+              <option value="3.70">3.70</option>
+              <option value="3.69">3.69</option>
+              <option value="3.68">3.68</option>
+              <option value="3.67">3.67</option>
+              <option value="3.66">3.66</option>
+              <option value="3.65">3.65</option>
+            </select>
+        
+      </li>
+      <li class="hidden-xs active">
+        <a href="../../operating/view-dashboard.html">Operating</a>
+      </li>
+      <li class="hidden-xs active"><a href="../../operating/manage-compliance/compliance-feature-overview.html">Managing compliance</a></li>
+      
+      <li class="hidden-xs active">
+        Using OpenShift compliance
+      </li>
+      
+        <span text-align="right" style="float: right !important">
+          <a href="https://github.com/openshift/openshift-docs/commits/rhacs-docs-Branch Build/operating/manage-compliance/using-openshift-compliance.adoc">
+            <span class="material-icons-outlined" title="Page history">history
+            </span>
+          </a>
+          
+            <a href="https://issues.redhat.com/secure/CreateIssueDetails!init.jspa?pid=12331224&issuetype=1&components=12366876&priority=4&summary=[rhacs-docs-Branch Build]+Issue+in+file+operating/manage-compliance/using-openshift-compliance.adoc">
+              <span class="material-icons-outlined" title="Open an issue">bug_report
+              </span>
+            </a>
+            <a href="javascript: void(0);" onclick="window.print()">
+              <span class="material-icons-outlined" title="Print page (Save as PDF)">picture_as_pdf</span>
+            </a>
+          
+        </span>
+      
+    </ol>
+    <div class="row row-offcanvas row-offcanvas-left">
+      <div class="col-xs-8 col-sm-3 col-md-3 sidebar sidebar-offcanvas hide-for-print">
+        <div class="row-fluid">
+          <div id="btn-close">
+            <button id="hc-close-btn" onclick="closeNav()" class="close-btn-sm" aria-label="close"><span class="fa fa-times" /></button>
+          </div>
+          <div id="hc-search">
+            <input id="hc-search-input" type="text" aria-label="search">
+            <button id="hc-search-btn" aria-label="search"><span class="fa fa-search" /></button>
+          </div>
+        </div>
+        <ul class="nav nav-sidebar">
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup0"><span id="tgSpan0" class="fa fa-angle-right"></span>About</a>
+      <ul id="topicGroup0" class="collapse  list-unstyled">
+            <li><a class="" href="../../welcome/index.html">Welcome</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup1"><span id="tgSpan1" class="fa fa-angle-right"></span>Release notes</a>
+      <ul id="topicGroup1" class="collapse  list-unstyled">
+            <li><a class="" href="../../release_notes/50-release-notes.html">Red Hat Advanced Cluster Security for Kubernetes 5.0</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup2"><span id="tgSpan2" class="fa fa-angle-right"></span>RHACS Cloud Service</a>
+      <ul id="topicGroup2" class="collapse  list-unstyled">
+            <li><a class="" href="../../cloud_service/rhacs-cloud-service-service-description.html">Service description</a></li>
+            <li><a class="" href="../../cloud_service/acs-cloud-responsibility-matrix.html">Overview of responsibilities for RHACS Cloud Service</a></li>
+            <li><a class="" href="../../cloud_service/acscs-architecture.html">RHACS Cloud Service architecture</a></li>
+            <li><a class="" href="../../cloud_service/getting-started-rhacs-cloud-ocp.html">Getting started with RHACS Cloud Service</a></li>
+            <li><a class="" href="../../cloud_service/acscs-default-requirements.html">Default resource requirements for RHACS Cloud Service</a></li>
+            <li><a class="" href="../../cloud_service/acscs-recommended-requirements.html">Recommended resource requirements for RHACS Cloud Service</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-2-6"><span id="sgSpan-2-6" class="fa fa-caret-right"></span>&nbsp;Setting up RHACS Cloud Service with Red Hat OpenShift secured clusters</a>
+              <ul id="topicSubGroup-2-6" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../cloud_service/installing_cloud_ocp/cloud-create-instance-ocp.html">Creating a RHACS Cloud Service instance on Red Hat Cloud</a></li>
+                  <li><a class="" href="../../cloud_service/installing_cloud_ocp/cloud-ocp-create-project.html">Creating a project on your Red Hat OpenShift secured cluster</a></li>
+                  <li><a class="" href="../../cloud_service/installing_cloud_ocp/init-bundle-cloud-ocp-generate.html">Generating a cluster registration secret or init bundle for secured clusters</a></li>
+                  <li><a class="" href="../../cloud_service/installing_cloud_ocp/init-bundle-cloud-ocp-apply.html">Applying a cluster registration secret or init bundle for secured clusters</a></li>
+                  <li><a class="" href="../../cloud_service/installing_cloud_ocp/cloud-install-operator.html">Installing the RHACS Operator for RHACS Cloud Service</a></li>
+                  <li><a class="" href="../../cloud_service/installing_cloud_ocp/install-secured-cluster-cloud-ocp.html">Installing secured cluster services from RHACS Cloud Service</a></li>
+                  <li><a class="" href="../../cloud_service/installing_cloud_ocp/configuring-the-proxy-for-secured-cluster-services-in-rhacs-cloud-service.html">Configuring the proxy for secured cluster services in RHACS Cloud Service</a></li>
+                  <li><a class="" href="../../cloud_service/installing_cloud_ocp/verify-installation-cloud-ocp.html">Verifying installation of secured clusters</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-2-7"><span id="sgSpan-2-7" class="fa fa-caret-right"></span>&nbsp;Setting up RHACS Cloud Service with Kubernetes secured clusters</a>
+              <ul id="topicSubGroup-2-7" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../cloud_service/installing_cloud_other/cloud-create-instance-other.html">Creating a RHACS Cloud Service instance for Kubernetes clusters</a></li>
+                  <li><a class="" href="../../cloud_service/installing_cloud_other/init-bundle-cloud-other-generate.html">Generating a cluster registration secret or init bundle for Kubernetes secured clusters</a></li>
+                  <li><a class="" href="../../cloud_service/installing_cloud_other/init-bundle-cloud-other-apply.html">Applying a cluster registration secret or init bundle for Kubernetes secured clusters</a></li>
+                  <li><a class="" href="../../cloud_service/installing_cloud_other/install-secured-cluster-cloud-other.html">Installing secured cluster services from RHACS Cloud Service on Kubernetes clusters</a></li>
+                  <li><a class="" href="../../cloud_service/installing_cloud_other/verify-installation-cloud-other.html">Verifying installation of secured clusters</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-2-8"><span id="sgSpan-2-8" class="fa fa-caret-right"></span>&nbsp;Upgrading RHACS Cloud Service</a>
+              <ul id="topicSubGroup-2-8" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../cloud_service/upgrading-cloud/upgrade-cloudsvc-operator.html">Upgrading secured clusters in RHACS Cloud Service by using the Operator</a></li>
+                  <li><a class="" href="../../cloud_service/upgrading-cloud/upgrade-cloudsvc-helm.html">Upgrading secured clusters in RHACS Cloud Service by using Helm charts</a></li>
+                  <li><a class="" href="../../cloud_service/upgrading-cloud/upgrade-cloudsvc-roxctl.html">Upgrading secured clusters in RHACS Cloud Service by using the roxctl CLI</a></li>              </ul>
+            </li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup3"><span id="tgSpan3" class="fa fa-angle-right"></span>Architecture</a>
+      <ul id="topicGroup3" class="collapse  list-unstyled">
+            <li><a class="" href="../../architecture/acs-architecture.html">RHACS architecture</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup4"><span id="tgSpan4" class="fa fa-angle-right"></span>Installing</a>
+      <ul id="topicGroup4" class="collapse  list-unstyled">
+            <li><a class="" href="../../installing/acs-high-level-overview.html">High-level RHACS installation overview</a></li>
+            <li><a class="" href="../../installing/acs-default-requirements.html">Default resource requirements for RHACS</a></li>
+            <li><a class="" href="../../installing/acs-recommended-requirements.html">Recommended resource requirements for RHACS</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-4-3"><span id="sgSpan-4-3" class="fa fa-caret-right"></span>&nbsp;Installing RHACS on Red Hat OpenShift</a>
+              <ul id="topicSubGroup-4-3" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../installing/installing_ocp/install-central-ocp.html">Installing Central services for RHACS on Red Hat OpenShift</a></li>
+                  <li><a class="" href="../../installing/installing_ocp/install-central-config-options-ocp.html">Configuring Central configuration options for RHACS using the Operator</a></li>
+                  <li><a class="" href="../../installing/installing_ocp/init-bundle-ocp.html">Generating and applying a cluster registration secret or init bundle for RHACS on Red Hat OpenShift</a></li>
+                  <li><a class="" href="../../installing/installing_ocp/install-secured-cluster-ocp.html">Installing Secured Cluster services for RHACS on Red Hat OpenShift</a></li>
+                  <li><a class="" href="../../installing/installing_ocp/install-secured-cluster-config-options-ocp.html">Configuring Secured Cluster services options for RHACS using the Operator</a></li>
+                  <li><a class="" href="../../installing/installing_ocp/verify-installation-rhacs-ocp.html">Verifying installation of RHACS on Red Hat OpenShift</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-4-4"><span id="sgSpan-4-4" class="fa fa-caret-right"></span>&nbsp;Installing RHACS on other platforms</a>
+              <ul id="topicSubGroup-4-4" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../installing/installing_other/install-rhacs-other.html">High-level overview of installing RHACS on other platforms</a></li>
+                  <li><a class="" href="../../installing/installing_other/install-central-other.html">Installing Central services for RHACS on other platforms</a></li>
+                  <li><a class="" href="../../installing/installing_other/init-bundle-other.html">Generating and applying a cluster registration secret or init bundle for RHACS on other platforms</a></li>
+                  <li><a class="" href="../../installing/installing_other/install-secured-cluster-other.html">Installing Secured Cluster services for RHACS on other platforms</a></li>
+                  <li><a class="" href="../../installing/installing_other/verify-installation-rhacs-other.html">Verifying installation of RHACS on other platforms</a></li>              </ul>
+            </li>
+            <li><a class="" href="../../installing/uninstall-acs.html">Uninstalling Red Hat Advanced Cluster Security for Kubernetes</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup5"><span id="tgSpan5" class="fa fa-angle-right"></span>Configuring</a>
+      <ul id="topicGroup5" class="collapse  list-unstyled">
+            <li><a class="" href="../../configuration/add-custom-certificates.html">Adding custom certificates</a></li>
+            <li><a class="" href="../../configuration/add-trusted-ca.html">Adding trusted certificate authorities</a></li>
+            <li><a class="" href="../../configuration/internal-certificate-authority-rotation-for-rhacs.html">Internal certificate authority rotation for RHACS</a></li>
+            <li><a class="" href="../../configuration/reissue-internal-certificates.html">Reissuing internal certificates</a></li>
+            <li><a class="" href="../../configuration/add-security-notices.html">Adding security notices</a></li>
+            <li><a class="" href="../../configuration/customizing-platform-components.html">Customizing platform components</a></li>
+            <li><a class="" href="../../configuration/enable-offline-mode.html">Enabling offline mode</a></li>
+            <li><a class="" href="../../configuration/enable-alert-data-retention.html">Enabling alert data retention</a></li>
+            <li><a class="" href="../../configuration/expose-portal-over-http.html">Exposing the RHACS portal over HTTP</a></li>
+            <li><a class="" href="../../configuration/configure-automatic-upgrades.html">Configuring automatic upgrades for manifest-installed secured clusters</a></li>
+            <li><a class="" href="../../configuration/configure-inactive-cluster-deletion.html">Configuring automatic removal of nonactive clusters</a></li>
+            <li><a class="" href="../../configuration/configure-proxy.html">Configuring a proxy for external network access</a></li>
+            <li><a class="" href="../../configuration/generate-diagnostic-bundle.html">Generating a diagnostic bundle</a></li>
+            <li><a class="" href="../../configuration/configure-endpoints.html">Configuring endpoints</a></li>
+            <li><a class="" href="../../configuration/monitor-acs.html">Monitoring</a></li>
+            <li><a class="" href="../../configuration/configure-audit-logging.html">Enabling audit logging</a></li>
+            <li><a class="" href="../../configuration/configure-api-token.html">Configuring API tokens</a></li>
+            <li><a class="" href="../../configuration/using-rhacs-with-gitops.html">Using RHACS with GitOps</a></li>
+            <li><a class="" href="../../configuration/declarative-configuration-using.html">Using declarative configuration</a></li>
+            <li><a class="" href="../../configuration/inviting-users-to-your-rhacs-instance.html">Inviting users to your RHACS instance</a></li>
+            <li><a class="" href="../../configuration/managing-preview-features.html">Managing preview features</a></li>
+            <li><a class="" href="../../configuration/configuring-and-integrating-the-rhacs-plugin-with-red-hat-developer-hub.html">Configuring and integrating the RHACS plugin with Red Hat Developer Hub</a></li>
+            <li><a class="" href="../../configuration/accessing-vulnerability-information-in-web-console.html">Accessing vulnerability information in the OpenShift Container Platform web console</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup6"><span id="tgSpan6" class="fa fa-angle-down"></span>Operating</a>
+      <ul id="topicGroup6" class="collapse in list-unstyled">
+            <li><a class="" href="../../operating/view-dashboard.html">Viewing the dashboard</a></li>
+            <li><a class="" href="../../operating/compliance-operator-rhacs.html">Using Compliance Operator with RHACS</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-6-2"><span id="sgSpan-6-2" class="fa fa-caret-down"></span>&nbsp;Managing compliance</a>
+              <ul id="topicSubGroup-6-2" class="nav-tertiary list-unstyled collapse in">
+
+                  <li><a class="" href="../../operating/manage-compliance/compliance-feature-overview.html">Compliance feature overview</a></li>
+                  <li><a class=" active" href="../../operating/manage-compliance/using-openshift-compliance.html">Using OpenShift compliance</a></li>              </ul>
+            </li>
+            <li><a class="" href="../../operating/evaluate-security-risks.html">Evaluating security risks</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-6-4"><span id="sgSpan-6-4" class="fa fa-caret-right"></span>&nbsp;Using policies to provide security</a>
+              <ul id="topicSubGroup-6-4" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../operating/manage_security_policies/about-security-policies.html">About policies in RHACS</a></li>
+                  <li><a class="" href="../../operating/manage_security_policies/use-admission-controller-enforcement.html">Using admission controller enforcement</a></li>
+                  <li><a class="" href="../../operating/manage_security_policies/configuring-file-activity-monitoring.html">Configuring file activity monitoring</a></li>
+                  <li><a class="" href="../../operating/manage_security_policies/custom-security-policies.html">Creating and modifying security policies</a></li>
+                  <li><a class="" href="../../operating/manage_security_policies/managing-policies-as-code.html">Managing policies as code</a></li>
+                  <li><a class="" href="../../operating/manage_security_policies/security-policy-reference.html">Security policy reference</a></li>              </ul>
+            </li>
+            <li><a class="" href="../../operating/manage-network-policies.html">Managing network policies</a></li>
+            <li><a class="" href="../../operating/build-time-network-policy-tools.html">Build-time network policy tools</a></li>
+            <li><a class="" href="../../operating/visualizing-external-entities.html">Visualizing external entities</a></li>
+            <li><a class="" href="../../operating/using-collector-runtime-configuration.html">Using Collector runtime configuration</a></li>
+            <li><a class="" href="../../operating/audit-listening-endpoints.html">Auditing listening endpoints</a></li>
+            <li><a class="" href="../../operating/review-cluster-configuration.html">Reviewing cluster configuration</a></li>
+            <li><a class="" href="../../operating/examine-images-for-vulnerabilities.html">Examining images for vulnerabilities</a></li>
+            <li><a class="" href="../../operating/verify-image-signatures.html">Verifying image signatures</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-6-13"><span id="sgSpan-6-13" class="fa fa-caret-right"></span>&nbsp;Managing vulnerabilities</a>
+              <ul id="topicSubGroup-6-13" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../operating/manage-vulnerabilities/vulnerability-management.html">Vulnerability management overview</a></li>
+                  <li><a class="" href="../../operating/manage-vulnerabilities/common-vuln-management-tasks.html">Viewing and addressing vulnerabilities</a></li>
+                  <li><a class="" href="../../operating/manage-vulnerabilities/vulnerability-reporting.html">Vulnerability reporting</a></li>
+                  <li><a class="" href="../../operating/manage-vulnerabilities/vulnerability-management-dashboard.html">Using the vulnerability management dashboard (deprecated)</a></li>
+                  <li><a class="" href="../../operating/manage-vulnerabilities/scan-rhcos-node-host.html">Scanning RHCOS node hosts</a></li>
+                  <li><a class="" href="../../operating/manage-vulnerabilities/scanner-generate-sbom.html">Generating SBOMs from scanned images</a></li>              </ul>
+            </li>
+            <li><a class="" href="../../operating/respond-to-violations.html">Responding to violations</a></li>
+            <li><a class="" href="../../operating/create-use-collections.html">Using deployment collections</a></li>
+            <li><a class="" href="../../operating/search-filter.html">Searching and filtering</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-6-17"><span id="sgSpan-6-17" class="fa fa-caret-right"></span>&nbsp;Managing user access</a>
+              <ul id="topicSubGroup-6-17" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../operating/manage-user-access/manage-role-based-access-control-3630.html">Managing RBAC in Red Hat Advanced Cluster Security for Kubernetes</a></li>
+                  <li><a class="" href="../../operating/manage-user-access/enable-pki-authentication.html">Enabling PKI authentication</a></li>
+                  <li><a class="" href="../../operating/manage-user-access/understanding-authentication-providers.html">Understanding authentication providers</a></li>
+                <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubSubGroup-6-17-3"><span id="ssgSpan-6-17-3" class="fa fa-caret-right"></span>&nbsp;Configuring identity providers</a>
+                  <ul id="topicSubSubGroup-6-17-3" class="nav-tertiary list-unstyled collapse">
+
+                    <li><a class="" href="../../operating/manage-user-access/configuring-identity-providers/configure-okta-identity-cloud.html" style="padding-left: 70px;">Configuring Okta Identity Cloud as a SAML 2.0 identity provider</a></li>
+                    <li><a class="" href="../../operating/manage-user-access/configuring-identity-providers/configure-google-workspace-identity.html" style="padding-left: 70px;">Configuring Google Workspace as an OIDC identity provider</a></li>
+                    <li><a class="" href="../../operating/manage-user-access/configuring-identity-providers/configure-ocp-oauth.html" style="padding-left: 70px;">Configuring OpenShift Container Platform OAuth server as an identity provider</a></li>
+                    <li><a class="" href="../../operating/manage-user-access/configuring-identity-providers/connecting-azure-ad-to-rhacs-using-sso-configuration.html" style="padding-left: 70px;">Connecting Azure AD to RHACS using SSO configuration</a></li>                  </ul>
+                  </li>
+
+                  <li><a class="" href="../../operating/manage-user-access/remove-admin-user.html">Removing the admin user</a></li>
+                  <li><a class="" href="../../operating/manage-user-access/configure-short-lived-access.html">Configuring short-lived access</a></li>
+                  <li><a class="" href="../../operating/manage-user-access/understanding-multi-tenancy.html">Understanding multi-tenancy</a></li>              </ul>
+            </li>
+            <li><a class="" href="../../operating/use-system-health-dashboard.html">Using the system health dashboard</a></li>
+            <li><a class="" href="../../operating/using-the-administration-events-page.html">Using the administration events page</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup7"><span id="tgSpan7" class="fa fa-angle-right"></span>Integrating</a>
+      <ul id="topicGroup7" class="collapse  list-unstyled">
+            <li><a class="" href="../../integration/integrate-with-image-registries.html">Integrating with image registries</a></li>
+            <li><a class="" href="../../integration/integrate-with-ci-systems.html">Integrating with CI systems</a></li>
+            <li><a class="" href="../../integration/integrate-with-pagerduty.html">Integrating with PagerDuty</a></li>
+            <li><a class="" href="../../integration/integrate-with-slack.html">Integrating with Slack</a></li>
+            <li><a class="" href="../../integration/integrate-using-generic-webhooks.html">Integrating by using generic webhooks</a></li>
+            <li><a class="" href="../../integration/integrate-with-qradar.html">Integrating with QRadar</a></li>
+            <li><a class="" href="../../integration/integrate-with-servicenow.html">Integrating with ServiceNow</a></li>
+            <li><a class="" href="../../integration/integrate-with-sumologic.html">Integrating with Sumo Logic</a></li>
+            <li><a class="" href="../../integration/integrate-with-google-cloud-storage.html">Integrating with Google Cloud Storage</a></li>
+            <li><a class="" href="../../integration/integrate-using-syslog-protocol.html">Integrating by using the syslog protocol</a></li>
+            <li><a class="" href="../../integration/integrate-with-amazon-s3.html">Integrating with Amazon S3</a></li>
+            <li><a class="" href="../../integration/integrate-with-odf-s3.html">Integrating with OpenShift Data Foundation S3</a></li>
+            <li><a class="" href="../../integration/integrate-with-s3-api-compatible-services.html">Integrating with S3 API compatible services</a></li>
+            <li><a class="" href="../../integration/integrate-with-google-cloud-scc.html">Integrating with Google Cloud Security Command Center</a></li>
+            <li><a class="" href="../../integration/integrate-with-splunk.html">Integrating with Splunk</a></li>
+            <li><a class="" href="../../integration/integrate-with-image-vulnerability-scanners.html">Integrating with image vulnerability scanners</a></li>
+            <li><a class="" href="../../integration/integrate-with-jira.html">Integrating with Jira</a></li>
+            <li><a class="" href="../../integration/integrate-with-email.html">Integrating with email</a></li>
+            <li><a class="" href="../../integration/integrate-with-cloud-management-platforms.html">Integrating with cloud management platforms</a></li>
+            <li><a class="" href="../../integration/integrate-using-short-lived-tokens.html">Integrating using short-lived tokens</a></li>
+            <li><a class="" href="../../integration/integrating-with-microsoft-sentinel-notifier.html">Integrating with Microsoft Sentinel notifier</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup8"><span id="tgSpan8" class="fa fa-angle-right"></span>Backup and restore</a>
+      <ul id="topicGroup8" class="collapse  list-unstyled">
+            <li><a class="" href="../../backup_and_restore/backing-up-acs.html">Backing up Red Hat Advanced Cluster Security for Kubernetes</a></li>
+            <li><a class="" href="../../backup_and_restore/restore-acs.html">Restoring from a backup</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup9"><span id="tgSpan9" class="fa fa-angle-right"></span>Upgrading</a>
+      <ul id="topicGroup9" class="collapse  list-unstyled">
+            <li><a class="" href="../../upgrading/upgrade-operator.html">Upgrading using the Operator</a></li>
+            <li><a class="" href="../../upgrading/upgrade-helm.html">Upgrading using Helm charts</a></li>
+            <li><a class="" href="../../upgrading/upgrade-roxctl.html">Upgrading using the roxctl CLI</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup10"><span id="tgSpan10" class="fa fa-angle-right"></span>roxctl CLI</a>
+      <ul id="topicGroup10" class="collapse  list-unstyled">
+            <li><a class="" href="../../cli/installing-the-roxctl-cli.html">Installing the roxctl CLI</a></li>
+            <li><a class="" href="../../cli/using-the-roxctl-cli.html">Using the roxctl CLI</a></li>
+            <li><a class="" href="../../cli/managing-secured-clusters.html">Managing secured clusters</a></li>
+            <li><a class="" href="../../cli/checking-policy-compliance.html">Checking policy compliance</a></li>
+            <li><a class="" href="../../cli/debugging-issues.html">Debugging issues</a></li>
+            <li><a class="" href="../../cli/image-scanning-by-using-the-roxctl-cli.html">Image scanning by using the roxctl CLI</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-10-6"><span id="sgSpan-10-6" class="fa fa-caret-right"></span>&nbsp;roxctl CLI command reference</a>
+              <ul id="topicSubGroup-10-6" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../cli/command-reference/roxctl.html">roxctl</a></li>
+                  <li><a class="" href="../../cli/command-reference/roxctl-central.html">roxctl central</a></li>
+                  <li><a class="" href="../../cli/command-reference/roxctl-cluster.html">roxctl cluster</a></li>
+                  <li><a class="" href="../../cli/command-reference/roxctl-collector.html">roxctl collector</a></li>
+                  <li><a class="" href="../../cli/command-reference/roxctl-completion.html">roxctl completion</a></li>
+                  <li><a class="" href="../../cli/command-reference/roxctl-declarative-config.html">roxctl declarative-config</a></li>
+                  <li><a class="" href="../../cli/command-reference/roxctl-deployment.html">roxctl deployment</a></li>
+                  <li><a class="" href="../../cli/command-reference/roxctl-helm.html">roxctl helm</a></li>
+                  <li><a class="" href="../../cli/command-reference/roxctl-image.html">roxctl image</a></li>
+                  <li><a class="" href="../../cli/command-reference/roxctl-netpol.html">roxctl netpol</a></li>
+                  <li><a class="" href="../../cli/command-reference/roxctl-scanner.html">roxctl scanner</a></li>
+                  <li><a class="" href="../../cli/command-reference/roxctl-sensor.html">roxctl sensor</a></li>
+                  <li><a class="" href="../../cli/command-reference/roxctl-version.html">roxctl version</a></li>              </ul>
+            </li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup11"><span id="tgSpan11" class="fa fa-angle-right"></span>Troubleshooting Collector</a>
+      <ul id="topicGroup11" class="collapse  list-unstyled">
+            <li><a class="" href="../../troubleshooting/retrieving-and-analyzing-the-collector-logs-and-pod-status.html">Retrieving and analyzing the Collector logs and pod status</a></li>
+            <li><a class="" href="../../troubleshooting/commonly-occurring-error-conditions.html">Commonly occurring error conditions</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup12"><span id="tgSpan12" class="fa fa-angle-right"></span>Troubleshooting Central</a>
+      <ul id="topicGroup12" class="collapse  list-unstyled">
+            <li><a class="" href="../../troubleshooting_central/backing-up-central-database-by-using-the-roxctl-cli.html">Backing up Central database by using the roxctl CLI</a></li>
+            <li><a class="" href="../../troubleshooting_central/restoring-central-database-by-using-the-roxctl-cli.html">Restoring Central database by using the roxctl CLI</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup13"><span id="tgSpan13" class="fa fa-angle-right"></span>Telemetry</a>
+      <ul id="topicGroup13" class="collapse  list-unstyled">
+            <li><a class="" href="../../telemetry/about-telemetry.html">About Telemetry</a></li>
+            <li><a class="" href="../../telemetry/opting-out-of-telemetry.html">Opting out of Telemetry</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup14"><span id="tgSpan14" class="fa fa-angle-right"></span>Support</a>
+      <ul id="topicGroup14" class="collapse  list-unstyled">
+            <li><a class="" href="../../support/getting-support.html">Getting support for Red Hat Advanced Cluster Security for Kubernetes</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup15"><span id="tgSpan15" class="fa fa-angle-right"></span>API reference</a>
+      <ul id="topicGroup15" class="collapse  list-unstyled">
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-0"><span id="sgSpan-15-0" class="fa fa-caret-right"></span>&nbsp;Administration Event Service</a>
+              <ul id="topicSubGroup-15-0" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/AdministrationEventService/AdministrationEventService.html">Administration Event Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-1"><span id="sgSpan-15-1" class="fa fa-caret-right"></span>&nbsp;Administration Usage Service</a>
+              <ul id="topicSubGroup-15-1" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/AdministrationUsageService/AdministrationUsageService.html">Administration Usage Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-2"><span id="sgSpan-15-2" class="fa fa-caret-right"></span>&nbsp;Alert Service</a>
+              <ul id="topicSubGroup-15-2" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/AlertService/AlertService.html">Alert Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-3"><span id="sgSpan-15-3" class="fa fa-caret-right"></span>&nbsp;APIToken Service</a>
+              <ul id="topicSubGroup-15-3" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/APITokenService/APITokenService.html">A P I Token Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-4"><span id="sgSpan-15-4" class="fa fa-caret-right"></span>&nbsp;Auth Provider Service</a>
+              <ul id="topicSubGroup-15-4" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/AuthProviderService/AuthProviderService.html">Auth Provider Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-5"><span id="sgSpan-15-5" class="fa fa-caret-right"></span>&nbsp;Auth Service</a>
+              <ul id="topicSubGroup-15-5" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/AuthService/AuthService.html">Auth Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-6"><span id="sgSpan-15-6" class="fa fa-caret-right"></span>&nbsp;Base Image Service V2</a>
+              <ul id="topicSubGroup-15-6" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/BaseImageServiceV2/BaseImageServiceV2.html">Base Image Service V2</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-7"><span id="sgSpan-15-7" class="fa fa-caret-right"></span>&nbsp;Central Health Service</a>
+              <ul id="topicSubGroup-15-7" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/CentralHealthService/CentralHealthService.html">Central Health Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-8"><span id="sgSpan-15-8" class="fa fa-caret-right"></span>&nbsp;Cloud Sources Service</a>
+              <ul id="topicSubGroup-15-8" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/CloudSourcesService/CloudSourcesService.html">Cloud Sources Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-9"><span id="sgSpan-15-9" class="fa fa-caret-right"></span>&nbsp;Cluster CVEService</a>
+              <ul id="topicSubGroup-15-9" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ClusterCVEService/ClusterCVEService.html">Cluster C V E Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-10"><span id="sgSpan-15-10" class="fa fa-caret-right"></span>&nbsp;Cluster Init Service</a>
+              <ul id="topicSubGroup-15-10" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ClusterInitService/ClusterInitService.html">Cluster Init Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-11"><span id="sgSpan-15-11" class="fa fa-caret-right"></span>&nbsp;Clusters Service</a>
+              <ul id="topicSubGroup-15-11" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ClustersService/ClustersService.html">Clusters Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-12"><span id="sgSpan-15-12" class="fa fa-caret-right"></span>&nbsp;Collection Service</a>
+              <ul id="topicSubGroup-15-12" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/CollectionService/CollectionService.html">Collection Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-13"><span id="sgSpan-15-13" class="fa fa-caret-right"></span>&nbsp;Compliance Integration Service</a>
+              <ul id="topicSubGroup-15-13" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ComplianceIntegrationService/ComplianceIntegrationService.html">Compliance Integration Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-14"><span id="sgSpan-15-14" class="fa fa-caret-right"></span>&nbsp;Compliance Management Service</a>
+              <ul id="topicSubGroup-15-14" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ComplianceManagementService/ComplianceManagementService.html">Compliance Management Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-15"><span id="sgSpan-15-15" class="fa fa-caret-right"></span>&nbsp;Compliance Profile Service</a>
+              <ul id="topicSubGroup-15-15" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ComplianceProfileService/ComplianceProfileService.html">Compliance Profile Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-16"><span id="sgSpan-15-16" class="fa fa-caret-right"></span>&nbsp;Compliance Results Service</a>
+              <ul id="topicSubGroup-15-16" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ComplianceResultsService/ComplianceResultsService.html">Compliance Results Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-17"><span id="sgSpan-15-17" class="fa fa-caret-right"></span>&nbsp;Compliance Results Stats Service</a>
+              <ul id="topicSubGroup-15-17" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ComplianceResultsStatsService/ComplianceResultsStatsService.html">Compliance Results Stats Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-18"><span id="sgSpan-15-18" class="fa fa-caret-right"></span>&nbsp;Compliance Rule Service</a>
+              <ul id="topicSubGroup-15-18" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ComplianceRuleService/ComplianceRuleService.html">Compliance Rule Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-19"><span id="sgSpan-15-19" class="fa fa-caret-right"></span>&nbsp;Compliance Scan Configuration Service</a>
+              <ul id="topicSubGroup-15-19" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ComplianceScanConfigurationService/ComplianceScanConfigurationService.html">Compliance Scan Configuration Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-20"><span id="sgSpan-15-20" class="fa fa-caret-right"></span>&nbsp;Compliance Service</a>
+              <ul id="topicSubGroup-15-20" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ComplianceService/ComplianceService.html">Compliance Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-21"><span id="sgSpan-15-21" class="fa fa-caret-right"></span>&nbsp;Config Service</a>
+              <ul id="topicSubGroup-15-21" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ConfigService/ConfigService.html">Config Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-22"><span id="sgSpan-15-22" class="fa fa-caret-right"></span>&nbsp;Credential Expiry Service</a>
+              <ul id="topicSubGroup-15-22" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/CredentialExpiryService/CredentialExpiryService.html">Credential Expiry Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-23"><span id="sgSpan-15-23" class="fa fa-caret-right"></span>&nbsp;DBService</a>
+              <ul id="topicSubGroup-15-23" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/DBService/DBService.html">D B Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-24"><span id="sgSpan-15-24" class="fa fa-caret-right"></span>&nbsp;Debug Service</a>
+              <ul id="topicSubGroup-15-24" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/DebugService/DebugService.html">Debug Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-25"><span id="sgSpan-15-25" class="fa fa-caret-right"></span>&nbsp;Declarative Config Health Service</a>
+              <ul id="topicSubGroup-15-25" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/DeclarativeConfigHealthService/DeclarativeConfigHealthService.html">Declarative Config Health Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-26"><span id="sgSpan-15-26" class="fa fa-caret-right"></span>&nbsp;Delegated Registry Config Service</a>
+              <ul id="topicSubGroup-15-26" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/DelegatedRegistryConfigService/DelegatedRegistryConfigService.html">Delegated Registry Config Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-27"><span id="sgSpan-15-27" class="fa fa-caret-right"></span>&nbsp;Deployment Service</a>
+              <ul id="topicSubGroup-15-27" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/DeploymentService/DeploymentService.html">Deployment Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-28"><span id="sgSpan-15-28" class="fa fa-caret-right"></span>&nbsp;Detection Service</a>
+              <ul id="topicSubGroup-15-28" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/DetectionService/DetectionService.html">Detection Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-29"><span id="sgSpan-15-29" class="fa fa-caret-right"></span>&nbsp;Discovered Clusters Service</a>
+              <ul id="topicSubGroup-15-29" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/DiscoveredClustersService/DiscoveredClustersService.html">Discovered Clusters Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-30"><span id="sgSpan-15-30" class="fa fa-caret-right"></span>&nbsp;External Backup Service</a>
+              <ul id="topicSubGroup-15-30" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ExternalBackupService/ExternalBackupService.html">External Backup Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-31"><span id="sgSpan-15-31" class="fa fa-caret-right"></span>&nbsp;Feature Flag Service</a>
+              <ul id="topicSubGroup-15-31" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/FeatureFlagService/FeatureFlagService.html">Feature Flag Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-32"><span id="sgSpan-15-32" class="fa fa-caret-right"></span>&nbsp;Group Service</a>
+              <ul id="topicSubGroup-15-32" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/GroupService/GroupService.html">Group Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-33"><span id="sgSpan-15-33" class="fa fa-caret-right"></span>&nbsp;GRPCPreferences Service</a>
+              <ul id="topicSubGroup-15-33" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/GRPCPreferencesService/GRPCPreferencesService.html">G R P C Preferences Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-34"><span id="sgSpan-15-34" class="fa fa-caret-right"></span>&nbsp;Image Integration Service</a>
+              <ul id="topicSubGroup-15-34" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ImageIntegrationService/ImageIntegrationService.html">Image Integration Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-35"><span id="sgSpan-15-35" class="fa fa-caret-right"></span>&nbsp;Image Service</a>
+              <ul id="topicSubGroup-15-35" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ImageService/ImageService.html">Image Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-36"><span id="sgSpan-15-36" class="fa fa-caret-right"></span>&nbsp;Integration Health Service</a>
+              <ul id="topicSubGroup-15-36" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/IntegrationHealthService/IntegrationHealthService.html">Integration Health Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-37"><span id="sgSpan-15-37" class="fa fa-caret-right"></span>&nbsp;Listening Endpoints Service</a>
+              <ul id="topicSubGroup-15-37" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ListeningEndpointsService/ListeningEndpointsService.html">Listening Endpoints Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-38"><span id="sgSpan-15-38" class="fa fa-caret-right"></span>&nbsp;Metadata Service</a>
+              <ul id="topicSubGroup-15-38" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/MetadataService/MetadataService.html">Metadata Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-39"><span id="sgSpan-15-39" class="fa fa-caret-right"></span>&nbsp;Mitre Attack Service</a>
+              <ul id="topicSubGroup-15-39" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/MitreAttackService/MitreAttackService.html">Mitre Attack Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-40"><span id="sgSpan-15-40" class="fa fa-caret-right"></span>&nbsp;Namespace Service</a>
+              <ul id="topicSubGroup-15-40" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/NamespaceService/NamespaceService.html">Namespace Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-41"><span id="sgSpan-15-41" class="fa fa-caret-right"></span>&nbsp;Network Baseline Service</a>
+              <ul id="topicSubGroup-15-41" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/NetworkBaselineService/NetworkBaselineService.html">Network Baseline Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-42"><span id="sgSpan-15-42" class="fa fa-caret-right"></span>&nbsp;Network Graph Service</a>
+              <ul id="topicSubGroup-15-42" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/NetworkGraphService/NetworkGraphService.html">Network Graph Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-43"><span id="sgSpan-15-43" class="fa fa-caret-right"></span>&nbsp;Network Policy Service</a>
+              <ul id="topicSubGroup-15-43" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/NetworkPolicyService/NetworkPolicyService.html">Network Policy Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-44"><span id="sgSpan-15-44" class="fa fa-caret-right"></span>&nbsp;Node CVEService</a>
+              <ul id="topicSubGroup-15-44" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/NodeCVEService/NodeCVEService.html">Node C V E Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-45"><span id="sgSpan-15-45" class="fa fa-caret-right"></span>&nbsp;Node Service</a>
+              <ul id="topicSubGroup-15-45" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/NodeService/NodeService.html">Node Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-46"><span id="sgSpan-15-46" class="fa fa-caret-right"></span>&nbsp;Notifier Service</a>
+              <ul id="topicSubGroup-15-46" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/NotifierService/NotifierService.html">Notifier Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-47"><span id="sgSpan-15-47" class="fa fa-caret-right"></span>&nbsp;Ping Service</a>
+              <ul id="topicSubGroup-15-47" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/PingService/PingService.html">Ping Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-48"><span id="sgSpan-15-48" class="fa fa-caret-right"></span>&nbsp;Pod Service</a>
+              <ul id="topicSubGroup-15-48" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/PodService/PodService.html">Pod Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-49"><span id="sgSpan-15-49" class="fa fa-caret-right"></span>&nbsp;Policy Category Service</a>
+              <ul id="topicSubGroup-15-49" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/PolicyCategoryService/PolicyCategoryService.html">Policy Category Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-50"><span id="sgSpan-15-50" class="fa fa-caret-right"></span>&nbsp;Policy Service</a>
+              <ul id="topicSubGroup-15-50" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/PolicyService/PolicyService.html">Policy Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-51"><span id="sgSpan-15-51" class="fa fa-caret-right"></span>&nbsp;Probe Upload Service</a>
+              <ul id="topicSubGroup-15-51" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ProbeUploadService/ProbeUploadService.html">Probe Upload Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-52"><span id="sgSpan-15-52" class="fa fa-caret-right"></span>&nbsp;Process Baseline Service</a>
+              <ul id="topicSubGroup-15-52" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ProcessBaselineService/ProcessBaselineService.html">Process Baseline Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-53"><span id="sgSpan-15-53" class="fa fa-caret-right"></span>&nbsp;Process Service</a>
+              <ul id="topicSubGroup-15-53" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ProcessService/ProcessService.html">Process Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-54"><span id="sgSpan-15-54" class="fa fa-caret-right"></span>&nbsp;Rbac Service</a>
+              <ul id="topicSubGroup-15-54" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/RbacService/RbacService.html">Rbac Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-55"><span id="sgSpan-15-55" class="fa fa-caret-right"></span>&nbsp;Report Configuration Service</a>
+              <ul id="topicSubGroup-15-55" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ReportConfigurationService/ReportConfigurationService.html">Report Configuration Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-56"><span id="sgSpan-15-56" class="fa fa-caret-right"></span>&nbsp;Report Service</a>
+              <ul id="topicSubGroup-15-56" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ReportService/ReportService.html">Report Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-57"><span id="sgSpan-15-57" class="fa fa-caret-right"></span>&nbsp;Role Service</a>
+              <ul id="topicSubGroup-15-57" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/RoleService/RoleService.html">Role Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-58"><span id="sgSpan-15-58" class="fa fa-caret-right"></span>&nbsp;Search Service</a>
+              <ul id="topicSubGroup-15-58" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/SearchService/SearchService.html">Search Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-59"><span id="sgSpan-15-59" class="fa fa-caret-right"></span>&nbsp;Secret Service</a>
+              <ul id="topicSubGroup-15-59" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/SecretService/SecretService.html">Secret Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-60"><span id="sgSpan-15-60" class="fa fa-caret-right"></span>&nbsp;Sensor Upgrade Service</a>
+              <ul id="topicSubGroup-15-60" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/SensorUpgradeService/SensorUpgradeService.html">Sensor Upgrade Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-61"><span id="sgSpan-15-61" class="fa fa-caret-right"></span>&nbsp;Service Account Service</a>
+              <ul id="topicSubGroup-15-61" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ServiceAccountService/ServiceAccountService.html">Service Account Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-62"><span id="sgSpan-15-62" class="fa fa-caret-right"></span>&nbsp;Service Identity Service</a>
+              <ul id="topicSubGroup-15-62" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ServiceIdentityService/ServiceIdentityService.html">Service Identity Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-63"><span id="sgSpan-15-63" class="fa fa-caret-right"></span>&nbsp;Signature Integration Service</a>
+              <ul id="topicSubGroup-15-63" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/SignatureIntegrationService/SignatureIntegrationService.html">Signature Integration Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-64"><span id="sgSpan-15-64" class="fa fa-caret-right"></span>&nbsp;Telemetry Service</a>
+              <ul id="topicSubGroup-15-64" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/TelemetryService/TelemetryService.html">Telemetry Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-65"><span id="sgSpan-15-65" class="fa fa-caret-right"></span>&nbsp;User Service</a>
+              <ul id="topicSubGroup-15-65" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/UserService/UserService.html">User Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-66"><span id="sgSpan-15-66" class="fa fa-caret-right"></span>&nbsp;Virtual Machine Service</a>
+              <ul id="topicSubGroup-15-66" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/VirtualMachineService/VirtualMachineService.html">Virtual Machine Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-67"><span id="sgSpan-15-67" class="fa fa-caret-right"></span>&nbsp;Virtual Machine V2Service</a>
+              <ul id="topicSubGroup-15-67" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/VirtualMachineV2Service/VirtualMachineV2Service.html">Virtual Machine V2 Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-68"><span id="sgSpan-15-68" class="fa fa-caret-right"></span>&nbsp;Vulnerability Exception Service</a>
+              <ul id="topicSubGroup-15-68" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/VulnerabilityExceptionService/VulnerabilityExceptionService.html">Vulnerability Exception Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-69"><span id="sgSpan-15-69" class="fa fa-caret-right"></span>&nbsp;Vuln Mgmt Service</a>
+              <ul id="topicSubGroup-15-69" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/VulnMgmtService/VulnMgmtService.html">Vuln Mgmt Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-70"><span id="sgSpan-15-70" class="fa fa-caret-right"></span>&nbsp;Common Object Reference</a>
+              <ul id="topicSubGroup-15-70" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/CommonObjectReference/CommonObjectReference.html">Common Object Reference</a></li>              </ul>
+            </li>
+      </ul>
+    </li>
+</ul>
+      </div>
+      <div id="hc-search-modal">
+        <div id="hc-modal-content">
+          <span id="hc-modal-close">&times;</span>
+          <div id="hc-search-results-wrapper">
+            <div id="hc-search-results"></div>
+            <div id="hc-search-progress-indicator" class="text-center search-progress-indicator"><i class="fa fa-circle-o-notch fa-spin" style="font-size:42px"></i></div>
+            <div class="text-center">
+              <button id="hc-search-more-btn">Show more results</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="print-logo" style="display:none;">
+        <img src="https://www.redhat.com/cms/managed-files/Logo-Red_Hat-OpenShift-A-Standard-RGB_0_0.svg" alt="print logo"/>
+      </div>
+      <div class="col-xs-12 col-sm-9 col-md-9 main">
+        <div class="page-header">
+          <h1>
+            Using OpenShift compliance
+          </h1>
+        </div>
+        
+        
+        <div id="preamble">
+<div class="sectionbody">
+<div id="toc" class="toc">
+<div id="toctitle" class="title"></div>
+<ul class="sectlevel1">
+<li><a href="#using-openshift-compliance-overview_using-openshift-compliance">Using OpenShift compliance overview</a></li>
+<li><a href="#customizing-and-automating-your-compliance-scans_using-openshift-compliance">Customizing and automating your compliance scans</a>
+<ul class="sectlevel2">
+<li><a href="#analyzing-compliance-scan-schedules_using-openshift-compliance">Analyzing compliance scan schedules</a></li>
+<li><a href="#schedules-page-overview_using-openshift-compliance">OpenShift Schedules page overview</a></li>
+</ul>
+</li>
+<li><a href="#assessing-the-profile-compliance-across-clusters_using-openshift-compliance">Assessing the profile compliance across clusters</a>
+<ul class="sectlevel2">
+<li><a href="#coverage-page-overview_using-openshift-compliance">OpenShift Coverage page overview</a></li>
+<li><a href="#monitoring-and-analyzing-the-health-of-your-clusters_using-openshift-compliance">Monitoring and analyzing the health of your clusters</a></li>
+<li><a href="#compliance-scan-status-overview_using-openshift-compliance">Compliance scan status overview</a></li>
+</ul>
+</li>
+<li><a href="#understanding-tailored-profiles-in-compliance-scans_using-openshift-compliance">Understanding tailored profiles in compliance scans</a>
+<ul class="sectlevel2">
+<li><a href="#supported-tailored-profile-types_using-openshift-compliance">Supported tailored profile types</a></li>
+<li><a href="#tailored-profile-workflow_using-openshift-compliance">Tailored profile workflow</a></li>
+<li><a href="#tailored-profiles-appearance_using-openshift-compliance">How tailored profiles appear in RHACS</a></li>
+<li><a href="#rhacs-compliance-tailored-profile-troubleshooting_using-openshift-compliance">Troubleshooting tailored profiles in RHACS</a></li>
+<li><a href="#rhacs-compliance-tailored-profile-requirements_using-openshift-compliance">Tailored profile requirements and support</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="paragraph _abstract">
+<p>You can assess compliance across your entire OpenShift cluster fleet and ensure consistent adherence to the security policies of your organization. If you have Red&#160;Hat OpenShift clusters with the Compliance Operator installed, you can manage, view, and schedule Compliance Operator scans in RHACS by using the <strong>Compliance</strong> pages in the RHACS portal. The coverage page shows you the scan results associated with a benchmark and profile in a single interface.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>To access the Compliance menu and API, a user must have at least read permissions for the <code>Compliance</code> resource and read permissions for the <code>Cluster</code> resource. Additionally, to use email notifiers in the scan schedule configuration, the user requires read permissions for the <code>Integration</code> resource.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>You can create and manage compliance scan schedules on the schedules page that meet your operational needs. You can only have one schedule that scans the same profile on the same cluster.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="using-openshift-compliance-overview_using-openshift-compliance"><a class="anchor" href="#using-openshift-compliance-overview_using-openshift-compliance"></a>Using OpenShift compliance overview</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>You can create and manage compliance scan schedules to meet your operational needs, and monitor compliance status across all clusters by viewing and filtering scan results.</p>
+</div>
+<div class="paragraph">
+<p>You can create and manage compliance scan schedules on the schedules page that meet your operational needs. You can only have one schedule that scans the same profile on the same cluster.</p>
+</div>
+<div class="paragraph">
+<p>By viewing and filtering the scan results on the coverage page, you can monitor the compliance status across all clusters.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="customizing-and-automating-your-compliance-scans_using-openshift-compliance"><a class="anchor" href="#customizing-and-automating-your-compliance-scans_using-openshift-compliance"></a>Customizing and automating your compliance scans</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>By creating a compliance scan schedule, you can customize and automate your compliance scans to align with your operational requirements.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>You can only have one schedule that scans the same profile on the same cluster. This means that you cannot create many scan schedules for the same profile on a single cluster.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>You have installed the Compliance Operator version 1.6.0 or later.</p>
+<div class="paragraph">
+<p>For more information about how to install the Compliance Operator, see "Using the Compliance Operator with Red Hat Advanced Cluster Security for Kubernetes".</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Currently, the compliance feature and the Compliance Operator evaluate only infrastructure and platform compliance.</p>
+</li>
+<li>
+<p>To use the compliance feature, you must run the Compliance Operator on a Red&#160;Hat OpenShift cluster.</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>In the RHACS portal, click <strong>Compliance &#8594; OpenShift Schedules</strong>.</p>
+</li>
+<li>
+<p>Click <strong>Create scan schedule</strong>.</p>
+</li>
+<li>
+<p>In the <strong>Create scan schedule</strong> page, enter the following information:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Name</strong>: Enter a name to identify different compliance scans.</p>
+</li>
+<li>
+<p><strong>Description</strong>: Specify the reason for each compliance scan.</p>
+</li>
+<li>
+<p><strong>Schedule</strong>: Adjust the scan schedule to fit your required schedule:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Frequency</strong>: From the drop-down list, select how often you want to run the scan. If you do not select a frequency, the system selects <code>Daily</code> automatically.</p>
+<div class="paragraph">
+<p>The following values define how often you want to perform the scan:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Daily</code></p>
+</li>
+<li>
+<p><code>Weekly</code></p>
+</li>
+<li>
+<p><code>Monthly</code></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>On day(s)</strong>: From the list, select one or more days of the week on which you want to perform the scan.</p>
+<div class="paragraph">
+<p>The following values define the days of the week on which you want to perform the scan:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Monday</code></p>
+</li>
+<li>
+<p><code>Tuesday</code></p>
+</li>
+<li>
+<p><code>Wednesday</code></p>
+</li>
+<li>
+<p><code>Thursday</code></p>
+</li>
+<li>
+<p><code>Friday</code></p>
+</li>
+<li>
+<p><code>Saturday</code></p>
+</li>
+<li>
+<p><code>Sunday</code></p>
+</li>
+<li>
+<p><code>The first of the month</code></p>
+</li>
+<li>
+<p><code>The middle of the month</code></p>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>These values are only applicable if you specify the frequency of scan as <code>Weekly</code> or <code>Monthly</code>.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Time</strong>: Start to type the time in <code>hh:mm</code> at which you want to run the scan. From the list that is displayed, select a time.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Click <strong>Next</strong>.</p>
+</li>
+<li>
+<p>Select one or more healthy clusters that you want to include in the scan.</p>
+</li>
+<li>
+<p>Click <strong>Next</strong>.</p>
+</li>
+<li>
+<p>Select one or more profiles that you want to include in the scan. The <strong>Type</strong> column shows the profile type as <strong>Built-in</strong> or <strong>Tailored</strong>. You can include both built-in and tailored profiles in the same scan schedule.</p>
+</li>
+<li>
+<p>Click <strong>Next</strong>.</p>
+</li>
+<li>
+<p>Optional: To configure email delivery destinations for manually triggered reports, perform the following steps:</p>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>You can add one or more delivery destinations.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Expand <strong>Add delivery destination</strong>.</p>
+</li>
+<li>
+<p>In the <strong>Delivery destination</strong> page, enter the following information:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Email notifier</strong>: Select an email notifier from the drop-down list.</p>
+<div class="paragraph">
+<p>Optional: To configure the setting for a new email notifier integration, perform the following steps:</p>
+</div>
+<div class="olist lowerroman">
+<ol class="lowerroman" type="i">
+<li>
+<p>From <strong>Select a notifier</strong> drop-down list, click <strong>Create email notifier</strong>.</p>
+</li>
+<li>
+<p>In the <strong>Create email notifier</strong> page, enter the following information:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Integration name</strong>: Enter a unique name for the email notifier. This name helps you identify and manage this specific email notifier configuration.</p>
+</li>
+<li>
+<p><strong>Email server</strong>: Specify the address of the SMTP server that you want to use to send the emails.</p>
+</li>
+<li>
+<p><strong>Username</strong>: Enter the username for authentication with the SMTP server. This is often the email address for sending the emails.</p>
+</li>
+<li>
+<p><strong>Password</strong>: Enter the password for the SMTP username. The system uses this password for authentication with the SMTP server.</p>
+</li>
+<li>
+<p><strong>From</strong>: This address usually represents the sender of the emails and is visible to the recipients. This is optional.</p>
+</li>
+<li>
+<p><strong>Sender</strong>: Enter the name of the sender, which is displayed together with the <em>From</em> email address. This name helps recipients identify who sent the email.</p>
+</li>
+<li>
+<p><strong>Default recipient</strong>: Enter the default email address that receives the notifications if you do not specify a recipient. This ensures that there is always a recipient for the emails.</p>
+</li>
+<li>
+<p><strong>Annotation key for recipient</strong>: Specify the annotation key to define a recipient to inform about the policy violations related to a specific deployment or namespace. This is optional.</p>
+</li>
+<li>
+<p>Optional: Select the <strong>Enable unauthenticated SMTP</strong> checkbox, if your SMTP server does not require authentication. This is not recommended due to security reasons.</p>
+</li>
+<li>
+<p>Optional: Select the <strong>Disable TLS certificate validation (insecure)</strong> checkbox, if you want to disable TLS certificate validation. This is not recommended due to security reasons.</p>
+</li>
+<li>
+<p>Optional: In the <strong>Use STARTTLS (requires TLS to be disabled)</strong> field, select the type of STARTTLS for securing the connection to the SMTP server from the drop-down list.</p>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>To use this option, you must disable TLS certificate validation.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>The following values define the type of STARTTLS for securing the connection to the SMTP server:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Disabled</code></p>
+<div class="paragraph">
+<p>Data is not encrypted.</p>
+</div>
+</li>
+<li>
+<p><code>Plain</code></p>
+<div class="paragraph">
+<p>Encodes username and password in base64.</p>
+</div>
+</li>
+<li>
+<p><code>Login</code></p>
+<div class="paragraph">
+<p>Sends username and password as separate base64-encoded strings for added security.</p>
+</div>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Click <strong>Save integration</strong>.</p>
+</li>
+</ol>
+</div>
+</li>
+<li>
+<p><strong>Distribution list</strong>: Enter one or more comma-separated email addresses of the recipients to receive the report.</p>
+</li>
+<li>
+<p><strong>Email template</strong>: The default template is automatically applied.</p>
+<div class="paragraph">
+<p>Optional: To customize the email subject and body as needed, perform the following steps:</p>
+</div>
+<div class="olist upperalpha">
+<ol class="upperalpha" type="A">
+<li>
+<p>Click the pencil icon.</p>
+</li>
+<li>
+<p>In the <strong>Edit email template</strong> page, enter the following information:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Email subject</strong>: Enter the desired subject line for the email. The recipient&#8217;s inbox shows this subject and it should clearly indicate the purpose of the email.</p>
+</li>
+<li>
+<p><strong>Email body</strong>: Compose the text of the email. This is the main content of the email and can include text, placeholders for dynamic content and any formatting necessary to get your message across effectively.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Click <strong>Apply</strong>.</p>
+</li>
+</ol>
+</div>
+</li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+</li>
+<li>
+<p>Click <strong>Next</strong>.</p>
+</li>
+<li>
+<p>Review your scan configuration, and then click <strong>Save</strong>.</p>
+</li>
+</ol>
+</div>
+<div class="olist arabic">
+<div class="title">Verification</div>
+<ol class="arabic">
+<li>
+<p>In the RHACS portal, click <strong>Compliance &#8594; OpenShift Schedules</strong>.</p>
+</li>
+<li>
+<p>Select the compliance scan that you have created.</p>
+</li>
+<li>
+<p>In the <strong>Clusters</strong> section, verify that the operator status is healthy.</p>
+</li>
+<li>
+<p>Optional: To edit the scan schedule, perform the following steps:</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>From the <strong>Actions</strong> drop-down list, which is in the upper right of the page, select <strong>Edit scan schedule</strong>.</p>
+</li>
+<li>
+<p>Make your changes.</p>
+</li>
+<li>
+<p>Click <strong>Save</strong>.</p>
+</li>
+</ol>
+</div>
+</li>
+<li>
+<p>Optional: To manually send a scan report:</p>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>You can only send a scan report manually if you have configured an email delivery destination.</p>
+</li>
+<li>
+<p>Compliance reporting is only available for clusters running Compliance Operator version 1.6.0 or later.</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>From the <strong>Actions</strong> drop-down list, which is in the upper right of the page, select <strong>Send report</strong>.</p>
+<div class="paragraph">
+<p>You receive a confirmation that you have requested to send a report.</p>
+</div>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Optional: To download a scan report, perform the following steps:</p>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Compliance reporting is only available for clusters running Compliance Operator version 1.6.0 or later.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>From the <strong>Actions</strong> drop-down list, which is in the upper right of the page, select <strong>Generate download</strong>.</p>
+<div class="paragraph">
+<p>You receive a confirmation that the report generation has started.</p>
+</div>
+</li>
+<li>
+<p>Click the <strong>All report jobs</strong> tab.</p>
+</li>
+<li>
+<p>Optional: Set <strong>View only my jobs</strong> to on.</p>
+</li>
+<li>
+<p>Locate the report job that you created.</p>
+</li>
+<li>
+<p>Wait until the download is complete, and then click <strong>Ready for download</strong>.</p>
+</li>
+<li>
+<p>Optional: To delete the report job, click the overflow menu <span class="image"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABsAAAAjCAIAAADqn+bCAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAA+0lEQVRIie2WMQqEMBBFJ47gUXRBLyBYqbUXULCx9CR2XsAb6AlUEM9kpckW7obdZhwWYWHXX/3i8TPJZEKEUgpOlXFu3JX4V4kmB2qaZhgGKSUiZlkWxzEBC84N9zxv27bdO47Tti0Bs3at4wBgXVca/lJnfN/XPggCGmadIwAsywIAiGhZFk1ydy2EYJKgGCqK4vZUVVU0zKpxnmftp2mi4S/1GhG1N82DMWNNYVmW4zgqpRAxTVMa5t4evlg11nXd9/1eY57nSZIQMKtG13WllLu3bbvrOgJmdUbHwfur8Xniqw6Hh5UYRdGDNowwDA+WvP4UV+JPJ94B1gKUWcTOCT0AAAAASUVORK5CYII=" alt="kebab" title="Options menu"></span> and then select <strong>Delete download</strong>.</p>
+</li>
+</ol>
+</div>
+</li>
+</ol>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="../../operating/compliance-operator-rhacs.html#compliance-operator-rhacs">Using the Compliance Operator with Red Hat Advanced Cluster Security for Kubernetes</a></p>
+</li>
+</ul>
+</div>
+<div class="sect2">
+<h3 id="analyzing-compliance-scan-schedules_using-openshift-compliance"><a class="anchor" href="#analyzing-compliance-scan-schedules_using-openshift-compliance"></a>Analyzing compliance scan schedules</h3>
+<div class="paragraph _abstract">
+<p>By viewing the <strong>Schedules</strong> page, you can analyze the various attributes of the compliance scan schedule that you created.</p>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>You have created a compliance scan schedule.</p>
+<div class="paragraph">
+<p>For more information about how to create a compliance scan schedule, see "Customizing and automating your compliance scans".</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>In the RHACS portal, click <strong>Compliance &#8594; OpenShift Schedules</strong>.</p>
+</li>
+<li>
+<p>Optional: To sort the compliance scan schedules in ascending or descending order, select the <strong>Name</strong> column heading.</p>
+</li>
+<li>
+<p>Select the compliance scan that you have created.</p>
+</li>
+<li>
+<p>Optional: To sort the cluster health information in ascending or descending order, select a column heading in the <strong>Clusters</strong> section.</p>
+</li>
+<li>
+<p>Optional: To view the status of the one or more requested jobs from different users:</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Click the <strong>All report jobs</strong> tab.</p>
+</li>
+<li>
+<p>You can find the status of the one or more report jobs in the <strong>Status</strong> column.</p>
+</li>
+<li>
+<p>Optional: Choose the appropriate method to re-organize the information in the <strong>All report jobs</strong> section:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>To sort the jobs in ascending or descending order, select the <strong>Completed</strong> column heading.</p>
+</li>
+<li>
+<p>To filter the jobs based on the report run states, select one or more states from the <strong>Filter by report run states</strong> drop-down list.</p>
+<div class="paragraph">
+<p>The following values are associated with the report run states:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Waiting</code></p>
+</li>
+<li>
+<p><code>Preparing</code></p>
+</li>
+<li>
+<p><code>Report ready for download</code></p>
+</li>
+<li>
+<p><code>Partial report ready for download</code></p>
+</li>
+<li>
+<p><code>Report successfully sent</code></p>
+</li>
+<li>
+<p><code>Partial report successfully sent</code></p>
+</li>
+<li>
+<p><code>Report failed to generate</code></p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>To view only the jobs that you created, set <strong>View only my jobs</strong> to on.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Optional: To view the job details associated with a report job, perform the following steps:</p>
+<div class="olist lowerroman">
+<ol class="lowerroman" type="i">
+<li>
+<p>Locate the report job for which you want to view the job details.</p>
+</li>
+<li>
+<p>To view the job details, expand the report job.</p>
+</li>
+</ol>
+</div>
+</li>
+</ol>
+</div>
+</li>
+</ol>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="../../operating/manage-compliance/using-openshift-compliance.html#customizing-and-automating-your-compliance-scans_using-openshift-compliance">Customizing and automating your compliance scans</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="schedules-page-overview_using-openshift-compliance"><a class="anchor" href="#schedules-page-overview_using-openshift-compliance"></a>OpenShift Schedules page overview</h3>
+<div class="paragraph _abstract">
+<p>The <strong>OpenShift Schedules</strong> page lists all the scan schedules and organizes information into the following groups:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Name</dt>
+<dd>
+<p>The unique identifier or title given to each scan schedule.</p>
+</dd>
+<dt class="hdlist1">Schedule</dt>
+<dd>
+<p>Indicates the frequency and timing of the scan.</p>
+</dd>
+<dt class="hdlist1">Last scanned</dt>
+<dd>
+<p>Indicates the date and time of the most recent scan for that schedule.</p>
+</dd>
+<dt class="hdlist1">Clusters</dt>
+<dd>
+<p>Lists the clusters included in the scan schedule.</p>
+</dd>
+<dt class="hdlist1">Profiles</dt>
+<dd>
+<p>Identifies the one or more profiles applied in the compliance scan.</p>
+</dd>
+<dt class="hdlist1">My last job status</dt>
+<dd>
+<p>Shows the status of your job.</p>
+<div class="paragraph">
+<p>The following values define the job status:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>Waiting</code></dt>
+<dd>
+<p>The report job is in the queue.</p>
+</dd>
+<dt class="hdlist1"><code>Preparing</code></dt>
+<dd>
+<p>The system is processing the report job.</p>
+</dd>
+<dt class="hdlist1"><code>Report ready for download</code></dt>
+<dd>
+<p>The report is ready and available for download.</p>
+</dd>
+<dt class="hdlist1"><code>Partial report ready for download</code></dt>
+<dd>
+<p>A report is partially complete and ready for download.</p>
+</dd>
+<dt class="hdlist1"><code>Report successfully sent</code></dt>
+<dd>
+<p>The report was successfully emailed.</p>
+</dd>
+<dt class="hdlist1"><code>Partial report successfully sent</code></dt>
+<dd>
+<p>A report is partially complete and was successfully emailed.</p>
+</dd>
+<dt class="hdlist1"><code>Report failed to generate</code></dt>
+<dd>
+<p>There was an issue with the report job. Hover to view the error message.</p>
+</dd>
+<dt class="hdlist1"><code>None</code></dt>
+<dd>
+<p>There are no recent jobs available.</p>
+</dd>
+</dl>
+</div>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>To view the configuration details and report job status for a compliance scan, select the compliance scan you created.</p>
+</div>
+<div class="sect3">
+<h4 id="configuration-details-tab_using-openshift-compliance"><a class="anchor" href="#configuration-details-tab_using-openshift-compliance"></a>Configuration details tab</h4>
+<div class="paragraph _abstract">
+<p>The <strong>Configuration details</strong> tab displays information about the scan schedule information such as the essential parameters, cluster status, associated profiles, and email delivery destinations.</p>
+</div>
+<div class="sect4">
+<h5 id="configuration-details-parameters-section_using-openshift-compliance"><a class="anchor" href="#configuration-details-parameters-section_using-openshift-compliance"></a>Parameters section</h5>
+<div class="paragraph _abstract">
+<p>The <strong>Parameters</strong> section displays essential information about the compliance scan configuration.</p>
+</div>
+<div class="paragraph">
+<p>The <strong>Parameters</strong> section has the following groups:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Name</dt>
+<dd>
+<p>The unique identifier for the compliance scan.</p>
+</dd>
+<dt class="hdlist1">Description</dt>
+<dd>
+<p>Specifies additional information about the compliance scan.</p>
+</dd>
+<dt class="hdlist1">Schedule</dt>
+<dd>
+<p>Specifies when the compliance scans should run.</p>
+</dd>
+<dt class="hdlist1">Last scanned</dt>
+<dd>
+<p>The timestamp of the last compliance scan performed.</p>
+</dd>
+<dt class="hdlist1">Last updated</dt>
+<dd>
+<p>The last date and time that the compliance scan data was modified.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect4">
+<h5 id="configuration-details-clusters-section_using-openshift-compliance"><a class="anchor" href="#configuration-details-clusters-section_using-openshift-compliance"></a>Clusters section</h5>
+<div class="paragraph _abstract">
+<p>The <strong>Clusters</strong> section displays information about the clusters associated with the compliance scan.</p>
+</div>
+<div class="paragraph">
+<p>The <strong>Clusters</strong> section has the following groups:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Cluster</dt>
+<dd>
+<p>Lists the one or more clusters associated with a compliance scan.</p>
+</dd>
+<dt class="hdlist1">Operator status</dt>
+<dd>
+<p>Indicates the current health or operational status of the Operator.</p>
+</dd>
+</dl>
+</div>
+</div>
+<div class="sect4">
+<h5 id="configuration-details-profiles-section_using-openshift-compliance"><a class="anchor" href="#configuration-details-profiles-section_using-openshift-compliance"></a>Profiles section</h5>
+<div class="paragraph _abstract">
+<p>The <strong>Profiles</strong> section lists the compliance profiles associated with the scan.</p>
+</div>
+<div class="paragraph">
+<p>The <strong>Profiles</strong> section lists the one or more profiles associated with a compliance scan.</p>
+</div>
+</div>
+<div class="sect4">
+<h5 id="configuration-details-delivery-destinations-section_using-openshift-compliance"><a class="anchor" href="#configuration-details-delivery-destinations-section_using-openshift-compliance"></a>Delivery destinations section</h5>
+<div class="paragraph _abstract">
+<p>The <strong>Delivery destinations</strong> section displays information about email notification settings for compliance reports.</p>
+</div>
+<div class="paragraph">
+<p>The <strong>Delivery destinations</strong> section has the following groups:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Email notifier</dt>
+<dd>
+<p>Specifies the email notification system or tool set up to distribute reports or alerts.</p>
+</dd>
+<dt class="hdlist1">Distribution list</dt>
+<dd>
+<p>Lists the recipients to receive the notifications or reports.</p>
+</dd>
+<dt class="hdlist1">Email template</dt>
+<dd>
+<p>Specifies the email format for the notifications. You can use the default or customize the email subject and body as needed.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="all-report-jobs-tab_using-openshift-compliance"><a class="anchor" href="#all-report-jobs-tab_using-openshift-compliance"></a>All report jobs tab</h4>
+<div class="paragraph _abstract">
+<p>The <strong>All report jobs</strong> tab shows the current status and requester for each report job. The row expansion section shows completed jobs.</p>
+</div>
+<div class="paragraph">
+<p>The report jobs have the following groups:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Completed</dt>
+<dd>
+<p>Indicates which report jobs finished.</p>
+</dd>
+<dt class="hdlist1">Status</dt>
+<dd>
+<p>Displays the current state of each report job.</p>
+<div class="paragraph">
+<p>The following values define the report job status:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>Waiting</code></dt>
+<dd>
+<p>The report job is in the queue.</p>
+</dd>
+<dt class="hdlist1"><code>Preparing</code></dt>
+<dd>
+<p>The system is processing the report job.</p>
+</dd>
+<dt class="hdlist1"><code>Report ready for download</code></dt>
+<dd>
+<p>The report is ready and available for download.</p>
+</dd>
+<dt class="hdlist1"><code>Partial report ready for download</code></dt>
+<dd>
+<p>A report is partially complete and ready for download.</p>
+</dd>
+<dt class="hdlist1"><code>Report successfully sent</code></dt>
+<dd>
+<p>The report was successfully emailed.</p>
+</dd>
+<dt class="hdlist1"><code>Partial report successfully sent</code></dt>
+<dd>
+<p>A report is partially complete and was successfully emailed.</p>
+</dd>
+<dt class="hdlist1"><code>Report failed to generate</code></dt>
+<dd>
+<p>There was an issue with the report job. Hover to view the error message.</p>
+</dd>
+<dt class="hdlist1"><code>None</code></dt>
+<dd>
+<p>There are no recent jobs available.</p>
+</dd>
+</dl>
+</div>
+</dd>
+<dt class="hdlist1">Requester</dt>
+<dd>
+<p>Identifies the user or system account that initiated the report job.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="assessing-the-profile-compliance-across-clusters_using-openshift-compliance"><a class="anchor" href="#assessing-the-profile-compliance-across-clusters_using-openshift-compliance"></a>Assessing the profile compliance across clusters</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>By viewing the <strong>Coverage</strong> page, you can assess the profile compliance for nodes and platform resources across clusters.</p>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>You have installed the Compliance Operator version 1.6.0 or later.</p>
+<div class="paragraph">
+<p>For more information about how to install the Compliance Operator, see "Using the Compliance Operator with Red Hat Advanced Cluster Security for Kubernetes".</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>Currently, the compliance feature and the Compliance Operator evaluate only infrastructure and platform compliance.</p>
+</li>
+<li>
+<p>The compliance feature requires the Compliance Operator to be running and does <em>not</em> support Amazon Elastic Kubernetes Service (EKS).</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</li>
+<li>
+<p>You have created a compliance scan schedule.</p>
+<div class="paragraph">
+<p>For more information about how to create a compliance scan schedule, see "Customizing and automating your compliance scans".</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<div class="title">Procedure</div>
+<ul>
+<li>
+<p>In the RHACS portal, click <strong>Compliance &#8594; OpenShift Coverage</strong>.</p>
+</li>
+</ul>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="../../operating/compliance-operator-rhacs.html#compliance-operator-rhacs">Using the Compliance Operator with Red Hat Advanced Cluster Security for Kubernetes</a></p>
+</li>
+<li>
+<p><a href="../../operating/manage-compliance/using-openshift-compliance.html#customizing-and-automating-your-compliance-scans_using-openshift-compliance">Customizing and automating your compliance scans</a></p>
+</li>
+</ul>
+</div>
+<div class="sect2">
+<h3 id="coverage-page-overview_using-openshift-compliance"><a class="anchor" href="#coverage-page-overview_using-openshift-compliance"></a>OpenShift Coverage page overview</h3>
+<div class="paragraph _abstract">
+<p>When you view the <strong>Coverage</strong> page and apply a filter to a schedule, the system filters all results accordingly. This filter remains active for all coverage pages until you delete it. You can always view the results based on a single profile.</p>
+</div>
+<div class="paragraph">
+<p>You can select profiles grouped according to their associated benchmarks by using the toggle group. Tailored profiles appear under a dedicated <strong>Tailored Profiles</strong> tab.</p>
+</div>
+<div class="paragraph">
+<p>You calculate the compliance percentage based on the number of passed checks in relation to the total number of checks.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The <strong>Coverage</strong> page now only shows the results of the last scan. If the last scan fails, the Red&#160;Hat Advanced Cluster Security for Kubernetes (RHACS) deletes the previous results and you cannot see any information for this scan on the <strong>Coverage</strong> page.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>The <strong>Checks</strong> view lists the profile checks. Use this view to easily navigate and understand your compliance status.</p>
+</div>
+<div class="paragraph">
+<p>The profile check information has the following groups:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Check</dt>
+<dd>
+<p>The name of the profile check.</p>
+</dd>
+<dt class="hdlist1">Controls</dt>
+<dd>
+<p>Shows the various controls associated with each check.</p>
+</dd>
+<dt class="hdlist1">Fail status</dt>
+<dd>
+<p>Shows the checks that have failed and require your attention.</p>
+</dd>
+<dt class="hdlist1">Pass status</dt>
+<dd>
+<p>Shows the checks that have been successfully passed.</p>
+</dd>
+<dt class="hdlist1">Manual status</dt>
+<dd>
+<p>Shows the checks that require a manual review because they need additional organizational or technical knowledge that you cannot automate.</p>
+</dd>
+<dt class="hdlist1">Other status</dt>
+<dd>
+<p>Shows the checks with a status other than pass or fail, such as warnings or informational statuses.</p>
+</dd>
+<dt class="hdlist1">Compliance</dt>
+<dd>
+<p>Shows the overall compliance status and helps you to ensure that your environment meets the required standards.</p>
+</dd>
+</dl>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>A profile might show different numbers of checks across clusters. This can happen for the following reasons:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Clusters run different versions of the Compliance Operator. Compliance Operator releases can add or remove rules, which changes the number of checks for a given profile.</p>
+</li>
+<li>
+<p>A tailored profile has a different definition on each cluster.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>You can expect this behavior. Each cluster&#8217;s check results reflect the actual profile definition on that cluster. For more information, see "Understanding tailored profiles in compliance scans".</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>The <strong>Clusters</strong> view lists the clusters. Use this view to effectively monitor and manage your clusters.</p>
+</div>
+<div class="paragraph">
+<p>The cluster information has the following groups:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Cluster</dt>
+<dd>
+<p>The name of the cluster.</p>
+</dd>
+<dt class="hdlist1">Last scanned</dt>
+<dd>
+<p>Indicates when the system last scanned the individual clusters.</p>
+</dd>
+<dt class="hdlist1">Fail status</dt>
+<dd>
+<p>Shows the clusters whose scan has failed and which require your attention.</p>
+</dd>
+<dt class="hdlist1">Pass status</dt>
+<dd>
+<p>Shows the clusters that have successfully passed all checks.</p>
+</dd>
+<dt class="hdlist1">Manual status</dt>
+<dd>
+<p>Shows the checks that require a manual review because they need additional organizational or technical knowledge that you cannot automate.</p>
+</dd>
+<dt class="hdlist1">Other status</dt>
+<dd>
+<p>Shows the clusters that have a status other than pass or fail, such as warnings or informational alerts.</p>
+</dd>
+<dt class="hdlist1">Compliance</dt>
+<dd>
+<p>Shows the overall compliance status of your clusters and helps you to ensure that they meet the required standards.</p>
+</dd>
+</dl>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="../../operating/manage-compliance/using-openshift-compliance.html#understanding-tailored-profiles-in-compliance-scans_using-openshift-compliance">Understanding tailored profiles in compliance scans</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="monitoring-and-analyzing-the-health-of-your-clusters_using-openshift-compliance"><a class="anchor" href="#monitoring-and-analyzing-the-health-of-your-clusters_using-openshift-compliance"></a>Monitoring and analyzing the health of your clusters</h3>
+<div class="paragraph _abstract">
+<p>By viewing the status of a profile check, you can efficiently monitor and analyze the health of your clusters.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Wait until the Compliance Operator returns the scan results. It might take a few minutes.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>In the RHACS portal, click <strong>Compliance &#8594; OpenShift Coverage</strong>.</p>
+</li>
+<li>
+<p>Select a cluster to view the details of the individual scans.</p>
+</li>
+<li>
+<p>Optional: Choose the appropriate method to re-organize the information in the <strong>Coverage</strong> page.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>To filter the scan results based on a scan schedule, from the drop-down list, select the scan schedule. If you do not select a particular scan schedule, the system selects <strong>All scan schedules</strong> automatically.</p>
+</li>
+<li>
+<p>To filter the scan results based on an entity and its attributes, do any of the following tasks:</p>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>To select many entities and attributes, click the right arrow icon to add another search criteria.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>To filter the scan results based on a profile check, enter the name of the profile check in the search bar to view the status.</p>
+</li>
+<li>
+<p>To filter the scan results based on cluster attributes, from the drop-down list, select <strong>Cluster</strong>, and then select an attribute. Enter the details of the cluster attribute in the search bar to view the status.</p>
+<div class="paragraph">
+<p>The following values define the attributes of a cluster:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>ID</code></p>
+</li>
+<li>
+<p><code>Name</code></p>
+</li>
+<li>
+<p><code>Label</code></p>
+</li>
+<li>
+<p><code>Type</code></p>
+</li>
+<li>
+<p><code>Platform Type</code></p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Optional: From the <strong>Compliance status</strong> drop-down list, select one or more statuses by using which you want to filter the scan details.</p>
+<div class="paragraph">
+<p>The following values define how you want to filter the scan details:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Pass</code></p>
+</li>
+<li>
+<p><code>Fail</code></p>
+</li>
+<li>
+<p><code>Error</code></p>
+</li>
+<li>
+<p><code>Info</code></p>
+</li>
+<li>
+<p><code>Manual</code></p>
+</li>
+<li>
+<p><code>Not Applicable</code></p>
+</li>
+<li>
+<p><code>Inconsistent</code></p>
+</li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="compliance-scan-status-overview_using-openshift-compliance"><a class="anchor" href="#compliance-scan-status-overview_using-openshift-compliance"></a>Compliance scan status overview</h3>
+<div class="paragraph _abstract">
+<p>By understanding the compliance scan status, you can manage the overall security posture of your environment.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Status</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Fail</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The compliance check failed.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Pass</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The compliance check passed.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Not Applicable</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Skipped the compliance check because it was not applicable.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Info</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The compliance check gathered data, but RHACS could not make a pass or fail determination.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Error</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The compliance check failed due to a technical issue.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Manual</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">You must manually intervene to ensure compliance.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Inconsistent</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The compliance scan data is inconsistent, and requires closer inspection and targeted resolution.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="understanding-tailored-profiles-in-compliance-scans_using-openshift-compliance"><a class="anchor" href="#understanding-tailored-profiles-in-compliance-scans_using-openshift-compliance"></a>Understanding tailored profiles in compliance scans</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>Tailored profiles are custom compliance profiles that you create in the Compliance Operator and use in Red Hat Advanced Cluster Security for Kubernetes (RHACS). Tailored profiles build on standard compliance profiles provided by the Compliance Operator, such as Center for Internet Security (CIS), National Institute of Standards and Technology (NIST), Payment Card Industry Data Security Standard (PCI-DSS), and Security Technical Implementation Guide (STIG) benchmarks. You can use tailored profiles to extend existing benchmarks and customize the combination of rules that you are using.</p>
+</div>
+<div class="paragraph">
+<p>You create tailored profiles at the cluster level by using <code>TailoredProfile</code> custom resources (CRs), then use RHACS to schedule and manage scans across multiple clusters.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>RHACS does not currently create, copy, or synchronize tailored profiles between clusters.
+You must create the <code>TailoredProfile</code> CR on each cluster where you want to run the profile.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="sect2">
+<h3 id="supported-tailored-profile-types_using-openshift-compliance"><a class="anchor" href="#supported-tailored-profile-types_using-openshift-compliance"></a>Supported tailored profile types</h3>
+<div class="paragraph _abstract">
+<p>RHACS supports all <code>TailoredProfile</code> CR configurations available in the Compliance Operator.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 1. Tailored profile types</caption>
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Profile extension</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Profiles that extend a single standard profile by using the <code>extends</code> field</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Disabled rules</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Profiles that exclude specific compliance checks by using the <code>disableRules</code> field</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Enabled rules</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Profiles that explicitly enable compliance checks by using the <code>enableRules</code> field</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Manual rules</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Profiles that mark specific checks as requiring manual verification by using the <code>manualRules</code> field</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Modified values</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Profiles that override default values for compliance checks by using the <code>setValues</code> field</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Custom rules</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Profiles that include organization-specific checks by using the Compliance Operator <code>CustomRule</code> object</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Profile combination</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Profiles that combine checks from more than one standard profile by using <code>extends</code> entries or rule combinations</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="tailored-profile-workflow_using-openshift-compliance"><a class="anchor" href="#tailored-profile-workflow_using-openshift-compliance"></a>Tailored profile workflow</h3>
+<div class="paragraph _abstract">
+<p>Tailored profiles integrate with RHACS through the following workflow:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>You create <code>TailoredProfile</code> CRs in the Compliance Operator on each target cluster.
+The <code>TailoredProfile</code> resource specifies which standard profile to extend, which rules to enable or disable, and any custom values to apply.</p>
+</li>
+<li>
+<p>RHACS automatically discovers tailored profiles available on secured clusters.
+Tailored profiles appear in the RHACS compliance interface with standard profiles.</p>
+</li>
+<li>
+<p>From the RHACS portal, you select tailored profiles and schedule scans across one or more clusters.
+RHACS creates the necessary <code>ScanSettingBinding</code> resources on target clusters to start the scans.</p>
+</li>
+<li>
+<p>RHACS collects scan results from all clusters and aggregates them in the <strong>Coverage</strong> dashboard.
+Results from tailored profiles appear in a dedicated <strong>Tailored Profiles</strong> tab, separate from standard profile results.</p>
+</li>
+</ol>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="https://docs.redhat.com/en/documentation/openshift_container_platform/latest/html-single/security_and_compliance/index#compliance-new-tailored-profiles_compliance-tailor">Creating a new tailored profile</a></p>
+</li>
+<li>
+<p><a href="https://docs.redhat.com/en/documentation/openshift_container_platform/latest/html/security_and_compliance/compliance-operator#compliance-operator-checkresult-custom-metadata-configure-customrules_compliance-operator-checkresult-metadata">Adding custom labels and annotations to a <code>CustomRule</code> object</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="tailored-profiles-appearance_using-openshift-compliance"><a class="anchor" href="#tailored-profiles-appearance_using-openshift-compliance"></a>How tailored profiles appear in RHACS</h3>
+<div class="paragraph _abstract">
+<p>Tailored profiles behave like built-in profiles in most respects, with the following differences:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Scan schedules</dt>
+<dd>
+<p>When you create or edit a scan schedule, the profile selection table includes a <strong>Type</strong> column that displays <strong>Built-in</strong> for built-in profiles and <strong>Tailored</strong> for tailored profiles. You can select both types together in the same scan schedule.</p>
+</dd>
+<dt class="hdlist1">CSV reports</dt>
+<dd>
+<p>In downloaded CSV compliance reports, the <strong>Profile type</strong> column displays <strong>Tailored Profile</strong> instead of <strong>Profile</strong>. The <strong>Control Reference</strong> column displays <strong>N/A</strong> for tailored profiles because tailored profile names do not map to a known compliance standard.</p>
+</dd>
+<dt class="hdlist1">Coverage page</dt>
+<dd>
+<p>On the <strong>Coverage</strong> page, tailored profiles appear under a dedicated <strong>Tailored Profiles</strong> tab.</p>
+</dd>
+</dl>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Tailored profiles with the same name can produce different check counts across clusters. Because each cluster manages its own tailored profile as a Kubernetes resource, they can differ in several ways:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Different sets of enabled or disabled rules.</p>
+</li>
+<li>
+<p>Extending different base profiles.</p>
+</li>
+<li>
+<p>Extending the same base profile but on clusters running different Compliance Operator versions, which can cause the base profile itself to contain different rules.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>You can expect this behavior. Each cluster&#8217;s check results reflect the actual tailored profile definition on that cluster.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="rhacs-compliance-tailored-profile-troubleshooting_using-openshift-compliance"><a class="anchor" href="#rhacs-compliance-tailored-profile-troubleshooting_using-openshift-compliance"></a>Troubleshooting tailored profiles in RHACS</h3>
+<div class="paragraph _abstract">
+<p>If tailored profiles do not appear in RHACS, check the status of the tailored profile.</p>
+</div>
+<div class="ulist">
+<div class="title">Procedure</div>
+<ul>
+<li>
+<p>Check the status of the tailored profile:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get tailoredprofile &lt;profile_name&gt; <span class="nt">-n</span> openshift-compliance <span class="nt">-o</span> yaml</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Look for the <code>status.state</code> field. A ready profile shows <code>status.state: READY</code>.</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="rhacs-compliance-tailored-profile-requirements_using-openshift-compliance"><a class="anchor" href="#rhacs-compliance-tailored-profile-requirements_using-openshift-compliance"></a>Tailored profile requirements and support</h3>
+<div class="paragraph _abstract">
+<p>Tailored profiles in Red Hat Advanced Cluster Security for Kubernetes (RHACS) have specific version requirements and naming conventions.
+Understanding these requirements helps you plan your compliance scanning strategy across multiple clusters and OpenShift Container Platform versions.</p>
+</div>
+<div class="paragraph">
+<p>Tailored profiles are supported in RHACS version 4.11 and later. For information about Compliance Operator and OpenShift Container Platform version support, see the Compliance Operator release notes.</p>
+</div>
+<div class="paragraph">
+<p>Compliance benchmark content can change between Compliance Operator versions. The same tailored profile might produce different results on clusters running different versions of the Operator. This is a known limitation related to upstream compliance content changes, not a RHACS limitation.</p>
+</div>
+<div class="paragraph">
+<p>For details about compliance content changes, see the Compliance Operator release notes.</p>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="https://docs.openshift.com/container-platform/latest/security/compliance_operator/co-scans/compliance-operator-tailor.html">Creating tailored profiles in the Compliance Operator</a></p>
+</li>
+<li>
+<p><a href="https://docs.openshift.com/container-platform/latest/security/compliance_operator/co-concepts/compliance-operator-understanding.html">Understanding the Compliance Operator</a></p>
+</li>
+<li>
+<p><a href="https://docs.openshift.com/container-platform/latest/security/compliance_operator/co-scans/compliance-scans.html">Understanding compliance scan results</a></p>
+</li>
+<li>
+<p><a href="https://docs.openshift.com/container-platform/latest/security/compliance_operator/co-scans/compliance-operator-troubleshooting.html">Troubleshooting the Compliance Operator</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+      </div>
+    </div>
+  </div>
+  <script src="https://assets.openshift.net/content/modernizr.js" type="text/javascript"></script>
+  <script src="https://assets.openshift.net/content/subdomain.js" type="text/javascript"></script>
+  <script src="https://assets.openshift.net/content/nav-tertiary.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/bootstrap-offcanvas.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/reformat-html.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/hc-search.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/page-loader.js" type="text/javascript"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/clipboard.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/collapsible.js" type="text/javascript"></script>
+  <script>
+  var dk = 'openshift-acs';
+  var version = 'Branch Build';
+
+  var distros = {
+    'openshift-origin': ['docs_origin', version],
+    // specific labels are used for OSD instead of the URL filter, due to its unusual URL structure; assume v4
+    'openshift-dedicated': ['docs_dedicated_v4'],
+    'openshift-online': ['docs_online', version],
+    'openshift-enterprise': ['docs_cp', version],
+    'openshift-telco': ['docs_telco', version],
+    'openshift-aro' : ['docs_aro', version],
+    'openshift-rosa' : ['docs_rosa'],
+    'openshift-acs' : ['docs_acs', version],
+    'openshift-serverless' : ['docs_serverless', version],
+    'openshift-pipelines' : ['docs_pipelines', version],
+    'openshift-builds' : ['docs_builds', version],
+    'openshift-gitops' : ['docs_gitops', version],
+    'openshift-lightspeed' : ['docs_lightspeed', version],
+    'openshift-service-mesh' : ['docs_service_mesh', version]
+  };
+
+  // only OSD v3 docs have the version variable specified
+  if (dk == "openshift-dedicated" && version == "3") {
+    distros['openshift-dedicated'] = ['docs_dedicated_v3']
+  }
+
+  distros[dk] ? hcSearchCategory.apply(null, distros[dk]) : hcSearchCategory("docs");
+  </script>
+  <script type="text/javascript">
+  /*<![CDATA[*/
+  $(document).ready(function() {
+    $("[id^='topicGroup']").on('show.bs.collapse', function(event) {
+      if (!($(event.target).attr('id').match(/^topicSubGroup/))) {
+        $(this).parent().find("[id^='tgSpan']").toggleClass("fa-angle-right fa-angle-down");
+      }
+    });
+    $("[id^='topicGroup']").on('hide.bs.collapse', function(event) {
+      if (!($(event.target).attr('id').match(/^topicSubGroup/))) {
+        $(this).parent().find("[id^='tgSpan']").toggleClass("fa-angle-right fa-angle-down");
+      }
+    });
+    $("[id^='topicSubGroup']").on('show.bs.collapse', function() {
+      $(this).parent().find("[id^='sgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubGroup']").on('hide.bs.collapse', function() {
+      $(this).parent().find("[id^='sgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubSubGroup']").on('show.bs.collapse', function() {
+      $(this).parent().find("[id^='ssgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubSubGroup']").on('hide.bs.collapse', function() {
+      $(this).parent().find("[id^='ssgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+
+    const collapsibleContent = document.getElementsByTagName("details");
+    for (var i = 0; i < collapsibleContent.length; i++) {
+      collapsibleContent[i].setAttribute("open", "");
+    }
+
+  });
+  /*]]>*/
+  </script>
+
+  <footer id="rh">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-2">
+                <img src="https://assets.openshift.com/hubfs/images/logos/Logo-RedHat-A-Reverse-RGB.svg" class="img-fluid" alt="Red Hat" style="height: 30px;">
+            </div>
+
+            <div class="col-sm-3">
+                <p class="text-nowrap">Copyright © 2021 Red Hat, Inc.</span></p>
+            </div>
+
+            <div class="col">
+                <nav class="nav">
+                    <a target="_blank" href="https://www.redhat.com/en/about/privacy-policy" class="nav-link">Privacy statement</a>
+                    <a target="_blank" href="https://www.openshift.com/legal/terms/" class="nav-link">Terms of use</a>
+                    <a target="_blank" href="https://www.redhat.com/en/about/all-policies-guidelines" class="nav-link">All policies and guidelines</a>
+                </nav>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Adobe DTM -->
+<script type="text/javascript">
+if (("undefined" !== typeof _satellite) && ("function" === typeof _satellite.pageBottom)) {
+   _satellite.pageBottom();
+}
+</script>
+<!-- End Adobe DTM -->
+
+  <!-- adjust page css based on breadcrumb and/or resize -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      if ($(window).width() >= 1008) {
+        adjustSide();
+        adjustToc();
+        adjustMain();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if ($(window).width() >= 1008) {
+        adjustSide();
+        adjustToc();
+        adjustMain();
+      } else if ($(window).width() < 1008) {
+        sidebar.classList.remove('wide');
+        document.querySelector('#hc-search').classList.remove('wide');
+        if (sidebar.classList.contains('open')) {
+          sidebar.style.display = 'block';
+        } else {
+          sidebar.style.display = 'none';
+        }
+        document.querySelector('.main').style.paddingTop = '0px';
+      }
+    });
+
+    function adjustSide() {
+      sidebar.classList.add('wide');
+      document.querySelector('#hc-search').classList.add('wide');
+      sidebar.style.display = 'block';
+      document.querySelector('.sidebar').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 125), 10) + "px";
+      document.querySelector('#hc-search').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 95), 10) + "px";
+    }
+
+    function adjustToc() {
+      if (document.querySelector('#toc') !== null) {
+        document.querySelector('#toc').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 90), 10) + "px";
+      }
+    }
+
+    function adjustMain() {
+      document.querySelector('html').style.scrollPaddingTop = parseInt((document.querySelector('.breadcrumb').offsetHeight + 90), 10) + "px";
+      document.querySelector('.main').style.paddingTop = parseInt((document.querySelector('.breadcrumb').offsetHeight - 70), 10) + "px";
+    }
+
+  </script>
+
+  <!-- remove toc active class when page is loaded -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      var tocItems = $("#toc a");
+
+      for (let i = 0; i < tocItems.length; i++) {
+        tocItems[i].classList.remove("toc-active");
+      }
+    })
+  </script>
+
+  <!-- maintain sidebar scroll position between page loads -->
+  <script type="text/javascript">
+    let sidebar = document.querySelector(".sidebar");
+    let scrolltop = localStorage.getItem("sidebar-scroll");
+
+    if (scrolltop == null) {
+      sidebar.scrollTop = parseInt(top, 10);
+    }
+
+    window.addEventListener("beforeunload", () => {
+      localStorage.setItem("sidebar-scroll", sidebar.scrollTop);
+    });
+
+    window.addEventListener('load', () => {
+      sidebar.scrollTo(0, scrolltop)
+    })
+  </script>
+
+  <!-- open/close the nav -->
+  <script type="text/javascript">
+    function closeNav() {
+      let sidebar = document.querySelector(".sidebar");
+      sidebar.style.display = "none";
+      sidebar.classList.remove('open');
+    }
+
+    function openNav() {
+      let sidebar = document.querySelector(".sidebar");
+      let hc_search = document.querySelector('#hc-search');
+      sidebar.style.display = "block";
+      sidebar.style.top = "0px";
+      hc_search.style.top = 'unset';
+      sidebar.classList.add('open');
+    }
+  </script>
+
+  <!-- clear and add toc-active to clicked toc link -->
+  <script type="text/javascript">
+  $("#toc a").click(function() {
+    var tocItems = $("#toc a");
+    for (let i = 0; i < tocItems.length; i++) {
+      tocItems[i].classList.remove("toc-active");
+    }
+    this.classList.add("toc-active");
+  });
+  </script>
+
+  <!-- update active toc class when mouse scrolls -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      window.addEventListener("wheel", () => {
+
+        const ioConfiguration = {
+          "rootMargin": "-120px 0px -400px 0px",
+          "threshold": 0
+        };
+
+        const observer = new IntersectionObserver(setCurrent, ioConfiguration, entries => {
+          entries.forEach(entry => {
+            var id = entry.target.getAttribute('id');
+            //fight with js
+            document.querySelector(`#toc li a[href="#${id}"]`).classList.remove('toc-active');
+          });
+        });
+
+        //track all h1-4 headings that have an id
+        document.querySelectorAll('.main h2[id], .main h3[id]').forEach((h) => {
+          observer.observe(h);
+        });
+
+        //runs when the IntersectionObserver fires
+        function setCurrent(e) {
+          var allTocLinks = document.querySelectorAll("#toc li a");
+          if (allTocLinks !== undefined) {
+            e.map(i => {
+              if (i.isIntersecting && i.intersectionRatio >= 1) {
+                allTocLinks.forEach(link => link.classList.remove("toc-active"));
+                document.querySelector(`#toc li a[href="#${i.target.id}"]`).classList.add('toc-active')
+              }
+            })
+          }
+        };
+
+        //make clicked toc item active and stop IntersectionObserver
+        $("#toc a").click(function() {
+          //stop tracking all h1-4 headings that have an id
+          document.querySelectorAll('.main h2[id], .main h3[id]').forEach((h) => {
+            observer.unobserve(h);
+          });
+          var tocItems = $("#toc a");
+          if (tocItems !== undefined) {
+            for (let i = 0; i < tocItems.length; i++) {
+              tocItems[i].classList.remove("toc-active");
+            };
+            this.classList.add("toc-active");
+          }
+        })
+      })
+    })
+  </script>
+
+  <!--handle page scroll top and bottom, add toc-active -->
+  <script type="text/javascript">
+    document.addEventListener('scroll', () => {
+      //scroll to bottom
+      if(document.documentElement.scrollHeight === window.pageYOffset + window.innerHeight) {
+        var tocItems = $("#toc a");
+        for (let i = 0; i < tocItems.length; i++) {
+          tocItems[i].classList.remove("toc-active")
+          };
+          tocItems[tocItems.length - 1].classList.add("toc-active");
+        };
+      //scroll to top
+      if(window.pageYOffset === 0) {
+        var tocItems = $("#toc a");
+        for (let i = 0; i < tocItems.length; i++) {
+          tocItems[i].classList.remove("toc-active");
+          };
+          tocItems[0].classList.add("toc-active");
+        };
+      })
+  </script>
+
+  <!-- adjust alerts on mobile -->
+  <script type="text/javascript">
+    alert = document.querySelector('#support-alert')
+    window.addEventListener("wheel", () => {
+      if ($(window).width() < 1008) {
+        //adjust alert
+        if(window.pageYOffset > 0) {
+          if(alert !== null) {
+            document.querySelector('#support-alert').style.position = "fixed";
+            document.querySelector('#support-alert').style.bottom = "0px";
+            document.querySelector('#support-alert').style.margin = "5px";
+            document.querySelector('#support-alert').style.zIndex = "9999999";
+          }
+        }
+      }
+   });
+    window.addEventListener('resize', () => {
+      if ($(window).width() >= 1008) {
+        if(alert !== null) {
+          document.querySelector('#support-alert').style.removeProperty('position');
+          document.querySelector('#support-alert').style.removeProperty('bottom');
+          document.querySelector('#support-alert').style.removeProperty('margin');
+          document.querySelector('#support-alert').style.removeProperty('zIndex');
+        }
+      }
+    })
+  </script>
+
+  <!-- hide footer after 3 seconds -->
+  <script type="text/javascript">
+    const hideFooter = () => {
+      document.querySelector('footer#rh, footer.footer-origin-docs').style.display = "none";
+    };
+
+    window.addEventListener('load', function() {
+      setTimeout(hideFooter, 3000);
+    });
+  </script>
+</body>
+</html>

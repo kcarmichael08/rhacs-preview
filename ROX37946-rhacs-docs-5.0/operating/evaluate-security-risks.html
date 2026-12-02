@@ -1,0 +1,2437 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]> <html class="ie8"> <![endif]-->
+<!--[if IE 9]> <html class="ie9"> <![endif]-->
+<!--[if gt IE 9]><!-->
+<html>
+<!--<![endif]-->
+
+<head>
+  <meta charset="utf-8">
+  <meta content="IE=edge" http-equiv="X-UA-Compatible">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  
+  
+  
+  <title>Evaluating security risks | Operating | Red Hat Advanced Cluster Security for Kubernetes Branch Build</title>
+  <link href="https://assets.openshift.net/content/subdomain.css" rel="stylesheet" type="text/css"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/search.css" rel="stylesheet" media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/autumn.css" rel="stylesheet"  media="screen"/>
+  <link href="https://assets.openshift.net/content/subdomain/touch-icon-precomposed.png" rel="apple-touch-icon-precomposed" type="image/png"/>
+  <link href="https://assets.openshift.net/content/subdomain/favicon32x32.png" rel="shortcut icon" type="text/css"/>
+  <link href="https://assets.openshift.net/content/osh-nav-footer.css" rel="stylesheet" type="text/css" media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/docs.css" rel="stylesheet"  media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/print.css" rel="stylesheet" type="text/css" media="print"/>
+  <!--[if IE]><link rel="shortcut icon" href="https://assets.openshift.net/content/subdomain/favicon.ico"><![endif]-->
+  <!-- or, set /favicon.ico for IE10 win -->
+  <meta content="OpenShift" name="application-name">
+  <meta content="#000000" name="msapplication-TileColor">
+  <meta content="https://assets.openshift.net/content/subdomain/touch-icon-precomposed.png" name="msapplication-TileImage">
+
+  <!-- Adobe DTM -->
+  <script src="//www.redhat.com/dtm.js" type="text/javascript"></script>
+  <!-- End Adobe DTM -->
+
+  <script id="trustarc" src="https://static.redhat.com/libs/redhat/marketing/latest/trustarc/trustarc.js"></script>
+
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined"
+        rel="stylesheet">
+
+</head>
+
+<body onload="selectVersion('Branch Build');">
+  <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-PMDVKG"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<nav id="main">
+  <div class="container">
+    <div class="row">
+      <div class="navbar navbar-default navbar-openshift" role="navigation">
+        <div class="navbar-header">
+            <a href="#nav-main" class="dropdown-toggle navbar-menu-toggle hidden visible-xs" data-toggle="collapse">
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+            </a>
+          <a class="navbar-brand" href="/"></a>
+        </div>
+        <div id="nav-main" class="navbar-collapse collapse">
+          <ul class="nav navbar-nav">
+            <li id="products" class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="true">
+                Products <span class="fa fa-angle-down"></span>
+              </a>
+              <div class="dropdown-menu">
+                <div class="row flex-column flex-md-row">
+                  <div class="col-xs-12 col-sm-3">
+                    <h3>Overview</h3>
+                    <ul class="nav flex-column">
+                      <li><a target="_blank" href="https://www.openshift.com/products/features/">Features</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/products/pricing/">Pricing</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-xs-12 col-sm-9">
+                    <h3>Featured Products</h3>
+                    <ul class="nav">
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/container-platform/">Red Hat OpenShift Container&nbsp;Platform</a>
+                        <p class="d-none d-md-block">Build, deploy and manage your applications across cloud- and on-premise infrastructure</p>
+                      </li>
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/dedicated/">Red Hat OpenShift Dedicated</a>
+                        <p class="d-none d-md-block">Single-tenant, high-availability Kubernetes clusters in the public cloud</p>
+                      </li>
+
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/online/">Red Hat OpenShift Online</a>
+                        <p class="d-none d-md-block">The fastest way for developers to build, host and scale applications in the public cloud</p>
+                      </li>
+
+                      <li class="nav-item">
+                        <a target="_blank" href="https://www.openshift.com/products/">All products <span class="fa fa-angle-right"></span></a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li id="learn" class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Learn <span class="fa fa-angle-down"></span>
+              </a>
+              <div class="dropdown-menu">
+                <div class="row flex-md-nowrap">
+                  <div class="col-xs-12 col-sm-6">
+                    <h3>Learn</h3>
+                    <ul class="nav">
+                      <li><a target="_blank" href="https://www.openshift.com/learn/what-is-openshift/">What is OpenShift</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/get-started/">Get started</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/partners/">Partners</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/success-stories/">Customer success stories</a></li>
+                      <li><a target="_blank" href="https://blog.openshift.com">Blog</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/resources/">Resources</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-xs-12 col-sm-6">
+                    <h3>Technology Topics</h3>
+                    <ul class="nav">
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/knative/">Knative</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/security/">Security</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/kubernetes/">Kubernetes</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/service-brokers/">Service Brokers</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Community <span class="fa fa-angle-down"></span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a target="_blank" href="https://commons.openshift.org">OpenShift Commons</a></li>
+                <li><a target="_blank" href="https://www.okd.io">Open Source (OKD)</a></li>
+                <li><a target="_blank" href="https://www.openshift.com/community/programs/startups/">Startups</a></li>
+                <li><a target="_blank" href="https://www.openshift.com/community/programs/grants/">Grants</a></li>
+              </ul>
+            </li>
+
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Support <span class="fa fa-angle-down"></span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a target="_blank" href="https://help.openshift.com">Help Center</a></li>
+                <li><a href="https://docs.openshift.com">OpenShift Docs</a></li>
+              </ul>
+            </li>
+
+            <li><a target="_blank" class="nav-sign-up" href="https://www.openshift.com/trial/">Free Trial</a></li>
+
+            <li><a target="_blank" href="https://manage.openshift.com" class="nav-sign-in">Log In <span class="fa fa-angle-right"></span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+  
+  <div class="container">
+    <button id="hc-open-btn" class="open-btn-sm" onclick="openNav()" aria-label="Open"><span class="fa fa-bars" /></button>
+    <ol class="breadcrumb hide-for-print">
+      
+
+      
+
+      
+
+      
+
+      
+        <span>
+          <div class="alert alert-info" role="primary" id="support-info">
+            <strong>Starting on March 12, 2025, OpenShift docs will only be available at <a href="https://docs.redhat.com/en/" style="color: #0C5460 !important" class="link-primary">docs.redhat.com</a>. From that time on, docs.openshift.com links will automatically redirect to their locations on docs.redhat.com.
+            </strong>
+          </div>
+        </span>
+      
+
+      
+
+      
+
+      
+      
+
+      
+
+      
+
+
+      
+
+      
+
+
+      
+
+      
+
+      <li class="sitename">
+        <a href="/">
+          Documentation</a>
+      </li>
+      <li class="hidden-xs active">
+        
+            <a href="https://docs.openshift.com/acs/Branch Build/welcome/index.html">
+              Red Hat Advanced Cluster Security for Kubernetes
+            </a>
+            <select id="version-selector" onchange="versionSelector(this);">
+              <option value="4.6">4.6</option>
+              <option value="4.5">4.5</option>
+              <option value="4.4">4.4</option>
+              <option value="4.3">4.3</option>
+              <option value="4.2">4.2</option>
+              <option value="4.1">4.1</option>
+              <option value="4.0">4.0</option>
+              <option value="3.74">3.74</option>
+              <option value="3.73">3.73</option>
+              <option value="3.72">3.72</option>
+              <option value="3.71">3.71</option>
+              <option value="3.70">3.70</option>
+              <option value="3.69">3.69</option>
+              <option value="3.68">3.68</option>
+              <option value="3.67">3.67</option>
+              <option value="3.66">3.66</option>
+              <option value="3.65">3.65</option>
+            </select>
+        
+      </li>
+      <li class="hidden-xs active">
+        <a href="../operating/view-dashboard.html">Operating</a>
+      </li>
+      
+      
+      <li class="hidden-xs active">
+        Evaluating security risks
+      </li>
+      
+        <span text-align="right" style="float: right !important">
+          <a href="https://github.com/openshift/openshift-docs/commits/rhacs-docs-Branch Build/operating/evaluate-security-risks.adoc">
+            <span class="material-icons-outlined" title="Page history">history
+            </span>
+          </a>
+          
+            <a href="https://issues.redhat.com/secure/CreateIssueDetails!init.jspa?pid=12331224&issuetype=1&components=12366876&priority=4&summary=[rhacs-docs-Branch Build]+Issue+in+file+operating/evaluate-security-risks.adoc">
+              <span class="material-icons-outlined" title="Open an issue">bug_report
+              </span>
+            </a>
+            <a href="javascript: void(0);" onclick="window.print()">
+              <span class="material-icons-outlined" title="Print page (Save as PDF)">picture_as_pdf</span>
+            </a>
+          
+        </span>
+      
+    </ol>
+    <div class="row row-offcanvas row-offcanvas-left">
+      <div class="col-xs-8 col-sm-3 col-md-3 sidebar sidebar-offcanvas hide-for-print">
+        <div class="row-fluid">
+          <div id="btn-close">
+            <button id="hc-close-btn" onclick="closeNav()" class="close-btn-sm" aria-label="close"><span class="fa fa-times" /></button>
+          </div>
+          <div id="hc-search">
+            <input id="hc-search-input" type="text" aria-label="search">
+            <button id="hc-search-btn" aria-label="search"><span class="fa fa-search" /></button>
+          </div>
+        </div>
+        <ul class="nav nav-sidebar">
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup0"><span id="tgSpan0" class="fa fa-angle-right"></span>About</a>
+      <ul id="topicGroup0" class="collapse  list-unstyled">
+            <li><a class="" href="../welcome/index.html">Welcome</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup1"><span id="tgSpan1" class="fa fa-angle-right"></span>Release notes</a>
+      <ul id="topicGroup1" class="collapse  list-unstyled">
+            <li><a class="" href="../release_notes/50-release-notes.html">Red Hat Advanced Cluster Security for Kubernetes 5.0</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup2"><span id="tgSpan2" class="fa fa-angle-right"></span>RHACS Cloud Service</a>
+      <ul id="topicGroup2" class="collapse  list-unstyled">
+            <li><a class="" href="../cloud_service/rhacs-cloud-service-service-description.html">Service description</a></li>
+            <li><a class="" href="../cloud_service/acs-cloud-responsibility-matrix.html">Overview of responsibilities for RHACS Cloud Service</a></li>
+            <li><a class="" href="../cloud_service/acscs-architecture.html">RHACS Cloud Service architecture</a></li>
+            <li><a class="" href="../cloud_service/getting-started-rhacs-cloud-ocp.html">Getting started with RHACS Cloud Service</a></li>
+            <li><a class="" href="../cloud_service/acscs-default-requirements.html">Default resource requirements for RHACS Cloud Service</a></li>
+            <li><a class="" href="../cloud_service/acscs-recommended-requirements.html">Recommended resource requirements for RHACS Cloud Service</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-2-6"><span id="sgSpan-2-6" class="fa fa-caret-right"></span>&nbsp;Setting up RHACS Cloud Service with Red Hat OpenShift secured clusters</a>
+              <ul id="topicSubGroup-2-6" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../cloud_service/installing_cloud_ocp/cloud-create-instance-ocp.html">Creating a RHACS Cloud Service instance on Red Hat Cloud</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_ocp/cloud-ocp-create-project.html">Creating a project on your Red Hat OpenShift secured cluster</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_ocp/init-bundle-cloud-ocp-generate.html">Generating a cluster registration secret or init bundle for secured clusters</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_ocp/init-bundle-cloud-ocp-apply.html">Applying a cluster registration secret or init bundle for secured clusters</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_ocp/cloud-install-operator.html">Installing the RHACS Operator for RHACS Cloud Service</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_ocp/install-secured-cluster-cloud-ocp.html">Installing secured cluster services from RHACS Cloud Service</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_ocp/configuring-the-proxy-for-secured-cluster-services-in-rhacs-cloud-service.html">Configuring the proxy for secured cluster services in RHACS Cloud Service</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_ocp/verify-installation-cloud-ocp.html">Verifying installation of secured clusters</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-2-7"><span id="sgSpan-2-7" class="fa fa-caret-right"></span>&nbsp;Setting up RHACS Cloud Service with Kubernetes secured clusters</a>
+              <ul id="topicSubGroup-2-7" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../cloud_service/installing_cloud_other/cloud-create-instance-other.html">Creating a RHACS Cloud Service instance for Kubernetes clusters</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_other/init-bundle-cloud-other-generate.html">Generating a cluster registration secret or init bundle for Kubernetes secured clusters</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_other/init-bundle-cloud-other-apply.html">Applying a cluster registration secret or init bundle for Kubernetes secured clusters</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_other/install-secured-cluster-cloud-other.html">Installing secured cluster services from RHACS Cloud Service on Kubernetes clusters</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_other/verify-installation-cloud-other.html">Verifying installation of secured clusters</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-2-8"><span id="sgSpan-2-8" class="fa fa-caret-right"></span>&nbsp;Upgrading RHACS Cloud Service</a>
+              <ul id="topicSubGroup-2-8" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../cloud_service/upgrading-cloud/upgrade-cloudsvc-operator.html">Upgrading secured clusters in RHACS Cloud Service by using the Operator</a></li>
+                  <li><a class="" href="../cloud_service/upgrading-cloud/upgrade-cloudsvc-helm.html">Upgrading secured clusters in RHACS Cloud Service by using Helm charts</a></li>
+                  <li><a class="" href="../cloud_service/upgrading-cloud/upgrade-cloudsvc-roxctl.html">Upgrading secured clusters in RHACS Cloud Service by using the roxctl CLI</a></li>              </ul>
+            </li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup3"><span id="tgSpan3" class="fa fa-angle-right"></span>Architecture</a>
+      <ul id="topicGroup3" class="collapse  list-unstyled">
+            <li><a class="" href="../architecture/acs-architecture.html">RHACS architecture</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup4"><span id="tgSpan4" class="fa fa-angle-right"></span>Installing</a>
+      <ul id="topicGroup4" class="collapse  list-unstyled">
+            <li><a class="" href="../installing/acs-high-level-overview.html">High-level RHACS installation overview</a></li>
+            <li><a class="" href="../installing/acs-default-requirements.html">Default resource requirements for RHACS</a></li>
+            <li><a class="" href="../installing/acs-recommended-requirements.html">Recommended resource requirements for RHACS</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-4-3"><span id="sgSpan-4-3" class="fa fa-caret-right"></span>&nbsp;Installing RHACS on Red Hat OpenShift</a>
+              <ul id="topicSubGroup-4-3" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../installing/installing_ocp/install-central-ocp.html">Installing Central services for RHACS on Red Hat OpenShift</a></li>
+                  <li><a class="" href="../installing/installing_ocp/install-central-config-options-ocp.html">Configuring Central configuration options for RHACS using the Operator</a></li>
+                  <li><a class="" href="../installing/installing_ocp/init-bundle-ocp.html">Generating and applying a cluster registration secret or init bundle for RHACS on Red Hat OpenShift</a></li>
+                  <li><a class="" href="../installing/installing_ocp/install-secured-cluster-ocp.html">Installing Secured Cluster services for RHACS on Red Hat OpenShift</a></li>
+                  <li><a class="" href="../installing/installing_ocp/install-secured-cluster-config-options-ocp.html">Configuring Secured Cluster services options for RHACS using the Operator</a></li>
+                  <li><a class="" href="../installing/installing_ocp/verify-installation-rhacs-ocp.html">Verifying installation of RHACS on Red Hat OpenShift</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-4-4"><span id="sgSpan-4-4" class="fa fa-caret-right"></span>&nbsp;Installing RHACS on other platforms</a>
+              <ul id="topicSubGroup-4-4" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../installing/installing_other/install-rhacs-other.html">High-level overview of installing RHACS on other platforms</a></li>
+                  <li><a class="" href="../installing/installing_other/install-central-other.html">Installing Central services for RHACS on other platforms</a></li>
+                  <li><a class="" href="../installing/installing_other/init-bundle-other.html">Generating and applying a cluster registration secret or init bundle for RHACS on other platforms</a></li>
+                  <li><a class="" href="../installing/installing_other/install-secured-cluster-other.html">Installing Secured Cluster services for RHACS on other platforms</a></li>
+                  <li><a class="" href="../installing/installing_other/verify-installation-rhacs-other.html">Verifying installation of RHACS on other platforms</a></li>              </ul>
+            </li>
+            <li><a class="" href="../installing/uninstall-acs.html">Uninstalling Red Hat Advanced Cluster Security for Kubernetes</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup5"><span id="tgSpan5" class="fa fa-angle-right"></span>Configuring</a>
+      <ul id="topicGroup5" class="collapse  list-unstyled">
+            <li><a class="" href="../configuration/add-custom-certificates.html">Adding custom certificates</a></li>
+            <li><a class="" href="../configuration/add-trusted-ca.html">Adding trusted certificate authorities</a></li>
+            <li><a class="" href="../configuration/internal-certificate-authority-rotation-for-rhacs.html">Internal certificate authority rotation for RHACS</a></li>
+            <li><a class="" href="../configuration/reissue-internal-certificates.html">Reissuing internal certificates</a></li>
+            <li><a class="" href="../configuration/add-security-notices.html">Adding security notices</a></li>
+            <li><a class="" href="../configuration/customizing-platform-components.html">Customizing platform components</a></li>
+            <li><a class="" href="../configuration/enable-offline-mode.html">Enabling offline mode</a></li>
+            <li><a class="" href="../configuration/enable-alert-data-retention.html">Enabling alert data retention</a></li>
+            <li><a class="" href="../configuration/expose-portal-over-http.html">Exposing the RHACS portal over HTTP</a></li>
+            <li><a class="" href="../configuration/configure-automatic-upgrades.html">Configuring automatic upgrades for manifest-installed secured clusters</a></li>
+            <li><a class="" href="../configuration/configure-inactive-cluster-deletion.html">Configuring automatic removal of nonactive clusters</a></li>
+            <li><a class="" href="../configuration/configure-proxy.html">Configuring a proxy for external network access</a></li>
+            <li><a class="" href="../configuration/generate-diagnostic-bundle.html">Generating a diagnostic bundle</a></li>
+            <li><a class="" href="../configuration/configure-endpoints.html">Configuring endpoints</a></li>
+            <li><a class="" href="../configuration/monitor-acs.html">Monitoring</a></li>
+            <li><a class="" href="../configuration/configure-audit-logging.html">Enabling audit logging</a></li>
+            <li><a class="" href="../configuration/configure-api-token.html">Configuring API tokens</a></li>
+            <li><a class="" href="../configuration/using-rhacs-with-gitops.html">Using RHACS with GitOps</a></li>
+            <li><a class="" href="../configuration/declarative-configuration-using.html">Using declarative configuration</a></li>
+            <li><a class="" href="../configuration/inviting-users-to-your-rhacs-instance.html">Inviting users to your RHACS instance</a></li>
+            <li><a class="" href="../configuration/managing-preview-features.html">Managing preview features</a></li>
+            <li><a class="" href="../configuration/configuring-and-integrating-the-rhacs-plugin-with-red-hat-developer-hub.html">Configuring and integrating the RHACS plugin with Red Hat Developer Hub</a></li>
+            <li><a class="" href="../configuration/accessing-vulnerability-information-in-web-console.html">Accessing vulnerability information in the OpenShift Container Platform web console</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup6"><span id="tgSpan6" class="fa fa-angle-down"></span>Operating</a>
+      <ul id="topicGroup6" class="collapse in list-unstyled">
+            <li><a class="" href="../operating/view-dashboard.html">Viewing the dashboard</a></li>
+            <li><a class="" href="../operating/compliance-operator-rhacs.html">Using Compliance Operator with RHACS</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-6-2"><span id="sgSpan-6-2" class="fa fa-caret-right"></span>&nbsp;Managing compliance</a>
+              <ul id="topicSubGroup-6-2" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../operating/manage-compliance/compliance-feature-overview.html">Compliance feature overview</a></li>
+                  <li><a class="" href="../operating/manage-compliance/using-openshift-compliance.html">Using OpenShift compliance</a></li>              </ul>
+            </li>
+            <li><a class=" active" href="../operating/evaluate-security-risks.html">Evaluating security risks</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-6-4"><span id="sgSpan-6-4" class="fa fa-caret-right"></span>&nbsp;Using policies to provide security</a>
+              <ul id="topicSubGroup-6-4" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../operating/manage_security_policies/about-security-policies.html">About policies in RHACS</a></li>
+                  <li><a class="" href="../operating/manage_security_policies/use-admission-controller-enforcement.html">Using admission controller enforcement</a></li>
+                  <li><a class="" href="../operating/manage_security_policies/configuring-file-activity-monitoring.html">Configuring file activity monitoring</a></li>
+                  <li><a class="" href="../operating/manage_security_policies/custom-security-policies.html">Creating and modifying security policies</a></li>
+                  <li><a class="" href="../operating/manage_security_policies/managing-policies-as-code.html">Managing policies as code</a></li>
+                  <li><a class="" href="../operating/manage_security_policies/security-policy-reference.html">Security policy reference</a></li>              </ul>
+            </li>
+            <li><a class="" href="../operating/manage-network-policies.html">Managing network policies</a></li>
+            <li><a class="" href="../operating/build-time-network-policy-tools.html">Build-time network policy tools</a></li>
+            <li><a class="" href="../operating/visualizing-external-entities.html">Visualizing external entities</a></li>
+            <li><a class="" href="../operating/using-collector-runtime-configuration.html">Using Collector runtime configuration</a></li>
+            <li><a class="" href="../operating/audit-listening-endpoints.html">Auditing listening endpoints</a></li>
+            <li><a class="" href="../operating/review-cluster-configuration.html">Reviewing cluster configuration</a></li>
+            <li><a class="" href="../operating/examine-images-for-vulnerabilities.html">Examining images for vulnerabilities</a></li>
+            <li><a class="" href="../operating/verify-image-signatures.html">Verifying image signatures</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-6-13"><span id="sgSpan-6-13" class="fa fa-caret-right"></span>&nbsp;Managing vulnerabilities</a>
+              <ul id="topicSubGroup-6-13" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../operating/manage-vulnerabilities/vulnerability-management.html">Vulnerability management overview</a></li>
+                  <li><a class="" href="../operating/manage-vulnerabilities/common-vuln-management-tasks.html">Viewing and addressing vulnerabilities</a></li>
+                  <li><a class="" href="../operating/manage-vulnerabilities/vulnerability-reporting.html">Vulnerability reporting</a></li>
+                  <li><a class="" href="../operating/manage-vulnerabilities/vulnerability-management-dashboard.html">Using the vulnerability management dashboard (deprecated)</a></li>
+                  <li><a class="" href="../operating/manage-vulnerabilities/scan-rhcos-node-host.html">Scanning RHCOS node hosts</a></li>
+                  <li><a class="" href="../operating/manage-vulnerabilities/scanner-generate-sbom.html">Generating SBOMs from scanned images</a></li>              </ul>
+            </li>
+            <li><a class="" href="../operating/respond-to-violations.html">Responding to violations</a></li>
+            <li><a class="" href="../operating/create-use-collections.html">Using deployment collections</a></li>
+            <li><a class="" href="../operating/search-filter.html">Searching and filtering</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-6-17"><span id="sgSpan-6-17" class="fa fa-caret-right"></span>&nbsp;Managing user access</a>
+              <ul id="topicSubGroup-6-17" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../operating/manage-user-access/manage-role-based-access-control-3630.html">Managing RBAC in Red Hat Advanced Cluster Security for Kubernetes</a></li>
+                  <li><a class="" href="../operating/manage-user-access/enable-pki-authentication.html">Enabling PKI authentication</a></li>
+                  <li><a class="" href="../operating/manage-user-access/understanding-authentication-providers.html">Understanding authentication providers</a></li>
+                <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubSubGroup-6-17-3"><span id="ssgSpan-6-17-3" class="fa fa-caret-right"></span>&nbsp;Configuring identity providers</a>
+                  <ul id="topicSubSubGroup-6-17-3" class="nav-tertiary list-unstyled collapse">
+
+                    <li><a class="" href="../operating/manage-user-access/configuring-identity-providers/configure-okta-identity-cloud.html" style="padding-left: 70px;">Configuring Okta Identity Cloud as a SAML 2.0 identity provider</a></li>
+                    <li><a class="" href="../operating/manage-user-access/configuring-identity-providers/configure-google-workspace-identity.html" style="padding-left: 70px;">Configuring Google Workspace as an OIDC identity provider</a></li>
+                    <li><a class="" href="../operating/manage-user-access/configuring-identity-providers/configure-ocp-oauth.html" style="padding-left: 70px;">Configuring OpenShift Container Platform OAuth server as an identity provider</a></li>
+                    <li><a class="" href="../operating/manage-user-access/configuring-identity-providers/connecting-azure-ad-to-rhacs-using-sso-configuration.html" style="padding-left: 70px;">Connecting Azure AD to RHACS using SSO configuration</a></li>                  </ul>
+                  </li>
+
+                  <li><a class="" href="../operating/manage-user-access/remove-admin-user.html">Removing the admin user</a></li>
+                  <li><a class="" href="../operating/manage-user-access/configure-short-lived-access.html">Configuring short-lived access</a></li>
+                  <li><a class="" href="../operating/manage-user-access/understanding-multi-tenancy.html">Understanding multi-tenancy</a></li>              </ul>
+            </li>
+            <li><a class="" href="../operating/use-system-health-dashboard.html">Using the system health dashboard</a></li>
+            <li><a class="" href="../operating/using-the-administration-events-page.html">Using the administration events page</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup7"><span id="tgSpan7" class="fa fa-angle-right"></span>Integrating</a>
+      <ul id="topicGroup7" class="collapse  list-unstyled">
+            <li><a class="" href="../integration/integrate-with-image-registries.html">Integrating with image registries</a></li>
+            <li><a class="" href="../integration/integrate-with-ci-systems.html">Integrating with CI systems</a></li>
+            <li><a class="" href="../integration/integrate-with-pagerduty.html">Integrating with PagerDuty</a></li>
+            <li><a class="" href="../integration/integrate-with-slack.html">Integrating with Slack</a></li>
+            <li><a class="" href="../integration/integrate-using-generic-webhooks.html">Integrating by using generic webhooks</a></li>
+            <li><a class="" href="../integration/integrate-with-qradar.html">Integrating with QRadar</a></li>
+            <li><a class="" href="../integration/integrate-with-servicenow.html">Integrating with ServiceNow</a></li>
+            <li><a class="" href="../integration/integrate-with-sumologic.html">Integrating with Sumo Logic</a></li>
+            <li><a class="" href="../integration/integrate-with-google-cloud-storage.html">Integrating with Google Cloud Storage</a></li>
+            <li><a class="" href="../integration/integrate-using-syslog-protocol.html">Integrating by using the syslog protocol</a></li>
+            <li><a class="" href="../integration/integrate-with-amazon-s3.html">Integrating with Amazon S3</a></li>
+            <li><a class="" href="../integration/integrate-with-odf-s3.html">Integrating with OpenShift Data Foundation S3</a></li>
+            <li><a class="" href="../integration/integrate-with-s3-api-compatible-services.html">Integrating with S3 API compatible services</a></li>
+            <li><a class="" href="../integration/integrate-with-google-cloud-scc.html">Integrating with Google Cloud Security Command Center</a></li>
+            <li><a class="" href="../integration/integrate-with-splunk.html">Integrating with Splunk</a></li>
+            <li><a class="" href="../integration/integrate-with-image-vulnerability-scanners.html">Integrating with image vulnerability scanners</a></li>
+            <li><a class="" href="../integration/integrate-with-jira.html">Integrating with Jira</a></li>
+            <li><a class="" href="../integration/integrate-with-email.html">Integrating with email</a></li>
+            <li><a class="" href="../integration/integrate-with-cloud-management-platforms.html">Integrating with cloud management platforms</a></li>
+            <li><a class="" href="../integration/integrate-using-short-lived-tokens.html">Integrating using short-lived tokens</a></li>
+            <li><a class="" href="../integration/integrating-with-microsoft-sentinel-notifier.html">Integrating with Microsoft Sentinel notifier</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup8"><span id="tgSpan8" class="fa fa-angle-right"></span>Backup and restore</a>
+      <ul id="topicGroup8" class="collapse  list-unstyled">
+            <li><a class="" href="../backup_and_restore/backing-up-acs.html">Backing up Red Hat Advanced Cluster Security for Kubernetes</a></li>
+            <li><a class="" href="../backup_and_restore/restore-acs.html">Restoring from a backup</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup9"><span id="tgSpan9" class="fa fa-angle-right"></span>Upgrading</a>
+      <ul id="topicGroup9" class="collapse  list-unstyled">
+            <li><a class="" href="../upgrading/upgrade-operator.html">Upgrading using the Operator</a></li>
+            <li><a class="" href="../upgrading/upgrade-helm.html">Upgrading using Helm charts</a></li>
+            <li><a class="" href="../upgrading/upgrade-roxctl.html">Upgrading using the roxctl CLI</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup10"><span id="tgSpan10" class="fa fa-angle-right"></span>roxctl CLI</a>
+      <ul id="topicGroup10" class="collapse  list-unstyled">
+            <li><a class="" href="../cli/installing-the-roxctl-cli.html">Installing the roxctl CLI</a></li>
+            <li><a class="" href="../cli/using-the-roxctl-cli.html">Using the roxctl CLI</a></li>
+            <li><a class="" href="../cli/managing-secured-clusters.html">Managing secured clusters</a></li>
+            <li><a class="" href="../cli/checking-policy-compliance.html">Checking policy compliance</a></li>
+            <li><a class="" href="../cli/debugging-issues.html">Debugging issues</a></li>
+            <li><a class="" href="../cli/image-scanning-by-using-the-roxctl-cli.html">Image scanning by using the roxctl CLI</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-10-6"><span id="sgSpan-10-6" class="fa fa-caret-right"></span>&nbsp;roxctl CLI command reference</a>
+              <ul id="topicSubGroup-10-6" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../cli/command-reference/roxctl.html">roxctl</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-central.html">roxctl central</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-cluster.html">roxctl cluster</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-collector.html">roxctl collector</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-completion.html">roxctl completion</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-declarative-config.html">roxctl declarative-config</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-deployment.html">roxctl deployment</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-helm.html">roxctl helm</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-image.html">roxctl image</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-netpol.html">roxctl netpol</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-scanner.html">roxctl scanner</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-sensor.html">roxctl sensor</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-version.html">roxctl version</a></li>              </ul>
+            </li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup11"><span id="tgSpan11" class="fa fa-angle-right"></span>Troubleshooting Collector</a>
+      <ul id="topicGroup11" class="collapse  list-unstyled">
+            <li><a class="" href="../troubleshooting/retrieving-and-analyzing-the-collector-logs-and-pod-status.html">Retrieving and analyzing the Collector logs and pod status</a></li>
+            <li><a class="" href="../troubleshooting/commonly-occurring-error-conditions.html">Commonly occurring error conditions</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup12"><span id="tgSpan12" class="fa fa-angle-right"></span>Troubleshooting Central</a>
+      <ul id="topicGroup12" class="collapse  list-unstyled">
+            <li><a class="" href="../troubleshooting_central/backing-up-central-database-by-using-the-roxctl-cli.html">Backing up Central database by using the roxctl CLI</a></li>
+            <li><a class="" href="../troubleshooting_central/restoring-central-database-by-using-the-roxctl-cli.html">Restoring Central database by using the roxctl CLI</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup13"><span id="tgSpan13" class="fa fa-angle-right"></span>Telemetry</a>
+      <ul id="topicGroup13" class="collapse  list-unstyled">
+            <li><a class="" href="../telemetry/about-telemetry.html">About Telemetry</a></li>
+            <li><a class="" href="../telemetry/opting-out-of-telemetry.html">Opting out of Telemetry</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup14"><span id="tgSpan14" class="fa fa-angle-right"></span>Support</a>
+      <ul id="topicGroup14" class="collapse  list-unstyled">
+            <li><a class="" href="../support/getting-support.html">Getting support for Red Hat Advanced Cluster Security for Kubernetes</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup15"><span id="tgSpan15" class="fa fa-angle-right"></span>API reference</a>
+      <ul id="topicGroup15" class="collapse  list-unstyled">
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-0"><span id="sgSpan-15-0" class="fa fa-caret-right"></span>&nbsp;Administration Event Service</a>
+              <ul id="topicSubGroup-15-0" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/AdministrationEventService/AdministrationEventService.html">Administration Event Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-1"><span id="sgSpan-15-1" class="fa fa-caret-right"></span>&nbsp;Administration Usage Service</a>
+              <ul id="topicSubGroup-15-1" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/AdministrationUsageService/AdministrationUsageService.html">Administration Usage Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-2"><span id="sgSpan-15-2" class="fa fa-caret-right"></span>&nbsp;Alert Service</a>
+              <ul id="topicSubGroup-15-2" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/AlertService/AlertService.html">Alert Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-3"><span id="sgSpan-15-3" class="fa fa-caret-right"></span>&nbsp;APIToken Service</a>
+              <ul id="topicSubGroup-15-3" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/APITokenService/APITokenService.html">A P I Token Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-4"><span id="sgSpan-15-4" class="fa fa-caret-right"></span>&nbsp;Auth Provider Service</a>
+              <ul id="topicSubGroup-15-4" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/AuthProviderService/AuthProviderService.html">Auth Provider Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-5"><span id="sgSpan-15-5" class="fa fa-caret-right"></span>&nbsp;Auth Service</a>
+              <ul id="topicSubGroup-15-5" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/AuthService/AuthService.html">Auth Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-6"><span id="sgSpan-15-6" class="fa fa-caret-right"></span>&nbsp;Base Image Service V2</a>
+              <ul id="topicSubGroup-15-6" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/BaseImageServiceV2/BaseImageServiceV2.html">Base Image Service V2</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-7"><span id="sgSpan-15-7" class="fa fa-caret-right"></span>&nbsp;Central Health Service</a>
+              <ul id="topicSubGroup-15-7" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/CentralHealthService/CentralHealthService.html">Central Health Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-8"><span id="sgSpan-15-8" class="fa fa-caret-right"></span>&nbsp;Cloud Sources Service</a>
+              <ul id="topicSubGroup-15-8" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/CloudSourcesService/CloudSourcesService.html">Cloud Sources Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-9"><span id="sgSpan-15-9" class="fa fa-caret-right"></span>&nbsp;Cluster CVEService</a>
+              <ul id="topicSubGroup-15-9" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ClusterCVEService/ClusterCVEService.html">Cluster C V E Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-10"><span id="sgSpan-15-10" class="fa fa-caret-right"></span>&nbsp;Cluster Init Service</a>
+              <ul id="topicSubGroup-15-10" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ClusterInitService/ClusterInitService.html">Cluster Init Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-11"><span id="sgSpan-15-11" class="fa fa-caret-right"></span>&nbsp;Clusters Service</a>
+              <ul id="topicSubGroup-15-11" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ClustersService/ClustersService.html">Clusters Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-12"><span id="sgSpan-15-12" class="fa fa-caret-right"></span>&nbsp;Collection Service</a>
+              <ul id="topicSubGroup-15-12" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/CollectionService/CollectionService.html">Collection Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-13"><span id="sgSpan-15-13" class="fa fa-caret-right"></span>&nbsp;Compliance Integration Service</a>
+              <ul id="topicSubGroup-15-13" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ComplianceIntegrationService/ComplianceIntegrationService.html">Compliance Integration Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-14"><span id="sgSpan-15-14" class="fa fa-caret-right"></span>&nbsp;Compliance Management Service</a>
+              <ul id="topicSubGroup-15-14" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ComplianceManagementService/ComplianceManagementService.html">Compliance Management Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-15"><span id="sgSpan-15-15" class="fa fa-caret-right"></span>&nbsp;Compliance Profile Service</a>
+              <ul id="topicSubGroup-15-15" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ComplianceProfileService/ComplianceProfileService.html">Compliance Profile Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-16"><span id="sgSpan-15-16" class="fa fa-caret-right"></span>&nbsp;Compliance Results Service</a>
+              <ul id="topicSubGroup-15-16" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ComplianceResultsService/ComplianceResultsService.html">Compliance Results Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-17"><span id="sgSpan-15-17" class="fa fa-caret-right"></span>&nbsp;Compliance Results Stats Service</a>
+              <ul id="topicSubGroup-15-17" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ComplianceResultsStatsService/ComplianceResultsStatsService.html">Compliance Results Stats Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-18"><span id="sgSpan-15-18" class="fa fa-caret-right"></span>&nbsp;Compliance Rule Service</a>
+              <ul id="topicSubGroup-15-18" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ComplianceRuleService/ComplianceRuleService.html">Compliance Rule Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-19"><span id="sgSpan-15-19" class="fa fa-caret-right"></span>&nbsp;Compliance Scan Configuration Service</a>
+              <ul id="topicSubGroup-15-19" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ComplianceScanConfigurationService/ComplianceScanConfigurationService.html">Compliance Scan Configuration Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-20"><span id="sgSpan-15-20" class="fa fa-caret-right"></span>&nbsp;Compliance Service</a>
+              <ul id="topicSubGroup-15-20" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ComplianceService/ComplianceService.html">Compliance Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-21"><span id="sgSpan-15-21" class="fa fa-caret-right"></span>&nbsp;Config Service</a>
+              <ul id="topicSubGroup-15-21" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ConfigService/ConfigService.html">Config Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-22"><span id="sgSpan-15-22" class="fa fa-caret-right"></span>&nbsp;Credential Expiry Service</a>
+              <ul id="topicSubGroup-15-22" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/CredentialExpiryService/CredentialExpiryService.html">Credential Expiry Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-23"><span id="sgSpan-15-23" class="fa fa-caret-right"></span>&nbsp;DBService</a>
+              <ul id="topicSubGroup-15-23" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/DBService/DBService.html">D B Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-24"><span id="sgSpan-15-24" class="fa fa-caret-right"></span>&nbsp;Debug Service</a>
+              <ul id="topicSubGroup-15-24" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/DebugService/DebugService.html">Debug Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-25"><span id="sgSpan-15-25" class="fa fa-caret-right"></span>&nbsp;Declarative Config Health Service</a>
+              <ul id="topicSubGroup-15-25" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/DeclarativeConfigHealthService/DeclarativeConfigHealthService.html">Declarative Config Health Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-26"><span id="sgSpan-15-26" class="fa fa-caret-right"></span>&nbsp;Delegated Registry Config Service</a>
+              <ul id="topicSubGroup-15-26" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/DelegatedRegistryConfigService/DelegatedRegistryConfigService.html">Delegated Registry Config Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-27"><span id="sgSpan-15-27" class="fa fa-caret-right"></span>&nbsp;Deployment Service</a>
+              <ul id="topicSubGroup-15-27" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/DeploymentService/DeploymentService.html">Deployment Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-28"><span id="sgSpan-15-28" class="fa fa-caret-right"></span>&nbsp;Detection Service</a>
+              <ul id="topicSubGroup-15-28" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/DetectionService/DetectionService.html">Detection Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-29"><span id="sgSpan-15-29" class="fa fa-caret-right"></span>&nbsp;Discovered Clusters Service</a>
+              <ul id="topicSubGroup-15-29" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/DiscoveredClustersService/DiscoveredClustersService.html">Discovered Clusters Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-30"><span id="sgSpan-15-30" class="fa fa-caret-right"></span>&nbsp;External Backup Service</a>
+              <ul id="topicSubGroup-15-30" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ExternalBackupService/ExternalBackupService.html">External Backup Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-31"><span id="sgSpan-15-31" class="fa fa-caret-right"></span>&nbsp;Feature Flag Service</a>
+              <ul id="topicSubGroup-15-31" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/FeatureFlagService/FeatureFlagService.html">Feature Flag Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-32"><span id="sgSpan-15-32" class="fa fa-caret-right"></span>&nbsp;Group Service</a>
+              <ul id="topicSubGroup-15-32" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/GroupService/GroupService.html">Group Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-33"><span id="sgSpan-15-33" class="fa fa-caret-right"></span>&nbsp;GRPCPreferences Service</a>
+              <ul id="topicSubGroup-15-33" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/GRPCPreferencesService/GRPCPreferencesService.html">G R P C Preferences Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-34"><span id="sgSpan-15-34" class="fa fa-caret-right"></span>&nbsp;Image Integration Service</a>
+              <ul id="topicSubGroup-15-34" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ImageIntegrationService/ImageIntegrationService.html">Image Integration Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-35"><span id="sgSpan-15-35" class="fa fa-caret-right"></span>&nbsp;Image Service</a>
+              <ul id="topicSubGroup-15-35" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ImageService/ImageService.html">Image Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-36"><span id="sgSpan-15-36" class="fa fa-caret-right"></span>&nbsp;Integration Health Service</a>
+              <ul id="topicSubGroup-15-36" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/IntegrationHealthService/IntegrationHealthService.html">Integration Health Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-37"><span id="sgSpan-15-37" class="fa fa-caret-right"></span>&nbsp;Listening Endpoints Service</a>
+              <ul id="topicSubGroup-15-37" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ListeningEndpointsService/ListeningEndpointsService.html">Listening Endpoints Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-38"><span id="sgSpan-15-38" class="fa fa-caret-right"></span>&nbsp;Metadata Service</a>
+              <ul id="topicSubGroup-15-38" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/MetadataService/MetadataService.html">Metadata Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-39"><span id="sgSpan-15-39" class="fa fa-caret-right"></span>&nbsp;Mitre Attack Service</a>
+              <ul id="topicSubGroup-15-39" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/MitreAttackService/MitreAttackService.html">Mitre Attack Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-40"><span id="sgSpan-15-40" class="fa fa-caret-right"></span>&nbsp;Namespace Service</a>
+              <ul id="topicSubGroup-15-40" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/NamespaceService/NamespaceService.html">Namespace Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-41"><span id="sgSpan-15-41" class="fa fa-caret-right"></span>&nbsp;Network Baseline Service</a>
+              <ul id="topicSubGroup-15-41" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/NetworkBaselineService/NetworkBaselineService.html">Network Baseline Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-42"><span id="sgSpan-15-42" class="fa fa-caret-right"></span>&nbsp;Network Graph Service</a>
+              <ul id="topicSubGroup-15-42" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/NetworkGraphService/NetworkGraphService.html">Network Graph Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-43"><span id="sgSpan-15-43" class="fa fa-caret-right"></span>&nbsp;Network Policy Service</a>
+              <ul id="topicSubGroup-15-43" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/NetworkPolicyService/NetworkPolicyService.html">Network Policy Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-44"><span id="sgSpan-15-44" class="fa fa-caret-right"></span>&nbsp;Node CVEService</a>
+              <ul id="topicSubGroup-15-44" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/NodeCVEService/NodeCVEService.html">Node C V E Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-45"><span id="sgSpan-15-45" class="fa fa-caret-right"></span>&nbsp;Node Service</a>
+              <ul id="topicSubGroup-15-45" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/NodeService/NodeService.html">Node Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-46"><span id="sgSpan-15-46" class="fa fa-caret-right"></span>&nbsp;Notifier Service</a>
+              <ul id="topicSubGroup-15-46" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/NotifierService/NotifierService.html">Notifier Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-47"><span id="sgSpan-15-47" class="fa fa-caret-right"></span>&nbsp;Ping Service</a>
+              <ul id="topicSubGroup-15-47" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/PingService/PingService.html">Ping Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-48"><span id="sgSpan-15-48" class="fa fa-caret-right"></span>&nbsp;Pod Service</a>
+              <ul id="topicSubGroup-15-48" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/PodService/PodService.html">Pod Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-49"><span id="sgSpan-15-49" class="fa fa-caret-right"></span>&nbsp;Policy Category Service</a>
+              <ul id="topicSubGroup-15-49" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/PolicyCategoryService/PolicyCategoryService.html">Policy Category Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-50"><span id="sgSpan-15-50" class="fa fa-caret-right"></span>&nbsp;Policy Service</a>
+              <ul id="topicSubGroup-15-50" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/PolicyService/PolicyService.html">Policy Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-51"><span id="sgSpan-15-51" class="fa fa-caret-right"></span>&nbsp;Probe Upload Service</a>
+              <ul id="topicSubGroup-15-51" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ProbeUploadService/ProbeUploadService.html">Probe Upload Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-52"><span id="sgSpan-15-52" class="fa fa-caret-right"></span>&nbsp;Process Baseline Service</a>
+              <ul id="topicSubGroup-15-52" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ProcessBaselineService/ProcessBaselineService.html">Process Baseline Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-53"><span id="sgSpan-15-53" class="fa fa-caret-right"></span>&nbsp;Process Service</a>
+              <ul id="topicSubGroup-15-53" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ProcessService/ProcessService.html">Process Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-54"><span id="sgSpan-15-54" class="fa fa-caret-right"></span>&nbsp;Rbac Service</a>
+              <ul id="topicSubGroup-15-54" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/RbacService/RbacService.html">Rbac Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-55"><span id="sgSpan-15-55" class="fa fa-caret-right"></span>&nbsp;Report Configuration Service</a>
+              <ul id="topicSubGroup-15-55" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ReportConfigurationService/ReportConfigurationService.html">Report Configuration Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-56"><span id="sgSpan-15-56" class="fa fa-caret-right"></span>&nbsp;Report Service</a>
+              <ul id="topicSubGroup-15-56" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ReportService/ReportService.html">Report Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-57"><span id="sgSpan-15-57" class="fa fa-caret-right"></span>&nbsp;Role Service</a>
+              <ul id="topicSubGroup-15-57" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/RoleService/RoleService.html">Role Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-58"><span id="sgSpan-15-58" class="fa fa-caret-right"></span>&nbsp;Search Service</a>
+              <ul id="topicSubGroup-15-58" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/SearchService/SearchService.html">Search Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-59"><span id="sgSpan-15-59" class="fa fa-caret-right"></span>&nbsp;Secret Service</a>
+              <ul id="topicSubGroup-15-59" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/SecretService/SecretService.html">Secret Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-60"><span id="sgSpan-15-60" class="fa fa-caret-right"></span>&nbsp;Sensor Upgrade Service</a>
+              <ul id="topicSubGroup-15-60" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/SensorUpgradeService/SensorUpgradeService.html">Sensor Upgrade Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-61"><span id="sgSpan-15-61" class="fa fa-caret-right"></span>&nbsp;Service Account Service</a>
+              <ul id="topicSubGroup-15-61" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ServiceAccountService/ServiceAccountService.html">Service Account Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-62"><span id="sgSpan-15-62" class="fa fa-caret-right"></span>&nbsp;Service Identity Service</a>
+              <ul id="topicSubGroup-15-62" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ServiceIdentityService/ServiceIdentityService.html">Service Identity Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-63"><span id="sgSpan-15-63" class="fa fa-caret-right"></span>&nbsp;Signature Integration Service</a>
+              <ul id="topicSubGroup-15-63" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/SignatureIntegrationService/SignatureIntegrationService.html">Signature Integration Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-64"><span id="sgSpan-15-64" class="fa fa-caret-right"></span>&nbsp;Telemetry Service</a>
+              <ul id="topicSubGroup-15-64" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/TelemetryService/TelemetryService.html">Telemetry Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-65"><span id="sgSpan-15-65" class="fa fa-caret-right"></span>&nbsp;User Service</a>
+              <ul id="topicSubGroup-15-65" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/UserService/UserService.html">User Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-66"><span id="sgSpan-15-66" class="fa fa-caret-right"></span>&nbsp;Virtual Machine Service</a>
+              <ul id="topicSubGroup-15-66" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/VirtualMachineService/VirtualMachineService.html">Virtual Machine Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-67"><span id="sgSpan-15-67" class="fa fa-caret-right"></span>&nbsp;Virtual Machine V2Service</a>
+              <ul id="topicSubGroup-15-67" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/VirtualMachineV2Service/VirtualMachineV2Service.html">Virtual Machine V2 Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-68"><span id="sgSpan-15-68" class="fa fa-caret-right"></span>&nbsp;Vulnerability Exception Service</a>
+              <ul id="topicSubGroup-15-68" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/VulnerabilityExceptionService/VulnerabilityExceptionService.html">Vulnerability Exception Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-69"><span id="sgSpan-15-69" class="fa fa-caret-right"></span>&nbsp;Vuln Mgmt Service</a>
+              <ul id="topicSubGroup-15-69" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/VulnMgmtService/VulnMgmtService.html">Vuln Mgmt Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-70"><span id="sgSpan-15-70" class="fa fa-caret-right"></span>&nbsp;Common Object Reference</a>
+              <ul id="topicSubGroup-15-70" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/CommonObjectReference/CommonObjectReference.html">Common Object Reference</a></li>              </ul>
+            </li>
+      </ul>
+    </li>
+</ul>
+      </div>
+      <div id="hc-search-modal">
+        <div id="hc-modal-content">
+          <span id="hc-modal-close">&times;</span>
+          <div id="hc-search-results-wrapper">
+            <div id="hc-search-results"></div>
+            <div id="hc-search-progress-indicator" class="text-center search-progress-indicator"><i class="fa fa-circle-o-notch fa-spin" style="font-size:42px"></i></div>
+            <div class="text-center">
+              <button id="hc-search-more-btn">Show more results</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="print-logo" style="display:none;">
+        <img src="https://www.redhat.com/cms/managed-files/Logo-Red_Hat-OpenShift-A-Standard-RGB_0_0.svg" alt="print logo"/>
+      </div>
+      <div class="col-xs-12 col-sm-9 col-md-9 main">
+        <div class="page-header">
+          <h1>
+            Evaluating security risks
+          </h1>
+        </div>
+        
+        
+        <div id="preamble">
+<div class="sectionbody">
+<div id="toc" class="toc">
+<div id="toctitle" class="title"></div>
+<ul class="sectlevel1">
+<li><a href="#risk-view-details_evaluate-security-risks">Viewing deployments at risk</a>
+<ul class="sectlevel2">
+<li><a href="#risk-view-deployment_evaluate-security-risks">Viewing risk information for a deployment</a></li>
+<li><a href="#risk-indicators-tab_evaluate-security-risks">Risk indicators tab</a></li>
+<li><a href="#risk-deployment-details_evaluate-security-risks">Deployment details tab</a></li>
+<li><a href="#process-discovery-tab_evaluate-security-risks">Process discovery tab</a></li>
+</ul>
+</li>
+<li><a href="#create-policy-from-risk-view_evaluate-security-risks">Creating a security policy from the risk view</a>
+<ul class="sectlevel2">
+<li><a href="#understanding-filtering-to-policy-mapping_evaluate-security-risks">Filtering criteria and policies</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="paragraph _abstract">
+<p>Red Hat Advanced Cluster Security for Kubernetes assesses risk across your entire environment and ranks your running deployments according to their security risk.
+It also provides details about vulnerabilities, configurations, and runtime activities that require immediate attention.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="risk-view-details_evaluate-security-risks"><a class="anchor" href="#risk-view-details_evaluate-security-risks"></a>Viewing deployments at risk</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>The <strong>Risk</strong> view lists all deployments from all clusters, sorted by a multifactor risk metric based on policy violations, image contents, deployment configuration, and other similar factors.
+Deployments at the top of the list present the most risk.</p>
+</div>
+<div class="paragraph">
+<p>The <strong>Risk</strong> view shows list of deployments with following attributes for each row:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Name</strong>: The name of the deployment.</p>
+</li>
+<li>
+<p><strong>Created</strong>: The creation time of the deployment.</p>
+</li>
+<li>
+<p><strong>Cluster</strong>: The name of the cluster where the deployment is running.</p>
+</li>
+<li>
+<p><strong>Namespace</strong>: The namespace in which the deployment exists.</p>
+</li>
+<li>
+<p><strong>Priority</strong>: A priority ranking based on severity and risk metrics.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>In the <strong>Risk</strong> view, you can complete these actions:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Select a column heading to sort the violations in ascending or descending order.</p>
+</li>
+<li>
+<p>Use the filter bar to filter violations. For example, you can use the <code>Process Name:&lt;name&gt;</code> query in the filter bar to find deployments that have the specified process.</p>
+</li>
+<li>
+<p>Create a new policy based on the filtered criteria.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>To view more details about the risks for a deployment, select a deployment in the <strong>Risk</strong> view.</p>
+</div>
+<div class="sect2">
+<h3 id="risk-view-deployment_evaluate-security-risks"><a class="anchor" href="#risk-view-deployment_evaluate-security-risks"></a>Viewing risk information for a deployment</h3>
+<div class="paragraph _abstract">
+<p>When you select a deployment in the <strong>Risk</strong> view, the <strong>Deployment risk</strong> page provides information about risk factors for that deployment. You can select from the following tabs:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Risk indicators</p>
+</li>
+<li>
+<p>Deployment details</p>
+</li>
+<li>
+<p>Process discovery</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="risk-indicators-tab_evaluate-security-risks"><a class="anchor" href="#risk-indicators-tab_evaluate-security-risks"></a>Risk indicators tab</h3>
+<div class="paragraph _abstract">
+<p>The <strong>Risk indicators</strong> tab explains the discovered risks.</p>
+</div>
+<div class="paragraph">
+<p>The <strong>Risk indicators</strong> tab includes the following sections:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Policy Violations</strong>: The policy names that the selected deployment violates.</p>
+</li>
+<li>
+<p><strong>Suspicious Process Executions</strong>: Suspicious processes, arguments, and container names that the process ran in.</p>
+</li>
+<li>
+<p><strong>Image Vulnerabilities</strong>: Images including total CVEs with their CVSS scores.</p>
+</li>
+<li>
+<p><strong>Service Configurations</strong>: Aspects of the configurations that are often problematic, such as read/write (RW) capability, whether the deployment drops capabilities, and the presence of privileged containers.</p>
+</li>
+<li>
+<p><strong>Service Reachability</strong>: Container ports exposed inside or outside the cluster.</p>
+</li>
+<li>
+<p><strong>Components Useful for Attackers</strong>: Discovered software tools that are often used by attackers.</p>
+</li>
+<li>
+<p><strong>Number of Components in Image</strong>: The number of packages found in each image.</p>
+</li>
+<li>
+<p><strong>Image Freshness</strong>: Image names and age, for example, <code>285 days old</code>.</p>
+</li>
+<li>
+<p><strong>RBAC Configuration</strong>: The level of permissions granted to the deployment in Kubernetes role-based access control (RBAC).</p>
+</li>
+</ul>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Not all sections are visible in the <strong>Risk indicators</strong> tab.
+Red Hat Advanced Cluster Security for Kubernetes displays only relevant sections that affect the selected deployment.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="risk-deployment-details_evaluate-security-risks"><a class="anchor" href="#risk-deployment-details_evaluate-security-risks"></a>Deployment details tab</h3>
+<div class="paragraph _abstract">
+<p>The sections in the <strong>Deployment details</strong> tab of the <strong>Deployment risk</strong> page give you more information so you can make appropriate decisions on how to address the discovered risk.</p>
+</div>
+<div class="paragraph">
+<p>You can click the arrows to expand the different sections in the page and view more information.</p>
+</div>
+<div class="sect3">
+<h4 id="risk-deployment-details-overview_evaluate-security-risks"><a class="anchor" href="#risk-deployment-details-overview_evaluate-security-risks"></a>Overview section</h4>
+<div class="paragraph _abstract">
+<p>The <strong>Overview</strong> section in the <strong>Deployment details</strong> tab shows details about the following items:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Deployment ID</strong>: An alphanumeric identifier for the deployment.</p>
+</li>
+<li>
+<p><strong>Deployment Name</strong>: Name of the deployment.</p>
+</li>
+<li>
+<p><strong>Deployment Type</strong>: The type of deployment, for example, <code>Deployment</code> or <code>DaemonSet</code>.</p>
+</li>
+<li>
+<p><strong>Namespace</strong>: The Kubernetes or OpenShift Container Platform namespace in which the deployment exists.</p>
+</li>
+<li>
+<p><strong>Replicas</strong>: The number of pods deployed for this deployment.</p>
+</li>
+<li>
+<p><strong>Labels</strong>: The key-value labels attached to the Kubernetes or OpenShift Container Platform application.</p>
+</li>
+<li>
+<p><strong>Annotations</strong>: The Kubernetes annotations for the deployment.</p>
+</li>
+<li>
+<p><strong>Created</strong>: The deployment creation time and date.</p>
+</li>
+<li>
+<p><strong>Cluster</strong>: The name of the cluster where the deployment is running.</p>
+</li>
+<li>
+<p><strong>Service Account</strong>: Represents an identity for processes that run in a pod.
+When a process authenticates through a service account, it can contact the Kubernetes API server and access cluster resources.
+If a pod does not have an assigned service account, it gets the default service account.</p>
+</li>
+<li>
+<p><strong>Port configuration</strong>: Information about the ports configured in the deployment.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="risk-deployment-details-container-configuration_evaluate-security-risks"><a class="anchor" href="#risk-deployment-details-container-configuration_evaluate-security-risks"></a>Container configuration section</h4>
+<div class="paragraph _abstract">
+<p>The container configuration section in the <strong>Deployment details</strong> tab shows details about the following items:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Image Name</strong>: The name of the deployed image.</p>
+</li>
+<li>
+<p><strong>Resources</strong></p>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>CPU Request (cores)</strong>: The number of CPUs requested by the container.</p>
+</li>
+<li>
+<p><strong>CPU Limit (cores)</strong>: The maximum number of CPUs the container can use.</p>
+</li>
+<li>
+<p><strong>Memory Request (MB)</strong>: The memory size requested by the container.</p>
+</li>
+<li>
+<p><strong>Memory Limit (MB)</strong>: The maximum amount of memory the container can use before the system terminates it.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Mounts</strong></p>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Name</strong>: The name of the mount.</p>
+</li>
+<li>
+<p><strong>Source</strong>: The path from where the data for the mount comes.</p>
+</li>
+<li>
+<p><strong>Destination</strong>: The path to which the data for the mount goes.</p>
+</li>
+<li>
+<p><strong>Type</strong>: The type of the mount.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Secrets</strong>: The names of Kubernetes secrets used in the deployment, and basic details for secret values that are X.509 certificates.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="risk-deployment-details-security-context_evaluate-security-risks"><a class="anchor" href="#risk-deployment-details-security-context_evaluate-security-risks"></a>Security context section</h4>
+<div class="paragraph _abstract">
+<p>The <strong>Security Context</strong> section in the <strong>Deployment details</strong> tab shows the privilege settings that apply to the containers in a deployment.</p>
+</div>
+<div class="paragraph">
+<p>The <strong>Security Context</strong> section shows the following details:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Privileged</strong>: Displays <code>true</code> when the container runs in privileged mode.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="process-discovery-tab_evaluate-security-risks"><a class="anchor" href="#process-discovery-tab_evaluate-security-risks"></a>Process discovery tab</h3>
+<div class="paragraph _abstract">
+<p>The <strong>Process Discovery</strong> tab provides a comprehensive list of all binaries that ran in a container in your environment for a deployment that you have selected.</p>
+</div>
+<div class="paragraph">
+<p>You can view information about processes and add or remove processes from the baseline. This page provides the following information and options:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Event Timeline</strong>: Displays the number of policy violations, process activities, restarts and terminations, and a link to a graphical representation of that information.</p>
+</li>
+<li>
+<p><strong>History of Running Processes</strong>: Displays a list of processes by name of the binary that ran and the container in the deployment in which the process ran. Click a process to expand and show additional information such as the following fields:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Arguments</strong>: The specific arguments passed with the binary.</p>
+</li>
+<li>
+<p><strong>Time</strong>: The date and time when the binary most recently ran in a given container.</p>
+</li>
+<li>
+<p><strong>Pod ID</strong>: The identifier of the pod that includes the container.</p>
+</li>
+<li>
+<p><strong>UID</strong>: The Linux user identity under which the process executed.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><strong>Spec Container Baselines</strong>: Used to create baselines that you can use to allow or deny new processes when RHACS discovers them.</p>
+</li>
+</ul>
+</div>
+<div class="sect3">
+<h4 id="process-discovery-event-timeline_evaluate-security-risks"><a class="anchor" href="#process-discovery-event-timeline_evaluate-security-risks"></a>Event timeline section</h4>
+<div class="paragraph _abstract">
+<p>The <strong>Event Timeline</strong> section in the <strong>Process Discovery</strong> tab provides an overview of events for the selected deployment.
+It shows the number of policy violations, process activities, and container termination or restart events.</p>
+</div>
+<div class="paragraph">
+<p>You can select <strong>Event Timeline</strong> to view more details.</p>
+</div>
+<div class="paragraph">
+<p>The <strong>Event Timeline</strong> shows events for all pods for the selected deployment.</p>
+</div>
+<div class="paragraph">
+<p>Red Hat Advanced Cluster Security for Kubernetes categorizes the events on the timeline as the following types:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Process activities</p>
+</li>
+<li>
+<p>Policy violations</p>
+</li>
+<li>
+<p>Container restarts</p>
+</li>
+<li>
+<p>Container terminations</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The events appear as icons on a timeline.
+To see more details about an event, hover over the event icon.
+The details appear in a tooltip.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Click <strong>Show Legend</strong> to see which icon corresponds to which type of event.</p>
+</li>
+<li>
+<p>Select <strong>Export</strong> &#8594; <strong>Download PDF</strong> or <strong>Export</strong> &#8594; <strong>Download CSV</strong> to download the event timeline information.</p>
+</li>
+<li>
+<p>Select <strong>Show All</strong> and choose the filter to restrict which type of events are visible on the timeline.</p>
+</li>
+<li>
+<p>You can expand the display to show events separately for each container in the selected pod.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>All events in the timeline are also visible in the minimap control at the bottom.
+The minimap controls how many events the timeline displays.
+You can change the events shown in the timeline by modifying the highlighted area on the minimap.
+To do this, decrease the highlighted area from left or right sides (or both), and then drag the highlighted area.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>When containers restart, Red Hat Advanced Cluster Security for Kubernetes (RHACS) does the following:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Shows information about container termination and restart events for up to 10 inactive container instances for each container in a pod.
+For example, for a pod with two containers <code>app</code> and <code>sidecar</code>, RHACS keeps activity for up to 10 <code>app</code> instances and up to 10 <code>sidecar</code> instances.</p>
+</li>
+<li>
+<p>Does not track process activities associated with the earlier instances of the container.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>RHACS only shows the most recent execution of each (process name, process arguments, UID) tuple for each pod.</p>
+</li>
+<li>
+<p>RHACS shows events only for the active pods.</p>
+</li>
+<li>
+<p>RHACS adjusts the reported timestamps based on time reported by Kubernetes and Collector.
+Kubernetes timestamps use second-based precision, and it rounds off the time to the nearest second.
+However, Collector uses more precise timestamps.
+For example, if Kubernetes reports the container start time as <code>10:54:48</code>, and the Collector reports a process in that container started at <code>10:54:47.5349823</code>, RHACS adjusts the container start time to <code>10:54:47.5349823</code>.</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="use-process-baselines_evaluate-security-risks"><a class="anchor" href="#use-process-baselines_evaluate-security-risks"></a>Using process baselines</h4>
+<div class="paragraph _abstract">
+<p>You can minimize risk by using process baselining for infrastructure security. With this approach, Red Hat Advanced Cluster Security for Kubernetes (RHACS) first discovers existing processes and creates a baseline.
+Then it operates in the default deny-all mode and only allows processes listed in the baseline to run.</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Process baselines</dt>
+<dd>
+<p>When you install RHACS, there is no default process baseline.
+As RHACS discovers deployments, it creates a process baseline for every container type in a deployment.
+Then it adds all discovered processes to their own process baselines.</p>
+</dd>
+<dt class="hdlist1">Process baseline states</dt>
+<dd>
+<p>During the process discovery phase, all baselines are in an unlocked state.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>In an <strong>unlocked</strong> state:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>When RHACS discovers a new process, it adds that process to the process baseline.</p>
+</li>
+<li>
+<p>Processes do not show up as risks and do not trigger any violations.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>After an hour from when RHACS receives the first process indicator from a container in a deployment, it finishes the process discovery phase. For information about how to configure the duration of the discovery phase, see "Configuring the observation period for the process baseline".</p>
+</div>
+<div class="paragraph">
+<p>At this point:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>RHACS stops adding processes to the process baselines.</p>
+</li>
+<li>
+<p>New processes that are not in the process baseline show up as risks, but they do not by default trigger any violations.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>To generate violations, you must either manually lock the process baseline, or enable process baseline auto-lock feature.</p>
+</div>
+<div class="paragraph">
+<p>For more information about manually locking and unlocking process baselines, see "Locking and unlocking the process baselines".</p>
+</div>
+<div class="paragraph">
+<p>For more information about automatically locking process baselines, see "Configuring auto-lock for process baselines".</p>
+</div>
+<div class="paragraph">
+<p>In a <strong>locked</strong> state:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>RHACS stops adding processes to the process baselines.</p>
+</li>
+<li>
+<p>New processes that are not in the process baseline trigger violations.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Independent of the locked or unlocked baseline state, you can always add or remove processes from the baseline.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>For a deployment, if each pod has more than one container in it, RHACS creates a process baseline for each container type.
+For such a deployment, if the deployment has both locked and unlocked baselines, the baseline status for that deployment shows up as <strong>Mixed</strong>.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect3">
+<h4 id="configuring-process-baseline-generation-duration_evaluate-security-risks"><a class="anchor" href="#configuring-process-baseline-generation-duration_evaluate-security-risks"></a>Configuring the observation period for the process baseline</h4>
+<div class="paragraph _abstract">
+<p>You can configure the observation period for the process baseline by setting the <code>ROX_BASELINE_GENERATION_DURATION</code> environment variable.</p>
+</div>
+<div class="ulist">
+<div class="title">Procedure</div>
+<ul>
+<li>
+<p>Set the <code>ROX_BASELINE_GENERATION_DURATION</code> environment variable by running the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc <span class="nt">-n</span> stackrox <span class="nb">set env </span>deploy/central <span class="se">\</span>
+  <span class="nv">ROX_BASELINE_GENERATION_DURATION</span><span class="o">=</span>&lt;value&gt;</code></pre>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>oc</code>: If you use Kubernetes, enter <code>kubectl</code>.</p>
+</li>
+<li>
+<p><code>&lt;value&gt;</code>: Use time units, for example: <code>300ms</code>, <code>-1.5h</code>, or <code>2h45m</code>. Valid time units are:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><code>ns</code></p>
+</li>
+<li>
+<p><code>us</code> or <code>µs</code></p>
+</li>
+<li>
+<p><code>ms</code></p>
+</li>
+<li>
+<p><code>s</code></p>
+</li>
+<li>
+<p><code>m</code></p>
+</li>
+<li>
+<p><code>h</code></p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="view-process-baselines_evaluate-security-risks"><a class="anchor" href="#view-process-baselines_evaluate-security-risks"></a>Viewing the process baselines</h4>
+<div class="paragraph _abstract">
+<p>You can view process baselines from the <strong>Risk</strong> view.</p>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>In the RHACS portal, select <strong>Risk</strong> from the navigation menu.</p>
+</li>
+<li>
+<p>Select a deployment from the list of deployments in the default <strong>Risk</strong> view.</p>
+</li>
+<li>
+<p>In the <strong>Deployment Risk</strong> page, select the <strong>Process discovery</strong> tab.</p>
+</li>
+<li>
+<p>The process baselines are visible under the <strong>Spec Container Baselines</strong> section.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect3">
+<h4 id="add-process-to-baseline_evaluate-security-risks"><a class="anchor" href="#add-process-to-baseline_evaluate-security-risks"></a>Adding a process to the baseline</h4>
+<div class="paragraph _abstract">
+<p>You can manually add a process to the baseline, for example, to add a safe process not running during baseline creation.</p>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>In the Red Hat Advanced Cluster Security for Kubernetes (RHACS) portal, select <strong>Risk</strong> from the navigation menu.</p>
+</li>
+<li>
+<p>Select a deployment from the list of deployments in the default <strong>Risk</strong> view.</p>
+</li>
+<li>
+<p>Select the <strong>Process discovery</strong> tab.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>In the <strong>History of Running Processes</strong> list, click the plus sign to add a process to the process baseline. You can only add a process that is not already in the baseline.</p>
+</li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect3">
+<h4 id="remove-process-from-baseline_evaluate-security-risks"><a class="anchor" href="#remove-process-from-baseline_evaluate-security-risks"></a>Removing a process from the baseline</h4>
+<div class="paragraph _abstract">
+<p>You can remove a process from the baseline so that it is not considered when the system evaluates the baseline.</p>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>In the Red Hat Advanced Cluster Security for Kubernetes (RHACS) portal, select <strong>Risk</strong> from the navigation menu.</p>
+</li>
+<li>
+<p>Select a deployment from the list of deployments in the default <strong>Risk</strong> view.</p>
+</li>
+<li>
+<p>Select the <strong>Process discovery</strong> tab.</p>
+</li>
+<li>
+<p>Under the <strong>Spec Container baselines</strong> section,  click the <strong>Remove</strong> icon for the process you want to remove from the process baseline.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect3">
+<h4 id="lock-and-unlock-process-baselines_evaluate-security-risks"><a class="anchor" href="#lock-and-unlock-process-baselines_evaluate-security-risks"></a>Locking and unlocking the process baselines</h4>
+<div class="paragraph _abstract">
+<p>You can <strong>Lock</strong> the baseline to trigger violations for all processes not listed in the baseline and <strong>Unlock</strong> the baseline to stop triggering violations.</p>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>In the Red Hat Advanced Cluster Security for Kubernetes (RHACS) portal, select <strong>Risk</strong> from the navigation menu.</p>
+</li>
+<li>
+<p>Select a deployment from the list of deployments in the default <strong>Risk</strong> view.</p>
+</li>
+<li>
+<p>Select the <strong>Process Discovery</strong> tab.</p>
+</li>
+<li>
+<p>Under the <strong>Spec Container baselines</strong> section:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Click the <strong>Lock</strong> icon to trigger violations for processes that are not in the baseline.</p>
+</li>
+<li>
+<p>Click the <strong>Unlock</strong> icon to stop triggering violations for processes that are not in the baseline.</p>
+</li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect3">
+<h4 id="auto-lock-process-baselines_evaluate-security-risks"><a class="anchor" href="#auto-lock-process-baselines_evaluate-security-risks"></a>Configuring auto-lock for process baselines</h4>
+<div class="paragraph _abstract">
+<p>You can configure Red Hat Advanced Cluster Security for Kubernetes (RHACS) to automatically lock process baselines when they leave the observation period. You must enable auto-lock feature in both Central and in the secured cluster.</p>
+</div>
+<div class="paragraph">
+<p>Follow these guidelines when using auto-lock:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Central enables the feature by default, and the secured clusters disable it by default. Therefore, enabling the feature does not require restarting Central. However, changing the state of the feature in Central does require a restart of Central.</p>
+</li>
+<li>
+<p>The feature only applies to process baselines for secured clusters that enable it.</p>
+</li>
+<li>
+<p>Disabling the feature after enabling it does not unlock process baselines that the feature locked.</p>
+</li>
+<li>
+<p>Enabling the feature does not lock process baselines that left the observation period before you enabled the feature.</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>In the OpenShift Container Platform web console, go to the RHACS Operator page.</p>
+</li>
+<li>
+<p>In the top navigation menu, select <strong>Secured Cluster</strong>.</p>
+</li>
+<li>
+<p>Click the instance name, for example, <strong>stackrox-secured-cluster-services</strong>.</p>
+</li>
+<li>
+<p>Use one of the following methods to change the setting:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>In the <strong>Form view</strong>, under <strong>Process baselines settings</strong> &#8594; <strong>Auto Lock</strong>, select <strong>Enabled</strong> or <strong>Disabled</strong>.</p>
+</li>
+<li>
+<p>Click <strong>YAML</strong> to open the YAML editor and locate the <code>spec.processBaselines.autoLock</code> attribute. Change to <code>Enabled</code> or <code>Disabled</code>.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Click <strong>Save.</strong></p>
+</li>
+<li>
+<p>To enable or disable the feature in Central, set the <code>ROX_AUTO_LOCK_PROCESS_BASELINES</code> environment variable. The default value is <code>true</code>.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect3">
+<h4 id="auto-lock-process-baselines-known-limitations_evaluate-security-risks"><a class="anchor" href="#auto-lock-process-baselines-known-limitations_evaluate-security-risks"></a>Auto-lock process baselines known limitations</h4>
+<div class="paragraph _abstract">
+<p>Central, Central DB, and Sensor consume more CPU and memory resources when you enable process baseline auto-lock. This can lead to CPU throttling and pods crashing due to running out of memory.</p>
+</div>
+<div class="paragraph">
+<p>The following results come from tests with 1,000 deployments that spawned 5,000 processes every 30 seconds, a rate of 166.67 processes per second. Each test ran twice, once with the feature enabled and once with the feature disabled, to compare resource usage between the two runs. For the tests, the process baseline generation duration used a three-minute setting and the rate of process creation did not change after the baseline generation period ended.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Sensor used 24 Mb more memory.</p>
+</li>
+<li>
+<p>The difference in Sensor memory usage did not appear to increase with time.</p>
+</li>
+<li>
+<p>Sensor CPU usage increased by 0.14 CPUs.</p>
+</li>
+<li>
+<p>Central used 175 Mb more memory.</p>
+</li>
+<li>
+<p>The rate of increase of Central memory usage was 65 Kb per second greater with auto-lock enabled.</p>
+</li>
+<li>
+<p>Central CPU usage increased by 0.12 CPUs.</p>
+</li>
+<li>
+<p>Central DB used 296 Mb more memory with auto-lock enabled.</p>
+</li>
+<li>
+<p>The difference in Central DB memory usage did not appear to increase over time.</p>
+</li>
+<li>
+<p>Central DB CPU usage was low and increased by 0.03 CPUs.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="bulk-locking-and-unlocking-process-baselines_evaluate-security-risks"><a class="anchor" href="#bulk-locking-and-unlocking-process-baselines_evaluate-security-risks"></a>Bulk locking and unlocking process baselines</h4>
+<div class="paragraph _abstract">
+<p>You can lock or unlock all process baselines in a cluster by using API endpoints. You can specify an optional set of namespaces to limit the action to just those namespaces.</p>
+</div>
+<div class="paragraph">
+<p>Use the following API endpoints to lock and unlock the process baseline:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>/v1/processbaselines/bulk/lock</code></p>
+</li>
+<li>
+<p><code>/v1/processbaselines/bulk/unlock</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The following example shows the input for the endpoints:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="json"><span class="p">{</span><span class="w">
+        </span><span class="nl">"cluster_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aeaaaaaa-0000-0000-0000-000000000000"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"namespaces"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+                        </span><span class="s2">"stackrox"</span><span class="p">,</span><span class="w">
+                        </span><span class="s2">"gmp-system"</span><span class="w">
+                      </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>These endpoints return a success message or an error.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="create-policy-from-risk-view_evaluate-security-risks"><a class="anchor" href="#create-policy-from-risk-view_evaluate-security-risks"></a>Creating a security policy from the risk view</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>You can generate a new security policy directly from the <strong>Risk</strong> view in the RHACS portal to address specific security concerns. Use this method to create a policy based on the local page filtering criteria you apply to your risk data, ensuring the policy targets the specific risks you are analyzing.</p>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>In the RHACS portal, click <strong>Risk</strong>.</p>
+</li>
+<li>
+<p>Apply the local page filtering criteria that you want to create a policy for. For example, you can filter by using criteria such as a specific CVE, a cluster, a deployment, an image, or various other criteria.</p>
+</li>
+<li>
+<p>Click <strong>Create policy</strong> and complete the required fields to create a new policy.</p>
+</li>
+</ol>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="../operating/manage_security_policies/custom-security-policies.html#create-policy-from-system-policies-view_custom-security-policies">Creating a security policy from the system policies view</a></p>
+</li>
+</ul>
+</div>
+<div class="sect2">
+<h3 id="understanding-filtering-to-policy-mapping_evaluate-security-risks"><a class="anchor" href="#understanding-filtering-to-policy-mapping_evaluate-security-risks"></a>Filtering criteria and policies</h3>
+<div class="paragraph _abstract">
+<p>Use the filtering criteria in the <strong>Risk</strong> view to define the policy scope and rules when you create a policy.</p>
+</div>
+<div class="paragraph">
+<p>When you create new security policies from the <strong>Risk</strong> view, based on the filtering criteria you use, not all criteria are directly applied to the new policy.</p>
+</div>
+<div class="paragraph">
+<p>Red Hat Advanced Cluster Security for Kubernetes (RHACS) converts the <strong>Cluster</strong>, <strong>Namespace</strong>, and <strong>Deployment</strong> filters to corresponding policy resources.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>When converting <strong>Risk</strong> view filters to policy resources, RHACS distinguishes between name-based and label-based filtering.</p>
+</li>
+<li>
+<p>Cluster name filters convert to cluster ID scopes, while cluster label filters convert to cluster label scopes.</p>
+</li>
+<li>
+<p>Namespace name filters convert to namespace name scopes, and namespace label filters convert to namespace label scopes.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>These conversions preserve the filtering semantics when creating policies from Risk view.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Cluster label and namespace label scopes are only created when the secured cluster runs RHACS 4.11 or later.
+For secured clusters running earlier versions, RHACS drops label-based filters during policy creation.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="sect3">
+<h4 id="local-page-filtering_evaluate-security-risks"><a class="anchor" href="#local-page-filtering_evaluate-security-risks"></a>Local page filtering</h4>
+<div class="paragraph _abstract">
+<p>Local page filtering on the <strong>Risk</strong> view determines which deployments a search query matches and which search attributes carry over to the policy criteria when you create a policy.</p>
+</div>
+<div class="paragraph">
+<p>RHACS combines the search terms by using the following methods:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>RHACS combines the search terms within the same category with an <code>OR</code> operator.
+For example, if the search query is <code>Cluster:A,B</code>, the filter matches deployments in <code>cluster A</code> or <code>cluster B</code>.</p>
+</li>
+<li>
+<p>RHACS combines the search terms from different categories with an <code>AND</code> operator.
+For example, if the search query is <code>Cluster:A+Namespace:Z</code>, the filter matches deployments in <code>cluster A</code> and in <code>namespace Z</code>.</p>
+</li>
+<li>
+<p>When you add many scopes to a policy, the policy matches violations from any of the scopes. For example, if you search for <code>(Cluster A OR Cluster B) AND (Namespace Z)</code> it results in two policy resources, <code>(Cluster=A AND Namespace=Z)</code> OR <code>(Cluster=B AND Namespace=Z)</code>.</p>
+</li>
+<li>
+<p>RHACS drops or modifies filters that do not directly map to policy criteria and reports the dropped filters.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The following table lists how the filtering search attributes map to the policy criteria:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Search attribute</th>
+<th class="tableblock halign-left valign-top">Policy criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add Capabilities</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Add Capabilities</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Annotation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Disallowed Annotation</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CPU Cores Limit</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Container CPU Limit</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CPU Cores Request</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Container CPU Request</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CVE</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CVE</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CVE Published On</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropped</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CVE Snoozed</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropped</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CVSS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CVSS</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cluster (by name)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Converted to cluster ID scope</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cluster Label</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Converted to cluster label scope (RHACS 4.11+)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Component</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Image Component (name)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Component Version</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Image Component (version)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Deployment</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Converted to scope</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Deployment Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropped</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dockerfile Instruction Keyword</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dockerfile Line (key)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dockerfile Instruction Value</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dockerfile Line (value)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Drop Capabilities</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropped</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Environment Key</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Environment Variable (key)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Environment Value</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Environment Variable (value)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Environment Variable Source</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Environment Variable (source)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Exposed Node Port</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropped</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Exposing Service</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropped</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Exposing Service Port</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropped</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Exposure Level</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Port Exposure</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">External Hostname</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropped</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">External IP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropped</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Image</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropped</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Image Command</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropped</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Image Created Time</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Days since image creation</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Image Entrypoint</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropped</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Image Label</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Disallowed Image Label</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Image operating system</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Image operating system</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Image Pull Secret</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropped</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Image Registry</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Image Registry</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Image Remote</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Image Remote</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Image Scan Time</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Days since image was last scanned</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Image Tag</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Image Tag</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Image Top CVSS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropped</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Image User</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropped</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Image Volumes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropped</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Deployment Label</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Converted to deployment label scope</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Max Exposure Level</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropped</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Memory Limit (MB)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Container Memory Limit</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Memory Request (MB)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Container Memory Request</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Namespace (by name)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Converted to namespace name scope</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Namespace Label</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Converted to namespace label scope (RHACS 4.11 and later)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Namespace ID</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropped</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pod Label</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropped</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Port</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Port</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Port Protocol</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Protocol</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Priority</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropped</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Privileged</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Privileged</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Process Ancestor</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Process Ancestor</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Process Arguments</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Process Arguments</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Process Name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Process Name</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Process Path</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropped</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Process Tag</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropped</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Process UID</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Process UID</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Read Only Root Filesystem</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Read-Only Root Filesystem</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Secret</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropped</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Secret Path</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropped</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Service Account</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropped</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Service Account Permission Level</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Minimum RBAC Permission Level</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Toleration Key</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropped</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Toleration Value</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Dropped</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Volume Destination</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Volume Destination</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Volume Name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Volume Name</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Volume ReadOnly</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Writable Volume</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Volume Source</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Volume Source</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Volume Type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Volume Type</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+      </div>
+    </div>
+  </div>
+  <script src="https://assets.openshift.net/content/modernizr.js" type="text/javascript"></script>
+  <script src="https://assets.openshift.net/content/subdomain.js" type="text/javascript"></script>
+  <script src="https://assets.openshift.net/content/nav-tertiary.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/bootstrap-offcanvas.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/reformat-html.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/hc-search.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/page-loader.js" type="text/javascript"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/clipboard.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/collapsible.js" type="text/javascript"></script>
+  <script>
+  var dk = 'openshift-acs';
+  var version = 'Branch Build';
+
+  var distros = {
+    'openshift-origin': ['docs_origin', version],
+    // specific labels are used for OSD instead of the URL filter, due to its unusual URL structure; assume v4
+    'openshift-dedicated': ['docs_dedicated_v4'],
+    'openshift-online': ['docs_online', version],
+    'openshift-enterprise': ['docs_cp', version],
+    'openshift-telco': ['docs_telco', version],
+    'openshift-aro' : ['docs_aro', version],
+    'openshift-rosa' : ['docs_rosa'],
+    'openshift-acs' : ['docs_acs', version],
+    'openshift-serverless' : ['docs_serverless', version],
+    'openshift-pipelines' : ['docs_pipelines', version],
+    'openshift-builds' : ['docs_builds', version],
+    'openshift-gitops' : ['docs_gitops', version],
+    'openshift-lightspeed' : ['docs_lightspeed', version],
+    'openshift-service-mesh' : ['docs_service_mesh', version]
+  };
+
+  // only OSD v3 docs have the version variable specified
+  if (dk == "openshift-dedicated" && version == "3") {
+    distros['openshift-dedicated'] = ['docs_dedicated_v3']
+  }
+
+  distros[dk] ? hcSearchCategory.apply(null, distros[dk]) : hcSearchCategory("docs");
+  </script>
+  <script type="text/javascript">
+  /*<![CDATA[*/
+  $(document).ready(function() {
+    $("[id^='topicGroup']").on('show.bs.collapse', function(event) {
+      if (!($(event.target).attr('id').match(/^topicSubGroup/))) {
+        $(this).parent().find("[id^='tgSpan']").toggleClass("fa-angle-right fa-angle-down");
+      }
+    });
+    $("[id^='topicGroup']").on('hide.bs.collapse', function(event) {
+      if (!($(event.target).attr('id').match(/^topicSubGroup/))) {
+        $(this).parent().find("[id^='tgSpan']").toggleClass("fa-angle-right fa-angle-down");
+      }
+    });
+    $("[id^='topicSubGroup']").on('show.bs.collapse', function() {
+      $(this).parent().find("[id^='sgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubGroup']").on('hide.bs.collapse', function() {
+      $(this).parent().find("[id^='sgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubSubGroup']").on('show.bs.collapse', function() {
+      $(this).parent().find("[id^='ssgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubSubGroup']").on('hide.bs.collapse', function() {
+      $(this).parent().find("[id^='ssgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+
+    const collapsibleContent = document.getElementsByTagName("details");
+    for (var i = 0; i < collapsibleContent.length; i++) {
+      collapsibleContent[i].setAttribute("open", "");
+    }
+
+  });
+  /*]]>*/
+  </script>
+
+  <footer id="rh">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-2">
+                <img src="https://assets.openshift.com/hubfs/images/logos/Logo-RedHat-A-Reverse-RGB.svg" class="img-fluid" alt="Red Hat" style="height: 30px;">
+            </div>
+
+            <div class="col-sm-3">
+                <p class="text-nowrap">Copyright © 2021 Red Hat, Inc.</span></p>
+            </div>
+
+            <div class="col">
+                <nav class="nav">
+                    <a target="_blank" href="https://www.redhat.com/en/about/privacy-policy" class="nav-link">Privacy statement</a>
+                    <a target="_blank" href="https://www.openshift.com/legal/terms/" class="nav-link">Terms of use</a>
+                    <a target="_blank" href="https://www.redhat.com/en/about/all-policies-guidelines" class="nav-link">All policies and guidelines</a>
+                </nav>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Adobe DTM -->
+<script type="text/javascript">
+if (("undefined" !== typeof _satellite) && ("function" === typeof _satellite.pageBottom)) {
+   _satellite.pageBottom();
+}
+</script>
+<!-- End Adobe DTM -->
+
+  <!-- adjust page css based on breadcrumb and/or resize -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      if ($(window).width() >= 1008) {
+        adjustSide();
+        adjustToc();
+        adjustMain();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if ($(window).width() >= 1008) {
+        adjustSide();
+        adjustToc();
+        adjustMain();
+      } else if ($(window).width() < 1008) {
+        sidebar.classList.remove('wide');
+        document.querySelector('#hc-search').classList.remove('wide');
+        if (sidebar.classList.contains('open')) {
+          sidebar.style.display = 'block';
+        } else {
+          sidebar.style.display = 'none';
+        }
+        document.querySelector('.main').style.paddingTop = '0px';
+      }
+    });
+
+    function adjustSide() {
+      sidebar.classList.add('wide');
+      document.querySelector('#hc-search').classList.add('wide');
+      sidebar.style.display = 'block';
+      document.querySelector('.sidebar').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 125), 10) + "px";
+      document.querySelector('#hc-search').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 95), 10) + "px";
+    }
+
+    function adjustToc() {
+      if (document.querySelector('#toc') !== null) {
+        document.querySelector('#toc').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 90), 10) + "px";
+      }
+    }
+
+    function adjustMain() {
+      document.querySelector('html').style.scrollPaddingTop = parseInt((document.querySelector('.breadcrumb').offsetHeight + 90), 10) + "px";
+      document.querySelector('.main').style.paddingTop = parseInt((document.querySelector('.breadcrumb').offsetHeight - 70), 10) + "px";
+    }
+
+  </script>
+
+  <!-- remove toc active class when page is loaded -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      var tocItems = $("#toc a");
+
+      for (let i = 0; i < tocItems.length; i++) {
+        tocItems[i].classList.remove("toc-active");
+      }
+    })
+  </script>
+
+  <!-- maintain sidebar scroll position between page loads -->
+  <script type="text/javascript">
+    let sidebar = document.querySelector(".sidebar");
+    let scrolltop = localStorage.getItem("sidebar-scroll");
+
+    if (scrolltop == null) {
+      sidebar.scrollTop = parseInt(top, 10);
+    }
+
+    window.addEventListener("beforeunload", () => {
+      localStorage.setItem("sidebar-scroll", sidebar.scrollTop);
+    });
+
+    window.addEventListener('load', () => {
+      sidebar.scrollTo(0, scrolltop)
+    })
+  </script>
+
+  <!-- open/close the nav -->
+  <script type="text/javascript">
+    function closeNav() {
+      let sidebar = document.querySelector(".sidebar");
+      sidebar.style.display = "none";
+      sidebar.classList.remove('open');
+    }
+
+    function openNav() {
+      let sidebar = document.querySelector(".sidebar");
+      let hc_search = document.querySelector('#hc-search');
+      sidebar.style.display = "block";
+      sidebar.style.top = "0px";
+      hc_search.style.top = 'unset';
+      sidebar.classList.add('open');
+    }
+  </script>
+
+  <!-- clear and add toc-active to clicked toc link -->
+  <script type="text/javascript">
+  $("#toc a").click(function() {
+    var tocItems = $("#toc a");
+    for (let i = 0; i < tocItems.length; i++) {
+      tocItems[i].classList.remove("toc-active");
+    }
+    this.classList.add("toc-active");
+  });
+  </script>
+
+  <!-- update active toc class when mouse scrolls -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      window.addEventListener("wheel", () => {
+
+        const ioConfiguration = {
+          "rootMargin": "-120px 0px -400px 0px",
+          "threshold": 0
+        };
+
+        const observer = new IntersectionObserver(setCurrent, ioConfiguration, entries => {
+          entries.forEach(entry => {
+            var id = entry.target.getAttribute('id');
+            //fight with js
+            document.querySelector(`#toc li a[href="#${id}"]`).classList.remove('toc-active');
+          });
+        });
+
+        //track all h1-4 headings that have an id
+        document.querySelectorAll('.main h2[id], .main h3[id]').forEach((h) => {
+          observer.observe(h);
+        });
+
+        //runs when the IntersectionObserver fires
+        function setCurrent(e) {
+          var allTocLinks = document.querySelectorAll("#toc li a");
+          if (allTocLinks !== undefined) {
+            e.map(i => {
+              if (i.isIntersecting && i.intersectionRatio >= 1) {
+                allTocLinks.forEach(link => link.classList.remove("toc-active"));
+                document.querySelector(`#toc li a[href="#${i.target.id}"]`).classList.add('toc-active')
+              }
+            })
+          }
+        };
+
+        //make clicked toc item active and stop IntersectionObserver
+        $("#toc a").click(function() {
+          //stop tracking all h1-4 headings that have an id
+          document.querySelectorAll('.main h2[id], .main h3[id]').forEach((h) => {
+            observer.unobserve(h);
+          });
+          var tocItems = $("#toc a");
+          if (tocItems !== undefined) {
+            for (let i = 0; i < tocItems.length; i++) {
+              tocItems[i].classList.remove("toc-active");
+            };
+            this.classList.add("toc-active");
+          }
+        })
+      })
+    })
+  </script>
+
+  <!--handle page scroll top and bottom, add toc-active -->
+  <script type="text/javascript">
+    document.addEventListener('scroll', () => {
+      //scroll to bottom
+      if(document.documentElement.scrollHeight === window.pageYOffset + window.innerHeight) {
+        var tocItems = $("#toc a");
+        for (let i = 0; i < tocItems.length; i++) {
+          tocItems[i].classList.remove("toc-active")
+          };
+          tocItems[tocItems.length - 1].classList.add("toc-active");
+        };
+      //scroll to top
+      if(window.pageYOffset === 0) {
+        var tocItems = $("#toc a");
+        for (let i = 0; i < tocItems.length; i++) {
+          tocItems[i].classList.remove("toc-active");
+          };
+          tocItems[0].classList.add("toc-active");
+        };
+      })
+  </script>
+
+  <!-- adjust alerts on mobile -->
+  <script type="text/javascript">
+    alert = document.querySelector('#support-alert')
+    window.addEventListener("wheel", () => {
+      if ($(window).width() < 1008) {
+        //adjust alert
+        if(window.pageYOffset > 0) {
+          if(alert !== null) {
+            document.querySelector('#support-alert').style.position = "fixed";
+            document.querySelector('#support-alert').style.bottom = "0px";
+            document.querySelector('#support-alert').style.margin = "5px";
+            document.querySelector('#support-alert').style.zIndex = "9999999";
+          }
+        }
+      }
+   });
+    window.addEventListener('resize', () => {
+      if ($(window).width() >= 1008) {
+        if(alert !== null) {
+          document.querySelector('#support-alert').style.removeProperty('position');
+          document.querySelector('#support-alert').style.removeProperty('bottom');
+          document.querySelector('#support-alert').style.removeProperty('margin');
+          document.querySelector('#support-alert').style.removeProperty('zIndex');
+        }
+      }
+    })
+  </script>
+
+  <!-- hide footer after 3 seconds -->
+  <script type="text/javascript">
+    const hideFooter = () => {
+      document.querySelector('footer#rh, footer.footer-origin-docs').style.display = "none";
+    };
+
+    window.addEventListener('load', function() {
+      setTimeout(hideFooter, 3000);
+    });
+  </script>
+</body>
+</html>

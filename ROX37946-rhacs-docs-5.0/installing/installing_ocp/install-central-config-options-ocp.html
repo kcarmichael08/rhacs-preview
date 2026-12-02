@@ -1,0 +1,2213 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]> <html class="ie8"> <![endif]-->
+<!--[if IE 9]> <html class="ie9"> <![endif]-->
+<!--[if gt IE 9]><!-->
+<html>
+<!--<![endif]-->
+
+<head>
+  <meta charset="utf-8">
+  <meta content="IE=edge" http-equiv="X-UA-Compatible">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  
+  
+  
+  <title>Configuring Central configuration options for RHACS using the Operator - Installing RHACS on Red Hat OpenShift | Installing | Red Hat Advanced Cluster Security for Kubernetes Branch Build</title>
+  <link href="https://assets.openshift.net/content/subdomain.css" rel="stylesheet" type="text/css"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/search.css" rel="stylesheet" media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/autumn.css" rel="stylesheet"  media="screen"/>
+  <link href="https://assets.openshift.net/content/subdomain/touch-icon-precomposed.png" rel="apple-touch-icon-precomposed" type="image/png"/>
+  <link href="https://assets.openshift.net/content/subdomain/favicon32x32.png" rel="shortcut icon" type="text/css"/>
+  <link href="https://assets.openshift.net/content/osh-nav-footer.css" rel="stylesheet" type="text/css" media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/docs.css" rel="stylesheet"  media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/print.css" rel="stylesheet" type="text/css" media="print"/>
+  <!--[if IE]><link rel="shortcut icon" href="https://assets.openshift.net/content/subdomain/favicon.ico"><![endif]-->
+  <!-- or, set /favicon.ico for IE10 win -->
+  <meta content="OpenShift" name="application-name">
+  <meta content="#000000" name="msapplication-TileColor">
+  <meta content="https://assets.openshift.net/content/subdomain/touch-icon-precomposed.png" name="msapplication-TileImage">
+
+  <!-- Adobe DTM -->
+  <script src="//www.redhat.com/dtm.js" type="text/javascript"></script>
+  <!-- End Adobe DTM -->
+
+  <script id="trustarc" src="https://static.redhat.com/libs/redhat/marketing/latest/trustarc/trustarc.js"></script>
+
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined"
+        rel="stylesheet">
+
+</head>
+
+<body onload="selectVersion('Branch Build');">
+  <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-PMDVKG"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<nav id="main">
+  <div class="container">
+    <div class="row">
+      <div class="navbar navbar-default navbar-openshift" role="navigation">
+        <div class="navbar-header">
+            <a href="#nav-main" class="dropdown-toggle navbar-menu-toggle hidden visible-xs" data-toggle="collapse">
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+            </a>
+          <a class="navbar-brand" href="/"></a>
+        </div>
+        <div id="nav-main" class="navbar-collapse collapse">
+          <ul class="nav navbar-nav">
+            <li id="products" class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="true">
+                Products <span class="fa fa-angle-down"></span>
+              </a>
+              <div class="dropdown-menu">
+                <div class="row flex-column flex-md-row">
+                  <div class="col-xs-12 col-sm-3">
+                    <h3>Overview</h3>
+                    <ul class="nav flex-column">
+                      <li><a target="_blank" href="https://www.openshift.com/products/features/">Features</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/products/pricing/">Pricing</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-xs-12 col-sm-9">
+                    <h3>Featured Products</h3>
+                    <ul class="nav">
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/container-platform/">Red Hat OpenShift Container&nbsp;Platform</a>
+                        <p class="d-none d-md-block">Build, deploy and manage your applications across cloud- and on-premise infrastructure</p>
+                      </li>
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/dedicated/">Red Hat OpenShift Dedicated</a>
+                        <p class="d-none d-md-block">Single-tenant, high-availability Kubernetes clusters in the public cloud</p>
+                      </li>
+
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/online/">Red Hat OpenShift Online</a>
+                        <p class="d-none d-md-block">The fastest way for developers to build, host and scale applications in the public cloud</p>
+                      </li>
+
+                      <li class="nav-item">
+                        <a target="_blank" href="https://www.openshift.com/products/">All products <span class="fa fa-angle-right"></span></a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li id="learn" class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Learn <span class="fa fa-angle-down"></span>
+              </a>
+              <div class="dropdown-menu">
+                <div class="row flex-md-nowrap">
+                  <div class="col-xs-12 col-sm-6">
+                    <h3>Learn</h3>
+                    <ul class="nav">
+                      <li><a target="_blank" href="https://www.openshift.com/learn/what-is-openshift/">What is OpenShift</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/get-started/">Get started</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/partners/">Partners</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/success-stories/">Customer success stories</a></li>
+                      <li><a target="_blank" href="https://blog.openshift.com">Blog</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/resources/">Resources</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-xs-12 col-sm-6">
+                    <h3>Technology Topics</h3>
+                    <ul class="nav">
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/knative/">Knative</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/security/">Security</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/kubernetes/">Kubernetes</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/service-brokers/">Service Brokers</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Community <span class="fa fa-angle-down"></span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a target="_blank" href="https://commons.openshift.org">OpenShift Commons</a></li>
+                <li><a target="_blank" href="https://www.okd.io">Open Source (OKD)</a></li>
+                <li><a target="_blank" href="https://www.openshift.com/community/programs/startups/">Startups</a></li>
+                <li><a target="_blank" href="https://www.openshift.com/community/programs/grants/">Grants</a></li>
+              </ul>
+            </li>
+
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Support <span class="fa fa-angle-down"></span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a target="_blank" href="https://help.openshift.com">Help Center</a></li>
+                <li><a href="https://docs.openshift.com">OpenShift Docs</a></li>
+              </ul>
+            </li>
+
+            <li><a target="_blank" class="nav-sign-up" href="https://www.openshift.com/trial/">Free Trial</a></li>
+
+            <li><a target="_blank" href="https://manage.openshift.com" class="nav-sign-in">Log In <span class="fa fa-angle-right"></span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+  
+  <div class="container">
+    <button id="hc-open-btn" class="open-btn-sm" onclick="openNav()" aria-label="Open"><span class="fa fa-bars" /></button>
+    <ol class="breadcrumb hide-for-print">
+      
+
+      
+
+      
+
+      
+
+      
+        <span>
+          <div class="alert alert-info" role="primary" id="support-info">
+            <strong>Starting on March 12, 2025, OpenShift docs will only be available at <a href="https://docs.redhat.com/en/" style="color: #0C5460 !important" class="link-primary">docs.redhat.com</a>. From that time on, docs.openshift.com links will automatically redirect to their locations on docs.redhat.com.
+            </strong>
+          </div>
+        </span>
+      
+
+      
+
+      
+
+      
+      
+
+      
+
+      
+
+
+      
+
+      
+
+
+      
+
+      
+
+      <li class="sitename">
+        <a href="/">
+          Documentation</a>
+      </li>
+      <li class="hidden-xs active">
+        
+            <a href="https://docs.openshift.com/acs/Branch Build/welcome/index.html">
+              Red Hat Advanced Cluster Security for Kubernetes
+            </a>
+            <select id="version-selector" onchange="versionSelector(this);">
+              <option value="4.6">4.6</option>
+              <option value="4.5">4.5</option>
+              <option value="4.4">4.4</option>
+              <option value="4.3">4.3</option>
+              <option value="4.2">4.2</option>
+              <option value="4.1">4.1</option>
+              <option value="4.0">4.0</option>
+              <option value="3.74">3.74</option>
+              <option value="3.73">3.73</option>
+              <option value="3.72">3.72</option>
+              <option value="3.71">3.71</option>
+              <option value="3.70">3.70</option>
+              <option value="3.69">3.69</option>
+              <option value="3.68">3.68</option>
+              <option value="3.67">3.67</option>
+              <option value="3.66">3.66</option>
+              <option value="3.65">3.65</option>
+            </select>
+        
+      </li>
+      <li class="hidden-xs active">
+        <a href="../../installing/acs-high-level-overview.html">Installing</a>
+      </li>
+      <li class="hidden-xs active"><a href="../../installing/installing_ocp/install-central-ocp.html">Installing RHACS on Red Hat OpenShift</a></li>
+      
+      <li class="hidden-xs active">
+        Configuring Central configuration options for RHACS using the Operator
+      </li>
+      
+        <span text-align="right" style="float: right !important">
+          <a href="https://github.com/openshift/openshift-docs/commits/rhacs-docs-Branch Build/installing/installing_ocp/install-central-config-options-ocp.adoc">
+            <span class="material-icons-outlined" title="Page history">history
+            </span>
+          </a>
+          
+            <a href="https://issues.redhat.com/secure/CreateIssueDetails!init.jspa?pid=12331224&issuetype=1&components=12366876&priority=4&summary=[rhacs-docs-Branch Build]+Issue+in+file+installing/installing_ocp/install-central-config-options-ocp.adoc">
+              <span class="material-icons-outlined" title="Open an issue">bug_report
+              </span>
+            </a>
+            <a href="javascript: void(0);" onclick="window.print()">
+              <span class="material-icons-outlined" title="Print page (Save as PDF)">picture_as_pdf</span>
+            </a>
+          
+        </span>
+      
+    </ol>
+    <div class="row row-offcanvas row-offcanvas-left">
+      <div class="col-xs-8 col-sm-3 col-md-3 sidebar sidebar-offcanvas hide-for-print">
+        <div class="row-fluid">
+          <div id="btn-close">
+            <button id="hc-close-btn" onclick="closeNav()" class="close-btn-sm" aria-label="close"><span class="fa fa-times" /></button>
+          </div>
+          <div id="hc-search">
+            <input id="hc-search-input" type="text" aria-label="search">
+            <button id="hc-search-btn" aria-label="search"><span class="fa fa-search" /></button>
+          </div>
+        </div>
+        <ul class="nav nav-sidebar">
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup0"><span id="tgSpan0" class="fa fa-angle-right"></span>About</a>
+      <ul id="topicGroup0" class="collapse  list-unstyled">
+            <li><a class="" href="../../welcome/index.html">Welcome</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup1"><span id="tgSpan1" class="fa fa-angle-right"></span>Release notes</a>
+      <ul id="topicGroup1" class="collapse  list-unstyled">
+            <li><a class="" href="../../release_notes/50-release-notes.html">Red Hat Advanced Cluster Security for Kubernetes 5.0</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup2"><span id="tgSpan2" class="fa fa-angle-right"></span>RHACS Cloud Service</a>
+      <ul id="topicGroup2" class="collapse  list-unstyled">
+            <li><a class="" href="../../cloud_service/rhacs-cloud-service-service-description.html">Service description</a></li>
+            <li><a class="" href="../../cloud_service/acs-cloud-responsibility-matrix.html">Overview of responsibilities for RHACS Cloud Service</a></li>
+            <li><a class="" href="../../cloud_service/acscs-architecture.html">RHACS Cloud Service architecture</a></li>
+            <li><a class="" href="../../cloud_service/getting-started-rhacs-cloud-ocp.html">Getting started with RHACS Cloud Service</a></li>
+            <li><a class="" href="../../cloud_service/acscs-default-requirements.html">Default resource requirements for RHACS Cloud Service</a></li>
+            <li><a class="" href="../../cloud_service/acscs-recommended-requirements.html">Recommended resource requirements for RHACS Cloud Service</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-2-6"><span id="sgSpan-2-6" class="fa fa-caret-right"></span>&nbsp;Setting up RHACS Cloud Service with Red Hat OpenShift secured clusters</a>
+              <ul id="topicSubGroup-2-6" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../cloud_service/installing_cloud_ocp/cloud-create-instance-ocp.html">Creating a RHACS Cloud Service instance on Red Hat Cloud</a></li>
+                  <li><a class="" href="../../cloud_service/installing_cloud_ocp/cloud-ocp-create-project.html">Creating a project on your Red Hat OpenShift secured cluster</a></li>
+                  <li><a class="" href="../../cloud_service/installing_cloud_ocp/init-bundle-cloud-ocp-generate.html">Generating a cluster registration secret or init bundle for secured clusters</a></li>
+                  <li><a class="" href="../../cloud_service/installing_cloud_ocp/init-bundle-cloud-ocp-apply.html">Applying a cluster registration secret or init bundle for secured clusters</a></li>
+                  <li><a class="" href="../../cloud_service/installing_cloud_ocp/cloud-install-operator.html">Installing the RHACS Operator for RHACS Cloud Service</a></li>
+                  <li><a class="" href="../../cloud_service/installing_cloud_ocp/install-secured-cluster-cloud-ocp.html">Installing secured cluster services from RHACS Cloud Service</a></li>
+                  <li><a class="" href="../../cloud_service/installing_cloud_ocp/configuring-the-proxy-for-secured-cluster-services-in-rhacs-cloud-service.html">Configuring the proxy for secured cluster services in RHACS Cloud Service</a></li>
+                  <li><a class="" href="../../cloud_service/installing_cloud_ocp/verify-installation-cloud-ocp.html">Verifying installation of secured clusters</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-2-7"><span id="sgSpan-2-7" class="fa fa-caret-right"></span>&nbsp;Setting up RHACS Cloud Service with Kubernetes secured clusters</a>
+              <ul id="topicSubGroup-2-7" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../cloud_service/installing_cloud_other/cloud-create-instance-other.html">Creating a RHACS Cloud Service instance for Kubernetes clusters</a></li>
+                  <li><a class="" href="../../cloud_service/installing_cloud_other/init-bundle-cloud-other-generate.html">Generating a cluster registration secret or init bundle for Kubernetes secured clusters</a></li>
+                  <li><a class="" href="../../cloud_service/installing_cloud_other/init-bundle-cloud-other-apply.html">Applying a cluster registration secret or init bundle for Kubernetes secured clusters</a></li>
+                  <li><a class="" href="../../cloud_service/installing_cloud_other/install-secured-cluster-cloud-other.html">Installing secured cluster services from RHACS Cloud Service on Kubernetes clusters</a></li>
+                  <li><a class="" href="../../cloud_service/installing_cloud_other/verify-installation-cloud-other.html">Verifying installation of secured clusters</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-2-8"><span id="sgSpan-2-8" class="fa fa-caret-right"></span>&nbsp;Upgrading RHACS Cloud Service</a>
+              <ul id="topicSubGroup-2-8" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../cloud_service/upgrading-cloud/upgrade-cloudsvc-operator.html">Upgrading secured clusters in RHACS Cloud Service by using the Operator</a></li>
+                  <li><a class="" href="../../cloud_service/upgrading-cloud/upgrade-cloudsvc-helm.html">Upgrading secured clusters in RHACS Cloud Service by using Helm charts</a></li>
+                  <li><a class="" href="../../cloud_service/upgrading-cloud/upgrade-cloudsvc-roxctl.html">Upgrading secured clusters in RHACS Cloud Service by using the roxctl CLI</a></li>              </ul>
+            </li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup3"><span id="tgSpan3" class="fa fa-angle-right"></span>Architecture</a>
+      <ul id="topicGroup3" class="collapse  list-unstyled">
+            <li><a class="" href="../../architecture/acs-architecture.html">RHACS architecture</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup4"><span id="tgSpan4" class="fa fa-angle-down"></span>Installing</a>
+      <ul id="topicGroup4" class="collapse in list-unstyled">
+            <li><a class="" href="../../installing/acs-high-level-overview.html">High-level RHACS installation overview</a></li>
+            <li><a class="" href="../../installing/acs-default-requirements.html">Default resource requirements for RHACS</a></li>
+            <li><a class="" href="../../installing/acs-recommended-requirements.html">Recommended resource requirements for RHACS</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-4-3"><span id="sgSpan-4-3" class="fa fa-caret-down"></span>&nbsp;Installing RHACS on Red Hat OpenShift</a>
+              <ul id="topicSubGroup-4-3" class="nav-tertiary list-unstyled collapse in">
+
+                  <li><a class="" href="../../installing/installing_ocp/install-central-ocp.html">Installing Central services for RHACS on Red Hat OpenShift</a></li>
+                  <li><a class=" active" href="../../installing/installing_ocp/install-central-config-options-ocp.html">Configuring Central configuration options for RHACS using the Operator</a></li>
+                  <li><a class="" href="../../installing/installing_ocp/init-bundle-ocp.html">Generating and applying a cluster registration secret or init bundle for RHACS on Red Hat OpenShift</a></li>
+                  <li><a class="" href="../../installing/installing_ocp/install-secured-cluster-ocp.html">Installing Secured Cluster services for RHACS on Red Hat OpenShift</a></li>
+                  <li><a class="" href="../../installing/installing_ocp/install-secured-cluster-config-options-ocp.html">Configuring Secured Cluster services options for RHACS using the Operator</a></li>
+                  <li><a class="" href="../../installing/installing_ocp/verify-installation-rhacs-ocp.html">Verifying installation of RHACS on Red Hat OpenShift</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-4-4"><span id="sgSpan-4-4" class="fa fa-caret-right"></span>&nbsp;Installing RHACS on other platforms</a>
+              <ul id="topicSubGroup-4-4" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../installing/installing_other/install-rhacs-other.html">High-level overview of installing RHACS on other platforms</a></li>
+                  <li><a class="" href="../../installing/installing_other/install-central-other.html">Installing Central services for RHACS on other platforms</a></li>
+                  <li><a class="" href="../../installing/installing_other/init-bundle-other.html">Generating and applying a cluster registration secret or init bundle for RHACS on other platforms</a></li>
+                  <li><a class="" href="../../installing/installing_other/install-secured-cluster-other.html">Installing Secured Cluster services for RHACS on other platforms</a></li>
+                  <li><a class="" href="../../installing/installing_other/verify-installation-rhacs-other.html">Verifying installation of RHACS on other platforms</a></li>              </ul>
+            </li>
+            <li><a class="" href="../../installing/uninstall-acs.html">Uninstalling Red Hat Advanced Cluster Security for Kubernetes</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup5"><span id="tgSpan5" class="fa fa-angle-right"></span>Configuring</a>
+      <ul id="topicGroup5" class="collapse  list-unstyled">
+            <li><a class="" href="../../configuration/add-custom-certificates.html">Adding custom certificates</a></li>
+            <li><a class="" href="../../configuration/add-trusted-ca.html">Adding trusted certificate authorities</a></li>
+            <li><a class="" href="../../configuration/internal-certificate-authority-rotation-for-rhacs.html">Internal certificate authority rotation for RHACS</a></li>
+            <li><a class="" href="../../configuration/reissue-internal-certificates.html">Reissuing internal certificates</a></li>
+            <li><a class="" href="../../configuration/add-security-notices.html">Adding security notices</a></li>
+            <li><a class="" href="../../configuration/customizing-platform-components.html">Customizing platform components</a></li>
+            <li><a class="" href="../../configuration/enable-offline-mode.html">Enabling offline mode</a></li>
+            <li><a class="" href="../../configuration/enable-alert-data-retention.html">Enabling alert data retention</a></li>
+            <li><a class="" href="../../configuration/expose-portal-over-http.html">Exposing the RHACS portal over HTTP</a></li>
+            <li><a class="" href="../../configuration/configure-automatic-upgrades.html">Configuring automatic upgrades for manifest-installed secured clusters</a></li>
+            <li><a class="" href="../../configuration/configure-inactive-cluster-deletion.html">Configuring automatic removal of nonactive clusters</a></li>
+            <li><a class="" href="../../configuration/configure-proxy.html">Configuring a proxy for external network access</a></li>
+            <li><a class="" href="../../configuration/generate-diagnostic-bundle.html">Generating a diagnostic bundle</a></li>
+            <li><a class="" href="../../configuration/configure-endpoints.html">Configuring endpoints</a></li>
+            <li><a class="" href="../../configuration/monitor-acs.html">Monitoring</a></li>
+            <li><a class="" href="../../configuration/configure-audit-logging.html">Enabling audit logging</a></li>
+            <li><a class="" href="../../configuration/configure-api-token.html">Configuring API tokens</a></li>
+            <li><a class="" href="../../configuration/using-rhacs-with-gitops.html">Using RHACS with GitOps</a></li>
+            <li><a class="" href="../../configuration/declarative-configuration-using.html">Using declarative configuration</a></li>
+            <li><a class="" href="../../configuration/inviting-users-to-your-rhacs-instance.html">Inviting users to your RHACS instance</a></li>
+            <li><a class="" href="../../configuration/managing-preview-features.html">Managing preview features</a></li>
+            <li><a class="" href="../../configuration/configuring-and-integrating-the-rhacs-plugin-with-red-hat-developer-hub.html">Configuring and integrating the RHACS plugin with Red Hat Developer Hub</a></li>
+            <li><a class="" href="../../configuration/accessing-vulnerability-information-in-web-console.html">Accessing vulnerability information in the OpenShift Container Platform web console</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup6"><span id="tgSpan6" class="fa fa-angle-right"></span>Operating</a>
+      <ul id="topicGroup6" class="collapse  list-unstyled">
+            <li><a class="" href="../../operating/view-dashboard.html">Viewing the dashboard</a></li>
+            <li><a class="" href="../../operating/compliance-operator-rhacs.html">Using Compliance Operator with RHACS</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-6-2"><span id="sgSpan-6-2" class="fa fa-caret-right"></span>&nbsp;Managing compliance</a>
+              <ul id="topicSubGroup-6-2" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../operating/manage-compliance/compliance-feature-overview.html">Compliance feature overview</a></li>
+                  <li><a class="" href="../../operating/manage-compliance/using-openshift-compliance.html">Using OpenShift compliance</a></li>              </ul>
+            </li>
+            <li><a class="" href="../../operating/evaluate-security-risks.html">Evaluating security risks</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-6-4"><span id="sgSpan-6-4" class="fa fa-caret-right"></span>&nbsp;Using policies to provide security</a>
+              <ul id="topicSubGroup-6-4" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../operating/manage_security_policies/about-security-policies.html">About policies in RHACS</a></li>
+                  <li><a class="" href="../../operating/manage_security_policies/use-admission-controller-enforcement.html">Using admission controller enforcement</a></li>
+                  <li><a class="" href="../../operating/manage_security_policies/configuring-file-activity-monitoring.html">Configuring file activity monitoring</a></li>
+                  <li><a class="" href="../../operating/manage_security_policies/custom-security-policies.html">Creating and modifying security policies</a></li>
+                  <li><a class="" href="../../operating/manage_security_policies/managing-policies-as-code.html">Managing policies as code</a></li>
+                  <li><a class="" href="../../operating/manage_security_policies/security-policy-reference.html">Security policy reference</a></li>              </ul>
+            </li>
+            <li><a class="" href="../../operating/manage-network-policies.html">Managing network policies</a></li>
+            <li><a class="" href="../../operating/build-time-network-policy-tools.html">Build-time network policy tools</a></li>
+            <li><a class="" href="../../operating/visualizing-external-entities.html">Visualizing external entities</a></li>
+            <li><a class="" href="../../operating/using-collector-runtime-configuration.html">Using Collector runtime configuration</a></li>
+            <li><a class="" href="../../operating/audit-listening-endpoints.html">Auditing listening endpoints</a></li>
+            <li><a class="" href="../../operating/review-cluster-configuration.html">Reviewing cluster configuration</a></li>
+            <li><a class="" href="../../operating/examine-images-for-vulnerabilities.html">Examining images for vulnerabilities</a></li>
+            <li><a class="" href="../../operating/verify-image-signatures.html">Verifying image signatures</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-6-13"><span id="sgSpan-6-13" class="fa fa-caret-right"></span>&nbsp;Managing vulnerabilities</a>
+              <ul id="topicSubGroup-6-13" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../operating/manage-vulnerabilities/vulnerability-management.html">Vulnerability management overview</a></li>
+                  <li><a class="" href="../../operating/manage-vulnerabilities/common-vuln-management-tasks.html">Viewing and addressing vulnerabilities</a></li>
+                  <li><a class="" href="../../operating/manage-vulnerabilities/vulnerability-reporting.html">Vulnerability reporting</a></li>
+                  <li><a class="" href="../../operating/manage-vulnerabilities/vulnerability-management-dashboard.html">Using the vulnerability management dashboard (deprecated)</a></li>
+                  <li><a class="" href="../../operating/manage-vulnerabilities/scan-rhcos-node-host.html">Scanning RHCOS node hosts</a></li>
+                  <li><a class="" href="../../operating/manage-vulnerabilities/scanner-generate-sbom.html">Generating SBOMs from scanned images</a></li>              </ul>
+            </li>
+            <li><a class="" href="../../operating/respond-to-violations.html">Responding to violations</a></li>
+            <li><a class="" href="../../operating/create-use-collections.html">Using deployment collections</a></li>
+            <li><a class="" href="../../operating/search-filter.html">Searching and filtering</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-6-17"><span id="sgSpan-6-17" class="fa fa-caret-right"></span>&nbsp;Managing user access</a>
+              <ul id="topicSubGroup-6-17" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../operating/manage-user-access/manage-role-based-access-control-3630.html">Managing RBAC in Red Hat Advanced Cluster Security for Kubernetes</a></li>
+                  <li><a class="" href="../../operating/manage-user-access/enable-pki-authentication.html">Enabling PKI authentication</a></li>
+                  <li><a class="" href="../../operating/manage-user-access/understanding-authentication-providers.html">Understanding authentication providers</a></li>
+                <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubSubGroup-6-17-3"><span id="ssgSpan-6-17-3" class="fa fa-caret-right"></span>&nbsp;Configuring identity providers</a>
+                  <ul id="topicSubSubGroup-6-17-3" class="nav-tertiary list-unstyled collapse">
+
+                    <li><a class="" href="../../operating/manage-user-access/configuring-identity-providers/configure-okta-identity-cloud.html" style="padding-left: 70px;">Configuring Okta Identity Cloud as a SAML 2.0 identity provider</a></li>
+                    <li><a class="" href="../../operating/manage-user-access/configuring-identity-providers/configure-google-workspace-identity.html" style="padding-left: 70px;">Configuring Google Workspace as an OIDC identity provider</a></li>
+                    <li><a class="" href="../../operating/manage-user-access/configuring-identity-providers/configure-ocp-oauth.html" style="padding-left: 70px;">Configuring OpenShift Container Platform OAuth server as an identity provider</a></li>
+                    <li><a class="" href="../../operating/manage-user-access/configuring-identity-providers/connecting-azure-ad-to-rhacs-using-sso-configuration.html" style="padding-left: 70px;">Connecting Azure AD to RHACS using SSO configuration</a></li>                  </ul>
+                  </li>
+
+                  <li><a class="" href="../../operating/manage-user-access/remove-admin-user.html">Removing the admin user</a></li>
+                  <li><a class="" href="../../operating/manage-user-access/configure-short-lived-access.html">Configuring short-lived access</a></li>
+                  <li><a class="" href="../../operating/manage-user-access/understanding-multi-tenancy.html">Understanding multi-tenancy</a></li>              </ul>
+            </li>
+            <li><a class="" href="../../operating/use-system-health-dashboard.html">Using the system health dashboard</a></li>
+            <li><a class="" href="../../operating/using-the-administration-events-page.html">Using the administration events page</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup7"><span id="tgSpan7" class="fa fa-angle-right"></span>Integrating</a>
+      <ul id="topicGroup7" class="collapse  list-unstyled">
+            <li><a class="" href="../../integration/integrate-with-image-registries.html">Integrating with image registries</a></li>
+            <li><a class="" href="../../integration/integrate-with-ci-systems.html">Integrating with CI systems</a></li>
+            <li><a class="" href="../../integration/integrate-with-pagerduty.html">Integrating with PagerDuty</a></li>
+            <li><a class="" href="../../integration/integrate-with-slack.html">Integrating with Slack</a></li>
+            <li><a class="" href="../../integration/integrate-using-generic-webhooks.html">Integrating by using generic webhooks</a></li>
+            <li><a class="" href="../../integration/integrate-with-qradar.html">Integrating with QRadar</a></li>
+            <li><a class="" href="../../integration/integrate-with-servicenow.html">Integrating with ServiceNow</a></li>
+            <li><a class="" href="../../integration/integrate-with-sumologic.html">Integrating with Sumo Logic</a></li>
+            <li><a class="" href="../../integration/integrate-with-google-cloud-storage.html">Integrating with Google Cloud Storage</a></li>
+            <li><a class="" href="../../integration/integrate-using-syslog-protocol.html">Integrating by using the syslog protocol</a></li>
+            <li><a class="" href="../../integration/integrate-with-amazon-s3.html">Integrating with Amazon S3</a></li>
+            <li><a class="" href="../../integration/integrate-with-odf-s3.html">Integrating with OpenShift Data Foundation S3</a></li>
+            <li><a class="" href="../../integration/integrate-with-s3-api-compatible-services.html">Integrating with S3 API compatible services</a></li>
+            <li><a class="" href="../../integration/integrate-with-google-cloud-scc.html">Integrating with Google Cloud Security Command Center</a></li>
+            <li><a class="" href="../../integration/integrate-with-splunk.html">Integrating with Splunk</a></li>
+            <li><a class="" href="../../integration/integrate-with-image-vulnerability-scanners.html">Integrating with image vulnerability scanners</a></li>
+            <li><a class="" href="../../integration/integrate-with-jira.html">Integrating with Jira</a></li>
+            <li><a class="" href="../../integration/integrate-with-email.html">Integrating with email</a></li>
+            <li><a class="" href="../../integration/integrate-with-cloud-management-platforms.html">Integrating with cloud management platforms</a></li>
+            <li><a class="" href="../../integration/integrate-using-short-lived-tokens.html">Integrating using short-lived tokens</a></li>
+            <li><a class="" href="../../integration/integrating-with-microsoft-sentinel-notifier.html">Integrating with Microsoft Sentinel notifier</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup8"><span id="tgSpan8" class="fa fa-angle-right"></span>Backup and restore</a>
+      <ul id="topicGroup8" class="collapse  list-unstyled">
+            <li><a class="" href="../../backup_and_restore/backing-up-acs.html">Backing up Red Hat Advanced Cluster Security for Kubernetes</a></li>
+            <li><a class="" href="../../backup_and_restore/restore-acs.html">Restoring from a backup</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup9"><span id="tgSpan9" class="fa fa-angle-right"></span>Upgrading</a>
+      <ul id="topicGroup9" class="collapse  list-unstyled">
+            <li><a class="" href="../../upgrading/upgrade-operator.html">Upgrading using the Operator</a></li>
+            <li><a class="" href="../../upgrading/upgrade-helm.html">Upgrading using Helm charts</a></li>
+            <li><a class="" href="../../upgrading/upgrade-roxctl.html">Upgrading using the roxctl CLI</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup10"><span id="tgSpan10" class="fa fa-angle-right"></span>roxctl CLI</a>
+      <ul id="topicGroup10" class="collapse  list-unstyled">
+            <li><a class="" href="../../cli/installing-the-roxctl-cli.html">Installing the roxctl CLI</a></li>
+            <li><a class="" href="../../cli/using-the-roxctl-cli.html">Using the roxctl CLI</a></li>
+            <li><a class="" href="../../cli/managing-secured-clusters.html">Managing secured clusters</a></li>
+            <li><a class="" href="../../cli/checking-policy-compliance.html">Checking policy compliance</a></li>
+            <li><a class="" href="../../cli/debugging-issues.html">Debugging issues</a></li>
+            <li><a class="" href="../../cli/image-scanning-by-using-the-roxctl-cli.html">Image scanning by using the roxctl CLI</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-10-6"><span id="sgSpan-10-6" class="fa fa-caret-right"></span>&nbsp;roxctl CLI command reference</a>
+              <ul id="topicSubGroup-10-6" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../cli/command-reference/roxctl.html">roxctl</a></li>
+                  <li><a class="" href="../../cli/command-reference/roxctl-central.html">roxctl central</a></li>
+                  <li><a class="" href="../../cli/command-reference/roxctl-cluster.html">roxctl cluster</a></li>
+                  <li><a class="" href="../../cli/command-reference/roxctl-collector.html">roxctl collector</a></li>
+                  <li><a class="" href="../../cli/command-reference/roxctl-completion.html">roxctl completion</a></li>
+                  <li><a class="" href="../../cli/command-reference/roxctl-declarative-config.html">roxctl declarative-config</a></li>
+                  <li><a class="" href="../../cli/command-reference/roxctl-deployment.html">roxctl deployment</a></li>
+                  <li><a class="" href="../../cli/command-reference/roxctl-helm.html">roxctl helm</a></li>
+                  <li><a class="" href="../../cli/command-reference/roxctl-image.html">roxctl image</a></li>
+                  <li><a class="" href="../../cli/command-reference/roxctl-netpol.html">roxctl netpol</a></li>
+                  <li><a class="" href="../../cli/command-reference/roxctl-scanner.html">roxctl scanner</a></li>
+                  <li><a class="" href="../../cli/command-reference/roxctl-sensor.html">roxctl sensor</a></li>
+                  <li><a class="" href="../../cli/command-reference/roxctl-version.html">roxctl version</a></li>              </ul>
+            </li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup11"><span id="tgSpan11" class="fa fa-angle-right"></span>Troubleshooting Collector</a>
+      <ul id="topicGroup11" class="collapse  list-unstyled">
+            <li><a class="" href="../../troubleshooting/retrieving-and-analyzing-the-collector-logs-and-pod-status.html">Retrieving and analyzing the Collector logs and pod status</a></li>
+            <li><a class="" href="../../troubleshooting/commonly-occurring-error-conditions.html">Commonly occurring error conditions</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup12"><span id="tgSpan12" class="fa fa-angle-right"></span>Troubleshooting Central</a>
+      <ul id="topicGroup12" class="collapse  list-unstyled">
+            <li><a class="" href="../../troubleshooting_central/backing-up-central-database-by-using-the-roxctl-cli.html">Backing up Central database by using the roxctl CLI</a></li>
+            <li><a class="" href="../../troubleshooting_central/restoring-central-database-by-using-the-roxctl-cli.html">Restoring Central database by using the roxctl CLI</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup13"><span id="tgSpan13" class="fa fa-angle-right"></span>Telemetry</a>
+      <ul id="topicGroup13" class="collapse  list-unstyled">
+            <li><a class="" href="../../telemetry/about-telemetry.html">About Telemetry</a></li>
+            <li><a class="" href="../../telemetry/opting-out-of-telemetry.html">Opting out of Telemetry</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup14"><span id="tgSpan14" class="fa fa-angle-right"></span>Support</a>
+      <ul id="topicGroup14" class="collapse  list-unstyled">
+            <li><a class="" href="../../support/getting-support.html">Getting support for Red Hat Advanced Cluster Security for Kubernetes</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup15"><span id="tgSpan15" class="fa fa-angle-right"></span>API reference</a>
+      <ul id="topicGroup15" class="collapse  list-unstyled">
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-0"><span id="sgSpan-15-0" class="fa fa-caret-right"></span>&nbsp;Administration Event Service</a>
+              <ul id="topicSubGroup-15-0" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/AdministrationEventService/AdministrationEventService.html">Administration Event Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-1"><span id="sgSpan-15-1" class="fa fa-caret-right"></span>&nbsp;Administration Usage Service</a>
+              <ul id="topicSubGroup-15-1" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/AdministrationUsageService/AdministrationUsageService.html">Administration Usage Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-2"><span id="sgSpan-15-2" class="fa fa-caret-right"></span>&nbsp;Alert Service</a>
+              <ul id="topicSubGroup-15-2" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/AlertService/AlertService.html">Alert Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-3"><span id="sgSpan-15-3" class="fa fa-caret-right"></span>&nbsp;APIToken Service</a>
+              <ul id="topicSubGroup-15-3" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/APITokenService/APITokenService.html">A P I Token Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-4"><span id="sgSpan-15-4" class="fa fa-caret-right"></span>&nbsp;Auth Provider Service</a>
+              <ul id="topicSubGroup-15-4" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/AuthProviderService/AuthProviderService.html">Auth Provider Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-5"><span id="sgSpan-15-5" class="fa fa-caret-right"></span>&nbsp;Auth Service</a>
+              <ul id="topicSubGroup-15-5" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/AuthService/AuthService.html">Auth Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-6"><span id="sgSpan-15-6" class="fa fa-caret-right"></span>&nbsp;Base Image Service V2</a>
+              <ul id="topicSubGroup-15-6" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/BaseImageServiceV2/BaseImageServiceV2.html">Base Image Service V2</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-7"><span id="sgSpan-15-7" class="fa fa-caret-right"></span>&nbsp;Central Health Service</a>
+              <ul id="topicSubGroup-15-7" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/CentralHealthService/CentralHealthService.html">Central Health Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-8"><span id="sgSpan-15-8" class="fa fa-caret-right"></span>&nbsp;Cloud Sources Service</a>
+              <ul id="topicSubGroup-15-8" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/CloudSourcesService/CloudSourcesService.html">Cloud Sources Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-9"><span id="sgSpan-15-9" class="fa fa-caret-right"></span>&nbsp;Cluster CVEService</a>
+              <ul id="topicSubGroup-15-9" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ClusterCVEService/ClusterCVEService.html">Cluster C V E Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-10"><span id="sgSpan-15-10" class="fa fa-caret-right"></span>&nbsp;Cluster Init Service</a>
+              <ul id="topicSubGroup-15-10" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ClusterInitService/ClusterInitService.html">Cluster Init Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-11"><span id="sgSpan-15-11" class="fa fa-caret-right"></span>&nbsp;Clusters Service</a>
+              <ul id="topicSubGroup-15-11" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ClustersService/ClustersService.html">Clusters Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-12"><span id="sgSpan-15-12" class="fa fa-caret-right"></span>&nbsp;Collection Service</a>
+              <ul id="topicSubGroup-15-12" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/CollectionService/CollectionService.html">Collection Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-13"><span id="sgSpan-15-13" class="fa fa-caret-right"></span>&nbsp;Compliance Integration Service</a>
+              <ul id="topicSubGroup-15-13" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ComplianceIntegrationService/ComplianceIntegrationService.html">Compliance Integration Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-14"><span id="sgSpan-15-14" class="fa fa-caret-right"></span>&nbsp;Compliance Management Service</a>
+              <ul id="topicSubGroup-15-14" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ComplianceManagementService/ComplianceManagementService.html">Compliance Management Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-15"><span id="sgSpan-15-15" class="fa fa-caret-right"></span>&nbsp;Compliance Profile Service</a>
+              <ul id="topicSubGroup-15-15" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ComplianceProfileService/ComplianceProfileService.html">Compliance Profile Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-16"><span id="sgSpan-15-16" class="fa fa-caret-right"></span>&nbsp;Compliance Results Service</a>
+              <ul id="topicSubGroup-15-16" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ComplianceResultsService/ComplianceResultsService.html">Compliance Results Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-17"><span id="sgSpan-15-17" class="fa fa-caret-right"></span>&nbsp;Compliance Results Stats Service</a>
+              <ul id="topicSubGroup-15-17" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ComplianceResultsStatsService/ComplianceResultsStatsService.html">Compliance Results Stats Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-18"><span id="sgSpan-15-18" class="fa fa-caret-right"></span>&nbsp;Compliance Rule Service</a>
+              <ul id="topicSubGroup-15-18" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ComplianceRuleService/ComplianceRuleService.html">Compliance Rule Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-19"><span id="sgSpan-15-19" class="fa fa-caret-right"></span>&nbsp;Compliance Scan Configuration Service</a>
+              <ul id="topicSubGroup-15-19" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ComplianceScanConfigurationService/ComplianceScanConfigurationService.html">Compliance Scan Configuration Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-20"><span id="sgSpan-15-20" class="fa fa-caret-right"></span>&nbsp;Compliance Service</a>
+              <ul id="topicSubGroup-15-20" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ComplianceService/ComplianceService.html">Compliance Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-21"><span id="sgSpan-15-21" class="fa fa-caret-right"></span>&nbsp;Config Service</a>
+              <ul id="topicSubGroup-15-21" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ConfigService/ConfigService.html">Config Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-22"><span id="sgSpan-15-22" class="fa fa-caret-right"></span>&nbsp;Credential Expiry Service</a>
+              <ul id="topicSubGroup-15-22" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/CredentialExpiryService/CredentialExpiryService.html">Credential Expiry Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-23"><span id="sgSpan-15-23" class="fa fa-caret-right"></span>&nbsp;DBService</a>
+              <ul id="topicSubGroup-15-23" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/DBService/DBService.html">D B Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-24"><span id="sgSpan-15-24" class="fa fa-caret-right"></span>&nbsp;Debug Service</a>
+              <ul id="topicSubGroup-15-24" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/DebugService/DebugService.html">Debug Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-25"><span id="sgSpan-15-25" class="fa fa-caret-right"></span>&nbsp;Declarative Config Health Service</a>
+              <ul id="topicSubGroup-15-25" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/DeclarativeConfigHealthService/DeclarativeConfigHealthService.html">Declarative Config Health Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-26"><span id="sgSpan-15-26" class="fa fa-caret-right"></span>&nbsp;Delegated Registry Config Service</a>
+              <ul id="topicSubGroup-15-26" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/DelegatedRegistryConfigService/DelegatedRegistryConfigService.html">Delegated Registry Config Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-27"><span id="sgSpan-15-27" class="fa fa-caret-right"></span>&nbsp;Deployment Service</a>
+              <ul id="topicSubGroup-15-27" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/DeploymentService/DeploymentService.html">Deployment Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-28"><span id="sgSpan-15-28" class="fa fa-caret-right"></span>&nbsp;Detection Service</a>
+              <ul id="topicSubGroup-15-28" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/DetectionService/DetectionService.html">Detection Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-29"><span id="sgSpan-15-29" class="fa fa-caret-right"></span>&nbsp;Discovered Clusters Service</a>
+              <ul id="topicSubGroup-15-29" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/DiscoveredClustersService/DiscoveredClustersService.html">Discovered Clusters Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-30"><span id="sgSpan-15-30" class="fa fa-caret-right"></span>&nbsp;External Backup Service</a>
+              <ul id="topicSubGroup-15-30" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ExternalBackupService/ExternalBackupService.html">External Backup Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-31"><span id="sgSpan-15-31" class="fa fa-caret-right"></span>&nbsp;Feature Flag Service</a>
+              <ul id="topicSubGroup-15-31" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/FeatureFlagService/FeatureFlagService.html">Feature Flag Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-32"><span id="sgSpan-15-32" class="fa fa-caret-right"></span>&nbsp;Group Service</a>
+              <ul id="topicSubGroup-15-32" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/GroupService/GroupService.html">Group Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-33"><span id="sgSpan-15-33" class="fa fa-caret-right"></span>&nbsp;GRPCPreferences Service</a>
+              <ul id="topicSubGroup-15-33" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/GRPCPreferencesService/GRPCPreferencesService.html">G R P C Preferences Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-34"><span id="sgSpan-15-34" class="fa fa-caret-right"></span>&nbsp;Image Integration Service</a>
+              <ul id="topicSubGroup-15-34" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ImageIntegrationService/ImageIntegrationService.html">Image Integration Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-35"><span id="sgSpan-15-35" class="fa fa-caret-right"></span>&nbsp;Image Service</a>
+              <ul id="topicSubGroup-15-35" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ImageService/ImageService.html">Image Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-36"><span id="sgSpan-15-36" class="fa fa-caret-right"></span>&nbsp;Integration Health Service</a>
+              <ul id="topicSubGroup-15-36" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/IntegrationHealthService/IntegrationHealthService.html">Integration Health Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-37"><span id="sgSpan-15-37" class="fa fa-caret-right"></span>&nbsp;Listening Endpoints Service</a>
+              <ul id="topicSubGroup-15-37" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ListeningEndpointsService/ListeningEndpointsService.html">Listening Endpoints Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-38"><span id="sgSpan-15-38" class="fa fa-caret-right"></span>&nbsp;Metadata Service</a>
+              <ul id="topicSubGroup-15-38" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/MetadataService/MetadataService.html">Metadata Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-39"><span id="sgSpan-15-39" class="fa fa-caret-right"></span>&nbsp;Mitre Attack Service</a>
+              <ul id="topicSubGroup-15-39" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/MitreAttackService/MitreAttackService.html">Mitre Attack Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-40"><span id="sgSpan-15-40" class="fa fa-caret-right"></span>&nbsp;Namespace Service</a>
+              <ul id="topicSubGroup-15-40" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/NamespaceService/NamespaceService.html">Namespace Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-41"><span id="sgSpan-15-41" class="fa fa-caret-right"></span>&nbsp;Network Baseline Service</a>
+              <ul id="topicSubGroup-15-41" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/NetworkBaselineService/NetworkBaselineService.html">Network Baseline Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-42"><span id="sgSpan-15-42" class="fa fa-caret-right"></span>&nbsp;Network Graph Service</a>
+              <ul id="topicSubGroup-15-42" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/NetworkGraphService/NetworkGraphService.html">Network Graph Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-43"><span id="sgSpan-15-43" class="fa fa-caret-right"></span>&nbsp;Network Policy Service</a>
+              <ul id="topicSubGroup-15-43" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/NetworkPolicyService/NetworkPolicyService.html">Network Policy Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-44"><span id="sgSpan-15-44" class="fa fa-caret-right"></span>&nbsp;Node CVEService</a>
+              <ul id="topicSubGroup-15-44" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/NodeCVEService/NodeCVEService.html">Node C V E Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-45"><span id="sgSpan-15-45" class="fa fa-caret-right"></span>&nbsp;Node Service</a>
+              <ul id="topicSubGroup-15-45" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/NodeService/NodeService.html">Node Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-46"><span id="sgSpan-15-46" class="fa fa-caret-right"></span>&nbsp;Notifier Service</a>
+              <ul id="topicSubGroup-15-46" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/NotifierService/NotifierService.html">Notifier Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-47"><span id="sgSpan-15-47" class="fa fa-caret-right"></span>&nbsp;Ping Service</a>
+              <ul id="topicSubGroup-15-47" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/PingService/PingService.html">Ping Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-48"><span id="sgSpan-15-48" class="fa fa-caret-right"></span>&nbsp;Pod Service</a>
+              <ul id="topicSubGroup-15-48" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/PodService/PodService.html">Pod Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-49"><span id="sgSpan-15-49" class="fa fa-caret-right"></span>&nbsp;Policy Category Service</a>
+              <ul id="topicSubGroup-15-49" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/PolicyCategoryService/PolicyCategoryService.html">Policy Category Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-50"><span id="sgSpan-15-50" class="fa fa-caret-right"></span>&nbsp;Policy Service</a>
+              <ul id="topicSubGroup-15-50" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/PolicyService/PolicyService.html">Policy Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-51"><span id="sgSpan-15-51" class="fa fa-caret-right"></span>&nbsp;Probe Upload Service</a>
+              <ul id="topicSubGroup-15-51" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ProbeUploadService/ProbeUploadService.html">Probe Upload Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-52"><span id="sgSpan-15-52" class="fa fa-caret-right"></span>&nbsp;Process Baseline Service</a>
+              <ul id="topicSubGroup-15-52" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ProcessBaselineService/ProcessBaselineService.html">Process Baseline Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-53"><span id="sgSpan-15-53" class="fa fa-caret-right"></span>&nbsp;Process Service</a>
+              <ul id="topicSubGroup-15-53" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ProcessService/ProcessService.html">Process Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-54"><span id="sgSpan-15-54" class="fa fa-caret-right"></span>&nbsp;Rbac Service</a>
+              <ul id="topicSubGroup-15-54" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/RbacService/RbacService.html">Rbac Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-55"><span id="sgSpan-15-55" class="fa fa-caret-right"></span>&nbsp;Report Configuration Service</a>
+              <ul id="topicSubGroup-15-55" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ReportConfigurationService/ReportConfigurationService.html">Report Configuration Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-56"><span id="sgSpan-15-56" class="fa fa-caret-right"></span>&nbsp;Report Service</a>
+              <ul id="topicSubGroup-15-56" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ReportService/ReportService.html">Report Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-57"><span id="sgSpan-15-57" class="fa fa-caret-right"></span>&nbsp;Role Service</a>
+              <ul id="topicSubGroup-15-57" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/RoleService/RoleService.html">Role Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-58"><span id="sgSpan-15-58" class="fa fa-caret-right"></span>&nbsp;Search Service</a>
+              <ul id="topicSubGroup-15-58" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/SearchService/SearchService.html">Search Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-59"><span id="sgSpan-15-59" class="fa fa-caret-right"></span>&nbsp;Secret Service</a>
+              <ul id="topicSubGroup-15-59" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/SecretService/SecretService.html">Secret Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-60"><span id="sgSpan-15-60" class="fa fa-caret-right"></span>&nbsp;Sensor Upgrade Service</a>
+              <ul id="topicSubGroup-15-60" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/SensorUpgradeService/SensorUpgradeService.html">Sensor Upgrade Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-61"><span id="sgSpan-15-61" class="fa fa-caret-right"></span>&nbsp;Service Account Service</a>
+              <ul id="topicSubGroup-15-61" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ServiceAccountService/ServiceAccountService.html">Service Account Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-62"><span id="sgSpan-15-62" class="fa fa-caret-right"></span>&nbsp;Service Identity Service</a>
+              <ul id="topicSubGroup-15-62" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/ServiceIdentityService/ServiceIdentityService.html">Service Identity Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-63"><span id="sgSpan-15-63" class="fa fa-caret-right"></span>&nbsp;Signature Integration Service</a>
+              <ul id="topicSubGroup-15-63" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/SignatureIntegrationService/SignatureIntegrationService.html">Signature Integration Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-64"><span id="sgSpan-15-64" class="fa fa-caret-right"></span>&nbsp;Telemetry Service</a>
+              <ul id="topicSubGroup-15-64" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/TelemetryService/TelemetryService.html">Telemetry Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-65"><span id="sgSpan-15-65" class="fa fa-caret-right"></span>&nbsp;User Service</a>
+              <ul id="topicSubGroup-15-65" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/UserService/UserService.html">User Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-66"><span id="sgSpan-15-66" class="fa fa-caret-right"></span>&nbsp;Virtual Machine Service</a>
+              <ul id="topicSubGroup-15-66" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/VirtualMachineService/VirtualMachineService.html">Virtual Machine Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-67"><span id="sgSpan-15-67" class="fa fa-caret-right"></span>&nbsp;Virtual Machine V2Service</a>
+              <ul id="topicSubGroup-15-67" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/VirtualMachineV2Service/VirtualMachineV2Service.html">Virtual Machine V2 Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-68"><span id="sgSpan-15-68" class="fa fa-caret-right"></span>&nbsp;Vulnerability Exception Service</a>
+              <ul id="topicSubGroup-15-68" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/VulnerabilityExceptionService/VulnerabilityExceptionService.html">Vulnerability Exception Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-69"><span id="sgSpan-15-69" class="fa fa-caret-right"></span>&nbsp;Vuln Mgmt Service</a>
+              <ul id="topicSubGroup-15-69" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/VulnMgmtService/VulnMgmtService.html">Vuln Mgmt Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-70"><span id="sgSpan-15-70" class="fa fa-caret-right"></span>&nbsp;Common Object Reference</a>
+              <ul id="topicSubGroup-15-70" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../../rest_api/CommonObjectReference/CommonObjectReference.html">Common Object Reference</a></li>              </ul>
+            </li>
+      </ul>
+    </li>
+</ul>
+      </div>
+      <div id="hc-search-modal">
+        <div id="hc-modal-content">
+          <span id="hc-modal-close">&times;</span>
+          <div id="hc-search-results-wrapper">
+            <div id="hc-search-results"></div>
+            <div id="hc-search-progress-indicator" class="text-center search-progress-indicator"><i class="fa fa-circle-o-notch fa-spin" style="font-size:42px"></i></div>
+            <div class="text-center">
+              <button id="hc-search-more-btn">Show more results</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="print-logo" style="display:none;">
+        <img src="https://www.redhat.com/cms/managed-files/Logo-Red_Hat-OpenShift-A-Standard-RGB_0_0.svg" alt="print logo"/>
+      </div>
+      <div class="col-xs-12 col-sm-9 col-md-9 main">
+        <div class="page-header">
+          <h1>
+            Configuring Central configuration options for RHACS using the Operator
+          </h1>
+        </div>
+        
+        
+        <div id="preamble">
+<div class="sectionbody">
+<div id="toc" class="toc">
+<div id="toctitle" class="title"></div>
+<ul class="sectlevel1">
+<li><a href="#central-configuration-options-operator_install-central-config-options-ocp">Central configuration options using the Operator</a>
+<ul class="sectlevel2">
+<li><a href="#central-settings_install-central-config-options-ocp">Central settings</a></li>
+<li><a href="#scanner-settings_install-central-config-options-ocp">StackRox Scanner settings for the Operator</a></li>
+<li><a href="#scannerv4-settings_install-central-config-options-ocp">Scanner V4 settings for the Operator</a></li>
+<li><a href="#general-and-miscellaneous-settings_install-central-config-options-ocp">General and miscellaneous settings</a></li>
+</ul>
+</li>
+<li><a href="#customize-installation-operator-overlays_install-central-config-options-ocp">Customizing the installation using the Operator with overlays</a>
+<ul class="sectlevel2">
+<li><a href="#overlays_install-central-config-options-ocp">Overlays</a></li>
+<li><a href="#examples_install-central-config-options-ocp">Overlay examples</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="paragraph _abstract">
+<p>When installing the Central instance by using the Operator, you can configure optional settings.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="central-configuration-options-operator_install-central-config-options-ocp"><a class="anchor" href="#central-configuration-options-operator_install-central-config-options-ocp"></a>Central configuration options using the Operator</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>When you create a Central instance, the Operator lists the following configuration options for the <code>Central</code> custom resource.</p>
+</div>
+<div class="sect2">
+<h3 id="central-settings_install-central-config-options-ocp"><a class="anchor" href="#central-settings_install-central-config-options-ocp"></a>Central settings</h3>
+<div class="paragraph _abstract">
+<p>The following table lists the Central and Central DB configuration parameters for the <code>Central</code> custom resource.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.adminPasswordSecret</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specify a secret that has the administrator password in the <code>password</code> data item. If omitted, the operator automatically generates a password and stores it in the <code>password</code> item in the <code>central-htpasswd</code> secret.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.defaultTLSSecret</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">By default, Central only serves an internal TLS certificate, which means that you need to handle TLS at the ingress or load balancer level. If you want to end TLS in Central and serve a custom server certificate, you can specify a secret containing the certificate and private key.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.adminPasswordGenerationDisabled</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Set this parameter to <code>true</code> to disable the automatic administrator password generation. Use this only after you perform the first-time setup of alternative authentication methods.
+Do not use this for initial installation.
+Otherwise, you must reinstall the custom resource to log back in.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.tolerations</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If the node selector selects tainted nodes, use this parameter to specify a taint toleration key, value, and effect for Central. This parameter is mainly used for infrastructure nodes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.hostAliases</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to inject hosts and IP addresses into the pod&#8217;s hosts file.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.exposure.loadBalancer.enabled</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Set this to <code>true</code> to expose Central through a load balancer.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.exposure.loadBalancer.port</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to specify a custom port for your load balancer.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.exposure.loadBalancer.ip</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to specify a static IP address reserved for your load balancer.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.exposure.route.enabled</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Set this to <code>true</code> to expose Central through a Red&#160;Hat OpenShift passthrough route. Disables all route settings if set to <code>false</code>. The default value is <code>false</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.exposure.route.host</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to specify a custom hostname to use for Central&#8217;s passthrough route. Leave this unset to accept the default value that OpenShift Container Platform provides.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.exposure.route.reencrypt.enabled</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Set this to <code>true</code> to expose Central through a Red&#160;Hat OpenShift reencrypt route. The default value is <code>false</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.exposure.route.reencrypt.host</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to specify a custom hostname to use for Central&#8217;s reencrypt route. Leave this unset to accept the default value that OpenShift Container Platform provides.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.exposure.route.reencrypt.tls.caCertificate</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to specify a PEM-encoded certificate chain that you can use to establish a complete chain of trust. By default, OpenShift Container Platform provides the certificate authority.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.exposure.route.reencrypt.tls.certificate</code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Use this parameter to specify the PEM-encoded certificate that the route serves. The OpenShift Container Platform certificate authority signs the default certificate.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>You must specify both <code>certificate</code> and <code>key</code> together, or omit both. Specifying only one of these parameters causes the Operator to fail with a validation error.</p>
+</div>
+</td>
+</tr>
+</table>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.exposure.route.reencrypt.tls.destinationCACertificate</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to specify the CA certificate of the final destination, that is of Central. The OpenShift Container Platform router uses this certificate to perform health checks on the secure connection. By default, Central provides the certificate authority.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.exposure.route.reencrypt.tls.key</code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Use this parameter to specify the PEM-encoded private key of the certificate that the route serves. The OpenShift Container Platform certificate authority signs the default certificate.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>You must specify both <code>certificate</code> and <code>key</code> together, or omit both. Specifying only one of these parameters causes the Operator to fail with a validation error.</p>
+</div>
+</td>
+</tr>
+</table>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.exposure.nodeport.enabled</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Set this to <code>true</code> to expose Central through a node port. The default value is <code>false</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.exposure.nodeport.port</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this to specify an explicit node port.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.monitoring.exposeEndpoint</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use <code>Enabled</code> to enable monitoring for Central. When you enable monitoring, RHACS creates a new monitoring service on port number <code>9090</code>. The default value is <code>Disabled</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.nodeSelector</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If you want this component to only run on specific nodes, you can use this parameter to configure a node selector.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.resources.limits</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to override the default resource limits for the Central.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.resources.requests</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to override the default resource requests for the Central.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.configAsCode.nodeSelector</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If you want the config-controller component to only run on specific nodes, you can use this parameter to configure a node selector.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.configAsCode.tolerations</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If the node selector selects tainted nodes, use this parameter to specify a taint toleration key, value, and effect
+for the config-controller component. This parameter is mainly used for infrastructure nodes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.configAsCode.hostAliases</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to inject hosts and IP addresses into the hosts file of the config-controller pod.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.configAsCode.resources.limits</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to override the default resource limits for the config-controller component.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.configAsCode.resources.requests</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to override the default resource requests for the config-controller component.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.imagePullSecrets</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to specify the image pull secrets for the Central image.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.rolloutStrategy</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specify the deployment rollout strategy for Central. Set to <code>RollingUpdate</code> to reduce downtime during upgrades and restarts. The default value is <code>Recreate</code>. A <code>RollingUpdate</code> value will start a new Central pod and keep the old pod running until the new pod is ready. The cluster must provide sufficient resources to accommodate the transition phase.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.db.passwordSecret.name</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specify a secret that has the database password in the <code>password</code> data item. Only use this parameter if you want to specify a connection string manually. If omitted, the operator auto-generates a password and stores it in the <code>password</code> item in the <code>central-db-password</code> secret.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.db.connectionString</code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Setting this parameter will not deploy Central DB, and Central will connect using the specified connection string. If you specify a value for this parameter, you must also specify a value for <code>central.db.passwordSecret.name</code>.
+This parameter has the following constraints:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Connection string must be in keyword/value format as described in the PostgreSQL documentation.</p>
+</li>
+<li>
+<p>Postgres 15 is the recommended and supported version. Red&#160;Hat has deprecated the support for Postgres 13 and will remove it in the newer versions of RHACS.</p>
+</li>
+<li>
+<p>Connections through PGBouncer are not supported.</p>
+</li>
+<li>
+<p>You must have the following permissions on the database:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Connection rights to the database.</p>
+</li>
+<li>
+<p>Usage and create privileges on the schema.</p>
+</li>
+<li>
+<p>Select, insert, update, and delete privileges on all tables.</p>
+</li>
+<li>
+<p>Usage privileges on all sequences in the schema.</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.db.tolerations</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If the node selector selects tainted nodes, use this parameter to specify a taint toleration key, value, and effect for Central DB. This parameter is mainly used for infrastructure nodes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.db.hostAliases</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to inject hosts and IP addresses into the pod&#8217;s hosts file.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.db.persistence.hostPath.path</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specify a host path to store persistent data in a directory on the host. Red&#160;Hat does not recommend using this. If you need to use host path, you must use it with a node selector.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.db.persistence.persistentVolumeClaim.claimName</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the PVC to manage persistent data.
+If no PVC with the given name exists, the system creates it. The default value is <code>central-db</code> if not set. To prevent data loss, the system does not remove the PVC automatically when you delete Central.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.db.persistence.persistentVolumeClaim.size</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The size of the persistent volume when created through the claim. This is automatically generated by default.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.db.persistence.persistentVolumeClaim.storageClassName</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the storage class to use for the PVC. If your cluster is not configured with a default storage class, you must specify a value for this parameter.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.db.connectionPoolSize.minConnections</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to override the default minimum connection pool size between Central and Central DB. The default value is 10.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.db.connectionPoolSize.maxConnections</code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Use this parameter to override the default maximum connection pool size between Central and Central DB. The default value is 90.
+Ensure that this value does not exceed the maximum number of connections supported by the Central DB:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>An Operator-managed Central DB supports a maximum of 100 connections by default.</p>
+</li>
+<li>
+<p>For external PostgreSQL databases, check the database settings or consult your cloud provider for managed databases.</p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.db.resources.limits</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to override the default resource limits for the Central DB.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.db.resources.requests</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to override the default resource requests for the Central DB.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>central.db.nodeSelector</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If you want this component to only run on specific nodes, you can use this parameter to configure a node selector.</p></td>
+</tr>
+</tbody>
+</table>
+<div id="additional-resources-central-settings_install-central-config-options-ocp" class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="https://www.postgresql.org/docs/15/libpq-connect.html#LIBPQ-CONNSTRING">Connection Strings - PostgreSQL Docs</a></p>
+</li>
+<li>
+<p><a href="https://www.postgresql.org/docs/15/config-setting.html#CONFIG-SETTING-CONFIGURATION-FILE">Parameter Interaction via the Configuration File - PostgreSQL Docs</a></p>
+</li>
+<li>
+<p><a href="https://www.postgresql.org/docs/15/auth-pg-hba-conf.html">The pg_hba.conf File - PostgreSQL Docs</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="scanner-settings_install-central-config-options-ocp"><a class="anchor" href="#scanner-settings_install-central-config-options-ocp"></a>StackRox Scanner settings for the Operator</h3>
+<div class="paragraph _abstract">
+<p>The following table lists the StackRox Scanner configuration parameters for the <code>Central</code> custom resource.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scanner.analyzer.nodeSelector</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If you want this scanner to only run on specific nodes, you can use this parameter to configure a node selector.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scanner.analyzer.tolerations</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If the node selector selects tainted nodes, use this parameter to specify a taint toleration key, value, and effect for the StackRox Scanner. This parameter is mainly used for infrastructure nodes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scanner.analyzer.hostAliases</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to inject hosts and IP addresses into the pod&#8217;s hosts file.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scanner.analyzer.resources.limits</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to override the default resource limits for the StackRox Scanner.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scanner.analyzer.resources.requests</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to override the default resource requests for the StackRox Scanner.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scanner.analyzer.scaling.autoScaling</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">When enabled, the Operator manages the number of analyzer replicas dynamically based on the load, within the limits you specify.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scanner.analyzer.scaling.maxReplicas</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specifies the maximum number of replicas for the analyzer autoscaling configuration</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scanner.analyzer.scaling.minReplicas</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specifies the minimum number of replicas for the analyzer autoscaling configuration</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scanner.analyzer.scaling.replicas</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">When you disable autoscaling, the number of replicas always matches this value.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scanner.db.nodeSelector</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If you want this component to only run on specific nodes, you can use this parameter to configure a node selector.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scanner.db.tolerations</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If the node selector selects tainted nodes, use this parameter to specify a taint toleration key, value, and effect for the StackRox Scanner DB. This parameter is mainly used for infrastructure nodes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scanner.db.hostAliases</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to inject hosts and IP addresses into the pod&#8217;s hosts file.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scanner.db.resources.limits</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to override the default resource limits for the StackRox Scanner DB.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scanner.db.resources.requests</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to override the default resource requests for the StackRox Scanner DB.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scanner.monitoring.exposeEndpoint</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use <code>Enabled</code> to enable monitoring for the StackRox Scanner. When you enable monitoring, RHACS creates a new monitoring service on port number <code>9090</code>. The default value is <code>Disabled</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scanner.scannerComponent</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If you do not want to deploy the StackRox Scanner, you can disable it by using this parameter. If you disable the StackRox Scanner, all other scanner settings have no effect.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="scannerv4-settings_install-central-config-options-ocp"><a class="anchor" href="#scannerv4-settings_install-central-config-options-ocp"></a>Scanner V4 settings for the Operator</h3>
+<div class="paragraph _abstract">
+<p>The following table lists the Scanner V4 configuration parameters for the <code>Central</code> custom resource.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scannerV4.db.nodeSelector</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If you want this component to only run on specific nodes, you can use this parameter to configure a node selector.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scannerV4.db.tolerations</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If the node selector selects tainted nodes, use this parameter to specify a taint toleration key, value, and effect for Scanner V4 DB. This parameter is mainly used for infrastructure nodes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scannerV4.db.hostAliases</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to inject hosts and IP addresses into the pod&#8217;s hosts file.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scannerV4.db.resources.limits</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to override the default resource limits for Scanner V4 DB.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scannerV4.db.resources.requests</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to override the default resource requests for Scanner V4 DB.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scannerV4.db.persistence.persistentVolumeClaim.claimName</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the PVC to manage persistent data for Scanner V4.
+The default value is <code>scanner-v4-db</code>.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scannerV4.db.persistence.persistentVolumeClaim.size</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The size of the PVC to manage persistent data for Scanner V4.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scannerV4.db.persistence.persistentVolumeClaim.storageClassName</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the storage class to use for the PVC. If your cluster is not configured with a default storage class, you must specify a value for this parameter.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scannerV4.indexer.nodeSelector</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If you want this component to only run on specific nodes, you can use this parameter to configure a node selector.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scannerV4.indexer.tolerations</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If the node selector selects tainted nodes, use this parameter to specify a taint toleration key, value, and effect for the Scanner V4 Indexer. This parameter is mainly used for infrastructure nodes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scannerV4.indexer.hostAliases</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to inject hosts and IP addresses into the pod&#8217;s hosts file.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scannerV4.indexer.resources.limits</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to override the default resource limits for the Scanner V4 Indexer.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scannerV4.indexer.resources.requests</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to override the default resource requests for the Scanner V4 Indexer.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scannerV4.indexer.scaling.autoScaling</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">When enabled, the Operator manages the number of Scanner V4 Indexer replicas dynamically based on the load, within the limits you specify.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scannerV4.indexer.scaling.maxReplicas</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specifies the maximum number of replicas for the Scanner V4 Indexer autoscaling configuration.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scannerV4.indexer.scaling.minReplicas</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specifies the minimum number of replicas for the Scanner V4 Indexer autoscaling configuration.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scannerV4.indexer.scaling.replicas</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">When you disable autoscaling for the Scanner V4 Indexer, the number of replicas always matches this value.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scannerV4.matcher.nodeSelector</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If you want this component to only run on specific nodes, you can use this parameter to configure a node selector.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scannerV4.matcher.tolerations</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If the node selector selects tainted nodes, use this parameter to specify a taint toleration key, value, and effect for the Scanner V4 Matcher. This parameter is mainly used for infrastructure nodes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scannerV4.matcher.hostAliases</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to inject hosts and IP addresses into the pod&#8217;s hosts file.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scannerV4.matcher.resources.limits</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to override the default resource limits for the Scanner V4 Matcher.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scannerV4.matcher.resources.requests</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Use this parameter to override the default resource requests for the Scanner V4 Matcher.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scannerV4.matcher.scaling.autoScaling</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">When enabled, the Operator manages the number of Scanner V4 Matcher replicas dynamically based on the load, within the limits you specify.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scannerV4.matcher.scaling.maxReplicas</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specifies the maximum number of replicas for the Scanner V4 Matcher autoscaling configuration.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scannerV4.matcher.scaling.minReplicas</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specifies the minimum number of replicas for the Scanner V4 Matcher autoscaling configuration.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scannerV4.matcher.scaling.replicas</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">When you disable autoscaling for the Scanner V4 Matcher, the number of replicas always matches this value.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scannerV4.monitoring.exposeEndpoint</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Configures a monitoring endpoint for Scanner V4. The monitoring endpoint allows other services to collect metrics from Scanner V4, provided in a Prometheus-compatible format. Use <code>Enabled</code> to expose the monitoring endpoint. When you enable monitoring, RHACS creates a new service, <code>monitoring</code>, with port 9090, and a network policy allowing inbound connections to the port. By default, this is not enabled.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>scannerV4.scannerComponent</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If you do not specify this setting, Scanner V4 defaults to enabled for new installations. For updates from an earlier release, the upgrade does not enable Scanner V4 by default if you did not enable it before. To disable Scanner V4, set to <code>Disabled</code>. Disabling Scanner V4 negatively impacts the ability of RHACS to offer thorough and precise scanning results.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="general-and-miscellaneous-settings_install-central-config-options-ocp"><a class="anchor" href="#general-and-miscellaneous-settings_install-central-config-options-ocp"></a>General and miscellaneous settings</h3>
+<div class="paragraph _abstract">
+<p>The following table lists general and miscellaneous configuration parameters for the <code>Central</code> custom resource.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 14.2857%;">
+<col style="width: 85.7143%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>customize.annotations</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Allows specifying custom annotations for the Central deployment.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>customize.envVars</code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Advanced settings to configure environment variables. Use this to set custom environment variables for Central components.</p>
+</div>
+<div class="paragraph">
+<p>For example, you can set <code>ROX_REPORT_MAX_ROWS</code> to increase the row limit for vulnerability reports from the default value of 1,000,000 rows.</p>
+</div>
+<div class="paragraph">
+<p>For more information, see "Configuring the vulnerability report row limit".</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>customize.deploymentDefaults.pinToNodes</code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Automates the placement of all deployment-based components onto specific node types.
+Set to <code>InfraRole</code> to target OpenShift infrastructure nodes.
+You cannot use this parameter simultaneously with <code>nodeSelector</code> or <code>tolerations</code>.
+The default value is <code>None</code>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>If you configure a specific node selector or tolerations settings for individual components, such as <code>central.nodeSelector</code> or <code>admissionControl.nodeSelector</code>, those settings override the global values defined in <code>customize.deploymentDefaults.pinToNodes</code>.</p>
+</div>
+<div class="paragraph">
+<p>Setting <code>pinToNodes</code> to <code>InfraRole</code> is a simple alternative to manually configuring node selectors and tolerations when you want to pin deployments to infrastructure nodes.</p>
+</div>
+<div class="paragraph">
+<p>It is the same as applying the following configuration:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="yaml"><span class="c1"># ...</span>
+<span class="na">nodeSelector</span><span class="pi">:</span>
+  <span class="s">node-role.kubernetes.io/infra</span><span class="pi">:</span> <span class="s2">"</span><span class="s">"</span>
+<span class="na">tolerations</span><span class="pi">:</span>
+<span class="pi">-</span> <span class="na">key</span><span class="pi">:</span> <span class="s">node-role.kubernetes.io/infra</span>
+  <span class="na">value</span><span class="pi">:</span> <span class="s">reserved</span>
+  <span class="na">effect</span><span class="pi">:</span> <span class="s">NoSchedule</span>
+<span class="pi">-</span> <span class="na">key</span><span class="pi">:</span> <span class="s">node-role.kubernetes.io/infra</span>
+  <span class="na">value</span><span class="pi">:</span> <span class="s">reserved</span>
+<span class="c1"># ...</span></code></pre>
+</div>
+</div>
+</td>
+</tr>
+</table>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>customize.deploymentDefaults.nodeSelector</code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Applies a default <code>nodeSelector</code> to all deployment-based components.
+You cannot use this parameter simultaneously with <code>pinToNodes</code>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>If you configure specific <code>nodeSelector</code> settings for individual components, such as <code>central.nodeSelector</code> or <code>central.db.nodeSelector</code>, those settings override the global values defined in <code>customize.deploymentDefaults.nodeSelector</code>.</p>
+</li>
+<li>
+<p>You can use this setting to define global node selectors and tolerations that are automatically inherited by all resources to reduce repetitive configuration and simplify scheduling.</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>customize.deploymentDefaults.tolerations</code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Applies default tolerations to all deployment-based components.
+You cannot use this parameter simultaneously with <code>pinToNodes</code>.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>If you configure specific <code>tolerations</code> settings for individual components, such as <code>central.tolerations</code> or <code>central.db.tolerations</code>, those settings override the global values defined in <code>customize.deploymentDefaults.tolerations</code>.</p>
+</li>
+<li>
+<p>You can use this setting to define global node selectors and tolerations that are automatically inherited by all resources to reduce repetitive configuration and simplify scheduling.</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>egress.connectivityPolicy</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Configures whether RHACS should run in online or offline mode. In offline mode, the system disables automatic updates of vulnerability definitions and kernel modules.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>misc.createSCCs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Specify <code>true</code> to create <code>SecurityContextConstraints</code> (SCCs) for Central.
+Setting to <code>true</code> might cause issues in some environments.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>monitoring.openshift.enabled</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">If you set this option to <code>false</code>, Red Hat Advanced Cluster Security for Kubernetes will not set up Red&#160;Hat OpenShift monitoring. Defaults to <code>true</code> on Red&#160;Hat OpenShift 4.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>network.policies</code></p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>For network-level security, RHACS creates default <code>NetworkPolicy</code> resources in the namespace where you install Central. These network policies allow ingress to specific components on specific ports. If you do not want RHACS to create these policies, set this parameter to <code>Disabled</code>. The default value is <code>Enabled</code>.</p>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Disabling creation of default network policies can break communication between RHACS components. If you disable creation of default policies, you must create your own network policies to allow this communication.</p>
+</div>
+</td>
+</tr>
+</table>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>overlays</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">See "Customizing the installation using the Operator with overlays".</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>tls.additionalCAs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Additional Trusted CA certificates for the secured cluster to trust.
+These certificates are typically used when integrating with services using a private certificate authority.</p></td>
+</tr>
+</tbody>
+</table>
+<div id="additional-resources-general-settings_install-central-config-options-ocp" class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="../../operating/manage-vulnerabilities/vulnerability-reporting.html#configure-vulnerability-report-row-limit_vulnerability-reporting">Configuring the vulnerability report row limit</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="customize-installation-operator-overlays_install-central-config-options-ocp"><a class="anchor" href="#customize-installation-operator-overlays_install-central-config-options-ocp"></a>Customizing the installation using the Operator with overlays</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>Learn how to tailor the installation of RHACS using the Operator method with overlays.</p>
+</div>
+<div class="sect2">
+<h3 id="overlays_install-central-config-options-ocp"><a class="anchor" href="#overlays_install-central-config-options-ocp"></a>Overlays</h3>
+<div class="paragraph _abstract">
+<p>When <code>Central</code> or <code>SecuredCluster</code> custom resources do not expose certain low-level configuration options as parameters, you can use the <code>.spec.overlays</code> field for adjustments. Use this field to change the Kubernetes resources generated by these custom resources.</p>
+</div>
+<div class="paragraph">
+<p>The <code>.spec.overlays</code> field comprises a sequence of patches, applied in their listed order. The Operator processes these patches on the Kubernetes resources before deployment to the cluster.</p>
+</div>
+<div class="admonitionblock warning">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-warning" title="Warning"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>With the <code>.spec.overlays</code> field in both <code>Central</code> and <code>SecuredCluster</code>, you can change low-level Kubernetes resources in arbitrary ways. Use this feature only when the needed customization is not available through the <code>SecuredCluster</code> or <code>Central</code> custom resources.</p>
+</div>
+<div class="paragraph">
+<p>Red Hat limits support for the <code>.spec.overlays</code> feature primarily because it grants the ability to make intricate and highly specific modifications to Kubernetes resources, which can vary significantly from one implementation to another. This level of customization introduces a complexity that goes beyond standard usage scenarios, making it challenging to offer broad support. Each modification can be unique, potentially interacting with the Kubernetes system in unpredictable ways across different versions and configurations of the product. This variability means that troubleshooting and guaranteeing the stability of these customizations require a level of expertise and understanding specific to each individual&#8217;s setup. You can tailor Kubernetes resources to meet precise needs with this feature, but you must also assume responsibility to ensure the compatibility and stability of your configurations, especially during upgrades or changes to the underlying product.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>The following example shows the structure of an overlay:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="yaml"><span class="na">overlays</span><span class="pi">:</span>
+<span class="pi">-</span> <span class="na">apiVersion</span><span class="pi">:</span> <span class="s">v1</span>         <span class="c1">#</span>
+  <span class="na">kind</span><span class="pi">:</span> <span class="s">ExampleKind</span>      <span class="c1">#</span>
+  <span class="na">name</span><span class="pi">:</span> <span class="s">my-resource</span>      <span class="c1">#</span>
+  <span class="na">patches</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">path</span><span class="pi">:</span> <span class="s">.some.field</span>  <span class="c1">#</span>
+      <span class="na">value</span><span class="pi">:</span> <span class="pi">|</span>           <span class="c1">#</span>
+        <span class="s">key1: data2</span>
+        <span class="s">key2: data2</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>where:</p>
+</div>
+<div class="openblock">
+<div class="content">
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>overlays.apiVersion</code></dt>
+<dd>
+<p>Specifies the targeted Kubernetes resource ApiVersion, for example, <code>apps/v1</code>, <code>v1</code>, <code>networking.k8s.io/v1</code>.</p>
+</dd>
+<dt class="hdlist1"><code>overlays.kind</code></dt>
+<dd>
+<p>Specifies the resource type, for example,<code>Deployment</code>, <code>ConfigMap</code>, <code>NetworkPolicy</code>.</p>
+</dd>
+<dt class="hdlist1"><code>overlays.name</code></dt>
+<dd>
+<p>Specifies the name of the resource, for example, <code>my-resource</code>.</p>
+</dd>
+<dt class="hdlist1"><code>overlays.patches.path</code></dt>
+<dd>
+<p>Specifies the JSON path expression to the field, for example, <code>spec.template.spec.containers[name:central].env[-1]</code>.</p>
+</dd>
+<dt class="hdlist1"><code>overlays.patches.value</code></dt>
+<dd>
+<p>Specifies the YAML string for the new field value. If you do not want to use YAML parsing, you can use the <code>verbatim</code> key as shown in the following ConfigMap example.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="adding-an-overlay_install-central-config-options-ocp"><a class="anchor" href="#adding-an-overlay_install-central-config-options-ocp"></a>Adding an overlay</h4>
+<div class="paragraph _abstract">
+<p>For customizations, you can add overlays to <code>Central</code> or <code>SecuredCluster</code> custom resources. Use the OpenShift CLI (<code>oc</code>)
+or the OpenShift Container Platform web console for modifications.</p>
+</div>
+<div class="paragraph">
+<p>If overlays do not take effect as expected, check the RHACS Operator logs for any syntax errors or
+issues logged.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="examples_install-central-config-options-ocp"><a class="anchor" href="#examples_install-central-config-options-ocp"></a>Overlay examples</h3>
+<div class="paragraph _abstract">
+<p>The following examples show common overlay configurations for RHACS components.</p>
+</div>
+<div class="sect3">
+<h4 id="adding-eks-role-arn-annotation_install-central-config-options-ocp"><a class="anchor" href="#adding-eks-role-arn-annotation_install-central-config-options-ocp"></a>Specifying an EKS pod role ARN for the Central ServiceAccount</h4>
+<div class="paragraph _abstract">
+<p>Add an Amazon Elastic Kubernetes Service (EKS) pod role Amazon Resource Name (ARN) annotation to the <code>central</code>
+ServiceAccount as shown in the following example:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="yaml"><span class="na">apiVersion</span><span class="pi">:</span> <span class="s">platform.stackrox.io</span>
+<span class="na">kind</span><span class="pi">:</span> <span class="s">Central</span>
+<span class="na">metadata</span><span class="pi">:</span>
+  <span class="na">name</span><span class="pi">:</span> <span class="s">central</span>
+<span class="na">spec</span><span class="pi">:</span>
+  <span class="c1"># ...</span>
+  <span class="na">overlays</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">apiVersion</span><span class="pi">:</span> <span class="s">v1</span>
+    <span class="na">kind</span><span class="pi">:</span> <span class="s">ServiceAccount</span>
+    <span class="na">name</span><span class="pi">:</span> <span class="s">central</span>
+    <span class="na">patches</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="na">path</span><span class="pi">:</span> <span class="s">metadata.annotations.eks\.amazonaws\.com/role-arn</span>
+        <span class="na">value</span><span class="pi">:</span> <span class="s2">"</span><span class="se">\"</span><span class="s">arn:aws:iam:1234:role</span><span class="se">\"</span><span class="s">"</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="adding-an-environment-variable-to-a-deployment_install-central-config-options-ocp"><a class="anchor" href="#adding-an-environment-variable-to-a-deployment_install-central-config-options-ocp"></a>Injecting an environment variable into the Central deployment</h4>
+<div class="paragraph _abstract">
+<p>Inject an environment variable into the <code>central</code> deployment as shown in the following example:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="yaml"><span class="na">apiVersion</span><span class="pi">:</span> <span class="s">platform.stackrox.io</span>
+<span class="na">kind</span><span class="pi">:</span> <span class="s">Central</span>
+<span class="na">metadata</span><span class="pi">:</span>
+  <span class="na">name</span><span class="pi">:</span> <span class="s">central</span>
+<span class="na">spec</span><span class="pi">:</span>
+  <span class="c1"># ...</span>
+  <span class="na">overlays</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">apiVersion</span><span class="pi">:</span> <span class="s">apps/v1</span>
+    <span class="na">kind</span><span class="pi">:</span> <span class="s">Deployment</span>
+    <span class="na">name</span><span class="pi">:</span> <span class="s">central</span>
+    <span class="na">patches</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">path</span><span class="pi">:</span> <span class="s">spec.template.spec.containers[name:central].env[-1]</span>
+      <span class="na">value</span><span class="pi">:</span> <span class="pi">|</span>
+        <span class="s">name: MY_ENV_VAR</span>
+        <span class="s">value: value</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="adding-an-ingress-to-a-network-policy_install-central-config-options-ocp"><a class="anchor" href="#adding-an-ingress-to-a-network-policy_install-central-config-options-ocp"></a>Extending network policy with an ingress rule</h4>
+<div class="paragraph _abstract">
+<p>Add an ingress rule to the <code>allow-ext-to-central</code> network policy for port 999 traffic as shown in the following example:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="yaml"><span class="na">apiVersion</span><span class="pi">:</span> <span class="s">platform.stackrox.io</span>
+<span class="na">kind</span><span class="pi">:</span> <span class="s">Central</span>
+<span class="na">metadata</span><span class="pi">:</span>
+  <span class="na">name</span><span class="pi">:</span> <span class="s">central</span>
+<span class="na">spec</span><span class="pi">:</span>
+    <span class="c1"># ...</span>
+    <span class="na">overlays</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">apiVersion</span><span class="pi">:</span> <span class="s">networking.k8s.io/v1</span>
+      <span class="na">kind</span><span class="pi">:</span> <span class="s">NetworkPolicy</span>
+      <span class="na">name</span><span class="pi">:</span> <span class="s">allow-ext-to-central</span>
+      <span class="na">patches</span><span class="pi">:</span>
+        <span class="pi">-</span> <span class="na">path</span><span class="pi">:</span> <span class="s">spec.ingress[-1]</span>
+          <span class="na">value</span><span class="pi">:</span> <span class="pi">|</span>
+            <span class="s">ports:</span>
+            <span class="s">- port: 999</span>
+              <span class="s">protocol: TCP</span></code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="changing-configmap-data_install-central-config-options-ocp"><a class="anchor" href="#changing-configmap-data_install-central-config-options-ocp"></a>Modifying ConfigMap data</h4>
+<div class="paragraph _abstract">
+<p>Change the <code>central-endpoints</code> ConfigMap data as shown in the following example:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="yaml"><span class="na">apiVersion</span><span class="pi">:</span> <span class="s">platform.stackrox.io</span>
+<span class="na">kind</span><span class="pi">:</span> <span class="s">Central</span>
+<span class="na">metadata</span><span class="pi">:</span>
+  <span class="na">name</span><span class="pi">:</span> <span class="s">central</span>
+<span class="na">spec</span><span class="pi">:</span>
+    <span class="c1"># ...</span>
+    <span class="na">overlays</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">apiVersion</span><span class="pi">:</span> <span class="s">v1</span>
+      <span class="na">kind</span><span class="pi">:</span> <span class="s">ConfigMap</span>
+      <span class="na">name</span><span class="pi">:</span> <span class="s">central-endpoints</span>
+      <span class="na">patches</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="na">path</span><span class="pi">:</span> <span class="s">data.endpoints\.yaml</span>
+        <span class="na">verbatim</span><span class="pi">:</span> <span class="pi">|</span>
+          <span class="s">disableDefault: false</span>
+          <span class="s"># another line</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This example shows how to override only a single item (file) under <code>data</code>.</p>
+</div>
+<div class="paragraph">
+<p>Follow this example by taking these steps:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Use the <code>verbatim</code> key, rather than <code>value</code>.
+This helps pass through characters such as newlines or quotes without changing them.</p>
+</li>
+<li>
+<p>You must escape the dot in the filename in the <code>path</code> key as shown, or
+you can write the path as <code>data["endpoints.yaml"]</code>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect3">
+<h4 id="adding-a-container-to-a-deployment_install-central-config-options-ocp"><a class="anchor" href="#adding-a-container-to-a-deployment_install-central-config-options-ocp"></a>Adding a container to the <code>Central</code> deployment</h4>
+<div class="paragraph _abstract">
+<p>Add a new container to the <code>central</code> deployment as shown in the following example:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="yaml"><span class="na">apiVersion</span><span class="pi">:</span> <span class="s">platform.stackrox.io</span>
+<span class="na">kind</span><span class="pi">:</span> <span class="s">Central</span>
+<span class="na">metadata</span><span class="pi">:</span>
+  <span class="na">name</span><span class="pi">:</span> <span class="s">central</span>
+<span class="na">spec</span><span class="pi">:</span>
+    <span class="c1"># ...</span>
+    <span class="na">overlays</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">apiVersion</span><span class="pi">:</span> <span class="s">apps/v1</span>
+      <span class="na">kind</span><span class="pi">:</span> <span class="s">Deployment</span>
+      <span class="na">name</span><span class="pi">:</span> <span class="s">central</span>
+      <span class="na">patches</span><span class="pi">:</span>
+        <span class="pi">-</span> <span class="na">path</span><span class="pi">:</span> <span class="s">spec.template.spec.containers[-1]</span>
+      <span class="na">value</span><span class="pi">:</span> <span class="pi">|</span>
+        <span class="s">name: nginx</span>
+        <span class="s">image: nginx</span>
+        <span class="s">ports:</span>
+          <span class="s">- containerPort: 8000</span>
+            <span class="s">name: http</span>
+            <span class="s">protocol: TCP</span></code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+      </div>
+    </div>
+  </div>
+  <script src="https://assets.openshift.net/content/modernizr.js" type="text/javascript"></script>
+  <script src="https://assets.openshift.net/content/subdomain.js" type="text/javascript"></script>
+  <script src="https://assets.openshift.net/content/nav-tertiary.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/bootstrap-offcanvas.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/reformat-html.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/hc-search.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/page-loader.js" type="text/javascript"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/clipboard.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/collapsible.js" type="text/javascript"></script>
+  <script>
+  var dk = 'openshift-acs';
+  var version = 'Branch Build';
+
+  var distros = {
+    'openshift-origin': ['docs_origin', version],
+    // specific labels are used for OSD instead of the URL filter, due to its unusual URL structure; assume v4
+    'openshift-dedicated': ['docs_dedicated_v4'],
+    'openshift-online': ['docs_online', version],
+    'openshift-enterprise': ['docs_cp', version],
+    'openshift-telco': ['docs_telco', version],
+    'openshift-aro' : ['docs_aro', version],
+    'openshift-rosa' : ['docs_rosa'],
+    'openshift-acs' : ['docs_acs', version],
+    'openshift-serverless' : ['docs_serverless', version],
+    'openshift-pipelines' : ['docs_pipelines', version],
+    'openshift-builds' : ['docs_builds', version],
+    'openshift-gitops' : ['docs_gitops', version],
+    'openshift-lightspeed' : ['docs_lightspeed', version],
+    'openshift-service-mesh' : ['docs_service_mesh', version]
+  };
+
+  // only OSD v3 docs have the version variable specified
+  if (dk == "openshift-dedicated" && version == "3") {
+    distros['openshift-dedicated'] = ['docs_dedicated_v3']
+  }
+
+  distros[dk] ? hcSearchCategory.apply(null, distros[dk]) : hcSearchCategory("docs");
+  </script>
+  <script type="text/javascript">
+  /*<![CDATA[*/
+  $(document).ready(function() {
+    $("[id^='topicGroup']").on('show.bs.collapse', function(event) {
+      if (!($(event.target).attr('id').match(/^topicSubGroup/))) {
+        $(this).parent().find("[id^='tgSpan']").toggleClass("fa-angle-right fa-angle-down");
+      }
+    });
+    $("[id^='topicGroup']").on('hide.bs.collapse', function(event) {
+      if (!($(event.target).attr('id').match(/^topicSubGroup/))) {
+        $(this).parent().find("[id^='tgSpan']").toggleClass("fa-angle-right fa-angle-down");
+      }
+    });
+    $("[id^='topicSubGroup']").on('show.bs.collapse', function() {
+      $(this).parent().find("[id^='sgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubGroup']").on('hide.bs.collapse', function() {
+      $(this).parent().find("[id^='sgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubSubGroup']").on('show.bs.collapse', function() {
+      $(this).parent().find("[id^='ssgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubSubGroup']").on('hide.bs.collapse', function() {
+      $(this).parent().find("[id^='ssgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+
+    const collapsibleContent = document.getElementsByTagName("details");
+    for (var i = 0; i < collapsibleContent.length; i++) {
+      collapsibleContent[i].setAttribute("open", "");
+    }
+
+  });
+  /*]]>*/
+  </script>
+
+  <footer id="rh">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-2">
+                <img src="https://assets.openshift.com/hubfs/images/logos/Logo-RedHat-A-Reverse-RGB.svg" class="img-fluid" alt="Red Hat" style="height: 30px;">
+            </div>
+
+            <div class="col-sm-3">
+                <p class="text-nowrap">Copyright © 2021 Red Hat, Inc.</span></p>
+            </div>
+
+            <div class="col">
+                <nav class="nav">
+                    <a target="_blank" href="https://www.redhat.com/en/about/privacy-policy" class="nav-link">Privacy statement</a>
+                    <a target="_blank" href="https://www.openshift.com/legal/terms/" class="nav-link">Terms of use</a>
+                    <a target="_blank" href="https://www.redhat.com/en/about/all-policies-guidelines" class="nav-link">All policies and guidelines</a>
+                </nav>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Adobe DTM -->
+<script type="text/javascript">
+if (("undefined" !== typeof _satellite) && ("function" === typeof _satellite.pageBottom)) {
+   _satellite.pageBottom();
+}
+</script>
+<!-- End Adobe DTM -->
+
+  <!-- adjust page css based on breadcrumb and/or resize -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      if ($(window).width() >= 1008) {
+        adjustSide();
+        adjustToc();
+        adjustMain();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if ($(window).width() >= 1008) {
+        adjustSide();
+        adjustToc();
+        adjustMain();
+      } else if ($(window).width() < 1008) {
+        sidebar.classList.remove('wide');
+        document.querySelector('#hc-search').classList.remove('wide');
+        if (sidebar.classList.contains('open')) {
+          sidebar.style.display = 'block';
+        } else {
+          sidebar.style.display = 'none';
+        }
+        document.querySelector('.main').style.paddingTop = '0px';
+      }
+    });
+
+    function adjustSide() {
+      sidebar.classList.add('wide');
+      document.querySelector('#hc-search').classList.add('wide');
+      sidebar.style.display = 'block';
+      document.querySelector('.sidebar').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 125), 10) + "px";
+      document.querySelector('#hc-search').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 95), 10) + "px";
+    }
+
+    function adjustToc() {
+      if (document.querySelector('#toc') !== null) {
+        document.querySelector('#toc').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 90), 10) + "px";
+      }
+    }
+
+    function adjustMain() {
+      document.querySelector('html').style.scrollPaddingTop = parseInt((document.querySelector('.breadcrumb').offsetHeight + 90), 10) + "px";
+      document.querySelector('.main').style.paddingTop = parseInt((document.querySelector('.breadcrumb').offsetHeight - 70), 10) + "px";
+    }
+
+  </script>
+
+  <!-- remove toc active class when page is loaded -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      var tocItems = $("#toc a");
+
+      for (let i = 0; i < tocItems.length; i++) {
+        tocItems[i].classList.remove("toc-active");
+      }
+    })
+  </script>
+
+  <!-- maintain sidebar scroll position between page loads -->
+  <script type="text/javascript">
+    let sidebar = document.querySelector(".sidebar");
+    let scrolltop = localStorage.getItem("sidebar-scroll");
+
+    if (scrolltop == null) {
+      sidebar.scrollTop = parseInt(top, 10);
+    }
+
+    window.addEventListener("beforeunload", () => {
+      localStorage.setItem("sidebar-scroll", sidebar.scrollTop);
+    });
+
+    window.addEventListener('load', () => {
+      sidebar.scrollTo(0, scrolltop)
+    })
+  </script>
+
+  <!-- open/close the nav -->
+  <script type="text/javascript">
+    function closeNav() {
+      let sidebar = document.querySelector(".sidebar");
+      sidebar.style.display = "none";
+      sidebar.classList.remove('open');
+    }
+
+    function openNav() {
+      let sidebar = document.querySelector(".sidebar");
+      let hc_search = document.querySelector('#hc-search');
+      sidebar.style.display = "block";
+      sidebar.style.top = "0px";
+      hc_search.style.top = 'unset';
+      sidebar.classList.add('open');
+    }
+  </script>
+
+  <!-- clear and add toc-active to clicked toc link -->
+  <script type="text/javascript">
+  $("#toc a").click(function() {
+    var tocItems = $("#toc a");
+    for (let i = 0; i < tocItems.length; i++) {
+      tocItems[i].classList.remove("toc-active");
+    }
+    this.classList.add("toc-active");
+  });
+  </script>
+
+  <!-- update active toc class when mouse scrolls -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      window.addEventListener("wheel", () => {
+
+        const ioConfiguration = {
+          "rootMargin": "-120px 0px -400px 0px",
+          "threshold": 0
+        };
+
+        const observer = new IntersectionObserver(setCurrent, ioConfiguration, entries => {
+          entries.forEach(entry => {
+            var id = entry.target.getAttribute('id');
+            //fight with js
+            document.querySelector(`#toc li a[href="#${id}"]`).classList.remove('toc-active');
+          });
+        });
+
+        //track all h1-4 headings that have an id
+        document.querySelectorAll('.main h2[id], .main h3[id]').forEach((h) => {
+          observer.observe(h);
+        });
+
+        //runs when the IntersectionObserver fires
+        function setCurrent(e) {
+          var allTocLinks = document.querySelectorAll("#toc li a");
+          if (allTocLinks !== undefined) {
+            e.map(i => {
+              if (i.isIntersecting && i.intersectionRatio >= 1) {
+                allTocLinks.forEach(link => link.classList.remove("toc-active"));
+                document.querySelector(`#toc li a[href="#${i.target.id}"]`).classList.add('toc-active')
+              }
+            })
+          }
+        };
+
+        //make clicked toc item active and stop IntersectionObserver
+        $("#toc a").click(function() {
+          //stop tracking all h1-4 headings that have an id
+          document.querySelectorAll('.main h2[id], .main h3[id]').forEach((h) => {
+            observer.unobserve(h);
+          });
+          var tocItems = $("#toc a");
+          if (tocItems !== undefined) {
+            for (let i = 0; i < tocItems.length; i++) {
+              tocItems[i].classList.remove("toc-active");
+            };
+            this.classList.add("toc-active");
+          }
+        })
+      })
+    })
+  </script>
+
+  <!--handle page scroll top and bottom, add toc-active -->
+  <script type="text/javascript">
+    document.addEventListener('scroll', () => {
+      //scroll to bottom
+      if(document.documentElement.scrollHeight === window.pageYOffset + window.innerHeight) {
+        var tocItems = $("#toc a");
+        for (let i = 0; i < tocItems.length; i++) {
+          tocItems[i].classList.remove("toc-active")
+          };
+          tocItems[tocItems.length - 1].classList.add("toc-active");
+        };
+      //scroll to top
+      if(window.pageYOffset === 0) {
+        var tocItems = $("#toc a");
+        for (let i = 0; i < tocItems.length; i++) {
+          tocItems[i].classList.remove("toc-active");
+          };
+          tocItems[0].classList.add("toc-active");
+        };
+      })
+  </script>
+
+  <!-- adjust alerts on mobile -->
+  <script type="text/javascript">
+    alert = document.querySelector('#support-alert')
+    window.addEventListener("wheel", () => {
+      if ($(window).width() < 1008) {
+        //adjust alert
+        if(window.pageYOffset > 0) {
+          if(alert !== null) {
+            document.querySelector('#support-alert').style.position = "fixed";
+            document.querySelector('#support-alert').style.bottom = "0px";
+            document.querySelector('#support-alert').style.margin = "5px";
+            document.querySelector('#support-alert').style.zIndex = "9999999";
+          }
+        }
+      }
+   });
+    window.addEventListener('resize', () => {
+      if ($(window).width() >= 1008) {
+        if(alert !== null) {
+          document.querySelector('#support-alert').style.removeProperty('position');
+          document.querySelector('#support-alert').style.removeProperty('bottom');
+          document.querySelector('#support-alert').style.removeProperty('margin');
+          document.querySelector('#support-alert').style.removeProperty('zIndex');
+        }
+      }
+    })
+  </script>
+
+  <!-- hide footer after 3 seconds -->
+  <script type="text/javascript">
+    const hideFooter = () => {
+      document.querySelector('footer#rh, footer.footer-origin-docs').style.display = "none";
+    };
+
+    window.addEventListener('load', function() {
+      setTimeout(hideFooter, 3000);
+    });
+  </script>
+</body>
+</html>

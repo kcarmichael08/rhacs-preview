@@ -1,0 +1,2532 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]> <html class="ie8"> <![endif]-->
+<!--[if IE 9]> <html class="ie9"> <![endif]-->
+<!--[if gt IE 9]><!-->
+<html>
+<!--<![endif]-->
+
+<head>
+  <meta charset="utf-8">
+  <meta content="IE=edge" http-equiv="X-UA-Compatible">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  
+  
+  
+  <title>Monitoring | Configuring | Red Hat Advanced Cluster Security for Kubernetes Branch Build</title>
+  <link href="https://assets.openshift.net/content/subdomain.css" rel="stylesheet" type="text/css"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/search.css" rel="stylesheet" media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/autumn.css" rel="stylesheet"  media="screen"/>
+  <link href="https://assets.openshift.net/content/subdomain/touch-icon-precomposed.png" rel="apple-touch-icon-precomposed" type="image/png"/>
+  <link href="https://assets.openshift.net/content/subdomain/favicon32x32.png" rel="shortcut icon" type="text/css"/>
+  <link href="https://assets.openshift.net/content/osh-nav-footer.css" rel="stylesheet" type="text/css" media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/docs.css" rel="stylesheet"  media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/print.css" rel="stylesheet" type="text/css" media="print"/>
+  <!--[if IE]><link rel="shortcut icon" href="https://assets.openshift.net/content/subdomain/favicon.ico"><![endif]-->
+  <!-- or, set /favicon.ico for IE10 win -->
+  <meta content="OpenShift" name="application-name">
+  <meta content="#000000" name="msapplication-TileColor">
+  <meta content="https://assets.openshift.net/content/subdomain/touch-icon-precomposed.png" name="msapplication-TileImage">
+
+  <!-- Adobe DTM -->
+  <script src="//www.redhat.com/dtm.js" type="text/javascript"></script>
+  <!-- End Adobe DTM -->
+
+  <script id="trustarc" src="https://static.redhat.com/libs/redhat/marketing/latest/trustarc/trustarc.js"></script>
+
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined"
+        rel="stylesheet">
+
+</head>
+
+<body onload="selectVersion('Branch Build');">
+  <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-PMDVKG"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<nav id="main">
+  <div class="container">
+    <div class="row">
+      <div class="navbar navbar-default navbar-openshift" role="navigation">
+        <div class="navbar-header">
+            <a href="#nav-main" class="dropdown-toggle navbar-menu-toggle hidden visible-xs" data-toggle="collapse">
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+            </a>
+          <a class="navbar-brand" href="/"></a>
+        </div>
+        <div id="nav-main" class="navbar-collapse collapse">
+          <ul class="nav navbar-nav">
+            <li id="products" class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="true">
+                Products <span class="fa fa-angle-down"></span>
+              </a>
+              <div class="dropdown-menu">
+                <div class="row flex-column flex-md-row">
+                  <div class="col-xs-12 col-sm-3">
+                    <h3>Overview</h3>
+                    <ul class="nav flex-column">
+                      <li><a target="_blank" href="https://www.openshift.com/products/features/">Features</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/products/pricing/">Pricing</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-xs-12 col-sm-9">
+                    <h3>Featured Products</h3>
+                    <ul class="nav">
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/container-platform/">Red Hat OpenShift Container&nbsp;Platform</a>
+                        <p class="d-none d-md-block">Build, deploy and manage your applications across cloud- and on-premise infrastructure</p>
+                      </li>
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/dedicated/">Red Hat OpenShift Dedicated</a>
+                        <p class="d-none d-md-block">Single-tenant, high-availability Kubernetes clusters in the public cloud</p>
+                      </li>
+
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/online/">Red Hat OpenShift Online</a>
+                        <p class="d-none d-md-block">The fastest way for developers to build, host and scale applications in the public cloud</p>
+                      </li>
+
+                      <li class="nav-item">
+                        <a target="_blank" href="https://www.openshift.com/products/">All products <span class="fa fa-angle-right"></span></a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li id="learn" class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Learn <span class="fa fa-angle-down"></span>
+              </a>
+              <div class="dropdown-menu">
+                <div class="row flex-md-nowrap">
+                  <div class="col-xs-12 col-sm-6">
+                    <h3>Learn</h3>
+                    <ul class="nav">
+                      <li><a target="_blank" href="https://www.openshift.com/learn/what-is-openshift/">What is OpenShift</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/get-started/">Get started</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/partners/">Partners</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/success-stories/">Customer success stories</a></li>
+                      <li><a target="_blank" href="https://blog.openshift.com">Blog</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/resources/">Resources</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-xs-12 col-sm-6">
+                    <h3>Technology Topics</h3>
+                    <ul class="nav">
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/knative/">Knative</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/security/">Security</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/kubernetes/">Kubernetes</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/service-brokers/">Service Brokers</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Community <span class="fa fa-angle-down"></span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a target="_blank" href="https://commons.openshift.org">OpenShift Commons</a></li>
+                <li><a target="_blank" href="https://www.okd.io">Open Source (OKD)</a></li>
+                <li><a target="_blank" href="https://www.openshift.com/community/programs/startups/">Startups</a></li>
+                <li><a target="_blank" href="https://www.openshift.com/community/programs/grants/">Grants</a></li>
+              </ul>
+            </li>
+
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Support <span class="fa fa-angle-down"></span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a target="_blank" href="https://help.openshift.com">Help Center</a></li>
+                <li><a href="https://docs.openshift.com">OpenShift Docs</a></li>
+              </ul>
+            </li>
+
+            <li><a target="_blank" class="nav-sign-up" href="https://www.openshift.com/trial/">Free Trial</a></li>
+
+            <li><a target="_blank" href="https://manage.openshift.com" class="nav-sign-in">Log In <span class="fa fa-angle-right"></span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+  
+  <div class="container">
+    <button id="hc-open-btn" class="open-btn-sm" onclick="openNav()" aria-label="Open"><span class="fa fa-bars" /></button>
+    <ol class="breadcrumb hide-for-print">
+      
+
+      
+
+      
+
+      
+
+      
+        <span>
+          <div class="alert alert-info" role="primary" id="support-info">
+            <strong>Starting on March 12, 2025, OpenShift docs will only be available at <a href="https://docs.redhat.com/en/" style="color: #0C5460 !important" class="link-primary">docs.redhat.com</a>. From that time on, docs.openshift.com links will automatically redirect to their locations on docs.redhat.com.
+            </strong>
+          </div>
+        </span>
+      
+
+      
+
+      
+
+      
+      
+
+      
+
+      
+
+
+      
+
+      
+
+
+      
+
+      
+
+      <li class="sitename">
+        <a href="/">
+          Documentation</a>
+      </li>
+      <li class="hidden-xs active">
+        
+            <a href="https://docs.openshift.com/acs/Branch Build/welcome/index.html">
+              Red Hat Advanced Cluster Security for Kubernetes
+            </a>
+            <select id="version-selector" onchange="versionSelector(this);">
+              <option value="4.6">4.6</option>
+              <option value="4.5">4.5</option>
+              <option value="4.4">4.4</option>
+              <option value="4.3">4.3</option>
+              <option value="4.2">4.2</option>
+              <option value="4.1">4.1</option>
+              <option value="4.0">4.0</option>
+              <option value="3.74">3.74</option>
+              <option value="3.73">3.73</option>
+              <option value="3.72">3.72</option>
+              <option value="3.71">3.71</option>
+              <option value="3.70">3.70</option>
+              <option value="3.69">3.69</option>
+              <option value="3.68">3.68</option>
+              <option value="3.67">3.67</option>
+              <option value="3.66">3.66</option>
+              <option value="3.65">3.65</option>
+            </select>
+        
+      </li>
+      <li class="hidden-xs active">
+        <a href="../configuration/add-custom-certificates.html">Configuring</a>
+      </li>
+      
+      
+      <li class="hidden-xs active">
+        Monitoring
+      </li>
+      
+        <span text-align="right" style="float: right !important">
+          <a href="https://github.com/openshift/openshift-docs/commits/rhacs-docs-Branch Build/configuration/monitor-acs.adoc">
+            <span class="material-icons-outlined" title="Page history">history
+            </span>
+          </a>
+          
+            <a href="https://issues.redhat.com/secure/CreateIssueDetails!init.jspa?pid=12331224&issuetype=1&components=12366876&priority=4&summary=[rhacs-docs-Branch Build]+Issue+in+file+configuration/monitor-acs.adoc">
+              <span class="material-icons-outlined" title="Open an issue">bug_report
+              </span>
+            </a>
+            <a href="javascript: void(0);" onclick="window.print()">
+              <span class="material-icons-outlined" title="Print page (Save as PDF)">picture_as_pdf</span>
+            </a>
+          
+        </span>
+      
+    </ol>
+    <div class="row row-offcanvas row-offcanvas-left">
+      <div class="col-xs-8 col-sm-3 col-md-3 sidebar sidebar-offcanvas hide-for-print">
+        <div class="row-fluid">
+          <div id="btn-close">
+            <button id="hc-close-btn" onclick="closeNav()" class="close-btn-sm" aria-label="close"><span class="fa fa-times" /></button>
+          </div>
+          <div id="hc-search">
+            <input id="hc-search-input" type="text" aria-label="search">
+            <button id="hc-search-btn" aria-label="search"><span class="fa fa-search" /></button>
+          </div>
+        </div>
+        <ul class="nav nav-sidebar">
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup0"><span id="tgSpan0" class="fa fa-angle-right"></span>About</a>
+      <ul id="topicGroup0" class="collapse  list-unstyled">
+            <li><a class="" href="../welcome/index.html">Welcome</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup1"><span id="tgSpan1" class="fa fa-angle-right"></span>Release notes</a>
+      <ul id="topicGroup1" class="collapse  list-unstyled">
+            <li><a class="" href="../release_notes/50-release-notes.html">Red Hat Advanced Cluster Security for Kubernetes 5.0</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup2"><span id="tgSpan2" class="fa fa-angle-right"></span>RHACS Cloud Service</a>
+      <ul id="topicGroup2" class="collapse  list-unstyled">
+            <li><a class="" href="../cloud_service/rhacs-cloud-service-service-description.html">Service description</a></li>
+            <li><a class="" href="../cloud_service/acs-cloud-responsibility-matrix.html">Overview of responsibilities for RHACS Cloud Service</a></li>
+            <li><a class="" href="../cloud_service/acscs-architecture.html">RHACS Cloud Service architecture</a></li>
+            <li><a class="" href="../cloud_service/getting-started-rhacs-cloud-ocp.html">Getting started with RHACS Cloud Service</a></li>
+            <li><a class="" href="../cloud_service/acscs-default-requirements.html">Default resource requirements for RHACS Cloud Service</a></li>
+            <li><a class="" href="../cloud_service/acscs-recommended-requirements.html">Recommended resource requirements for RHACS Cloud Service</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-2-6"><span id="sgSpan-2-6" class="fa fa-caret-right"></span>&nbsp;Setting up RHACS Cloud Service with Red Hat OpenShift secured clusters</a>
+              <ul id="topicSubGroup-2-6" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../cloud_service/installing_cloud_ocp/cloud-create-instance-ocp.html">Creating a RHACS Cloud Service instance on Red Hat Cloud</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_ocp/cloud-ocp-create-project.html">Creating a project on your Red Hat OpenShift secured cluster</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_ocp/init-bundle-cloud-ocp-generate.html">Generating a cluster registration secret or init bundle for secured clusters</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_ocp/init-bundle-cloud-ocp-apply.html">Applying a cluster registration secret or init bundle for secured clusters</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_ocp/cloud-install-operator.html">Installing the RHACS Operator for RHACS Cloud Service</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_ocp/install-secured-cluster-cloud-ocp.html">Installing secured cluster services from RHACS Cloud Service</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_ocp/configuring-the-proxy-for-secured-cluster-services-in-rhacs-cloud-service.html">Configuring the proxy for secured cluster services in RHACS Cloud Service</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_ocp/verify-installation-cloud-ocp.html">Verifying installation of secured clusters</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-2-7"><span id="sgSpan-2-7" class="fa fa-caret-right"></span>&nbsp;Setting up RHACS Cloud Service with Kubernetes secured clusters</a>
+              <ul id="topicSubGroup-2-7" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../cloud_service/installing_cloud_other/cloud-create-instance-other.html">Creating a RHACS Cloud Service instance for Kubernetes clusters</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_other/init-bundle-cloud-other-generate.html">Generating a cluster registration secret or init bundle for Kubernetes secured clusters</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_other/init-bundle-cloud-other-apply.html">Applying a cluster registration secret or init bundle for Kubernetes secured clusters</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_other/install-secured-cluster-cloud-other.html">Installing secured cluster services from RHACS Cloud Service on Kubernetes clusters</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_other/verify-installation-cloud-other.html">Verifying installation of secured clusters</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-2-8"><span id="sgSpan-2-8" class="fa fa-caret-right"></span>&nbsp;Upgrading RHACS Cloud Service</a>
+              <ul id="topicSubGroup-2-8" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../cloud_service/upgrading-cloud/upgrade-cloudsvc-operator.html">Upgrading secured clusters in RHACS Cloud Service by using the Operator</a></li>
+                  <li><a class="" href="../cloud_service/upgrading-cloud/upgrade-cloudsvc-helm.html">Upgrading secured clusters in RHACS Cloud Service by using Helm charts</a></li>
+                  <li><a class="" href="../cloud_service/upgrading-cloud/upgrade-cloudsvc-roxctl.html">Upgrading secured clusters in RHACS Cloud Service by using the roxctl CLI</a></li>              </ul>
+            </li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup3"><span id="tgSpan3" class="fa fa-angle-right"></span>Architecture</a>
+      <ul id="topicGroup3" class="collapse  list-unstyled">
+            <li><a class="" href="../architecture/acs-architecture.html">RHACS architecture</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup4"><span id="tgSpan4" class="fa fa-angle-right"></span>Installing</a>
+      <ul id="topicGroup4" class="collapse  list-unstyled">
+            <li><a class="" href="../installing/acs-high-level-overview.html">High-level RHACS installation overview</a></li>
+            <li><a class="" href="../installing/acs-default-requirements.html">Default resource requirements for RHACS</a></li>
+            <li><a class="" href="../installing/acs-recommended-requirements.html">Recommended resource requirements for RHACS</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-4-3"><span id="sgSpan-4-3" class="fa fa-caret-right"></span>&nbsp;Installing RHACS on Red Hat OpenShift</a>
+              <ul id="topicSubGroup-4-3" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../installing/installing_ocp/install-central-ocp.html">Installing Central services for RHACS on Red Hat OpenShift</a></li>
+                  <li><a class="" href="../installing/installing_ocp/install-central-config-options-ocp.html">Configuring Central configuration options for RHACS using the Operator</a></li>
+                  <li><a class="" href="../installing/installing_ocp/init-bundle-ocp.html">Generating and applying a cluster registration secret or init bundle for RHACS on Red Hat OpenShift</a></li>
+                  <li><a class="" href="../installing/installing_ocp/install-secured-cluster-ocp.html">Installing Secured Cluster services for RHACS on Red Hat OpenShift</a></li>
+                  <li><a class="" href="../installing/installing_ocp/install-secured-cluster-config-options-ocp.html">Configuring Secured Cluster services options for RHACS using the Operator</a></li>
+                  <li><a class="" href="../installing/installing_ocp/verify-installation-rhacs-ocp.html">Verifying installation of RHACS on Red Hat OpenShift</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-4-4"><span id="sgSpan-4-4" class="fa fa-caret-right"></span>&nbsp;Installing RHACS on other platforms</a>
+              <ul id="topicSubGroup-4-4" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../installing/installing_other/install-rhacs-other.html">High-level overview of installing RHACS on other platforms</a></li>
+                  <li><a class="" href="../installing/installing_other/install-central-other.html">Installing Central services for RHACS on other platforms</a></li>
+                  <li><a class="" href="../installing/installing_other/init-bundle-other.html">Generating and applying a cluster registration secret or init bundle for RHACS on other platforms</a></li>
+                  <li><a class="" href="../installing/installing_other/install-secured-cluster-other.html">Installing Secured Cluster services for RHACS on other platforms</a></li>
+                  <li><a class="" href="../installing/installing_other/verify-installation-rhacs-other.html">Verifying installation of RHACS on other platforms</a></li>              </ul>
+            </li>
+            <li><a class="" href="../installing/uninstall-acs.html">Uninstalling Red Hat Advanced Cluster Security for Kubernetes</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup5"><span id="tgSpan5" class="fa fa-angle-down"></span>Configuring</a>
+      <ul id="topicGroup5" class="collapse in list-unstyled">
+            <li><a class="" href="../configuration/add-custom-certificates.html">Adding custom certificates</a></li>
+            <li><a class="" href="../configuration/add-trusted-ca.html">Adding trusted certificate authorities</a></li>
+            <li><a class="" href="../configuration/internal-certificate-authority-rotation-for-rhacs.html">Internal certificate authority rotation for RHACS</a></li>
+            <li><a class="" href="../configuration/reissue-internal-certificates.html">Reissuing internal certificates</a></li>
+            <li><a class="" href="../configuration/add-security-notices.html">Adding security notices</a></li>
+            <li><a class="" href="../configuration/customizing-platform-components.html">Customizing platform components</a></li>
+            <li><a class="" href="../configuration/enable-offline-mode.html">Enabling offline mode</a></li>
+            <li><a class="" href="../configuration/enable-alert-data-retention.html">Enabling alert data retention</a></li>
+            <li><a class="" href="../configuration/expose-portal-over-http.html">Exposing the RHACS portal over HTTP</a></li>
+            <li><a class="" href="../configuration/configure-automatic-upgrades.html">Configuring automatic upgrades for manifest-installed secured clusters</a></li>
+            <li><a class="" href="../configuration/configure-inactive-cluster-deletion.html">Configuring automatic removal of nonactive clusters</a></li>
+            <li><a class="" href="../configuration/configure-proxy.html">Configuring a proxy for external network access</a></li>
+            <li><a class="" href="../configuration/generate-diagnostic-bundle.html">Generating a diagnostic bundle</a></li>
+            <li><a class="" href="../configuration/configure-endpoints.html">Configuring endpoints</a></li>
+            <li><a class=" active" href="../configuration/monitor-acs.html">Monitoring</a></li>
+            <li><a class="" href="../configuration/configure-audit-logging.html">Enabling audit logging</a></li>
+            <li><a class="" href="../configuration/configure-api-token.html">Configuring API tokens</a></li>
+            <li><a class="" href="../configuration/using-rhacs-with-gitops.html">Using RHACS with GitOps</a></li>
+            <li><a class="" href="../configuration/declarative-configuration-using.html">Using declarative configuration</a></li>
+            <li><a class="" href="../configuration/inviting-users-to-your-rhacs-instance.html">Inviting users to your RHACS instance</a></li>
+            <li><a class="" href="../configuration/managing-preview-features.html">Managing preview features</a></li>
+            <li><a class="" href="../configuration/configuring-and-integrating-the-rhacs-plugin-with-red-hat-developer-hub.html">Configuring and integrating the RHACS plugin with Red Hat Developer Hub</a></li>
+            <li><a class="" href="../configuration/accessing-vulnerability-information-in-web-console.html">Accessing vulnerability information in the OpenShift Container Platform web console</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup6"><span id="tgSpan6" class="fa fa-angle-right"></span>Operating</a>
+      <ul id="topicGroup6" class="collapse  list-unstyled">
+            <li><a class="" href="../operating/view-dashboard.html">Viewing the dashboard</a></li>
+            <li><a class="" href="../operating/compliance-operator-rhacs.html">Using Compliance Operator with RHACS</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-6-2"><span id="sgSpan-6-2" class="fa fa-caret-right"></span>&nbsp;Managing compliance</a>
+              <ul id="topicSubGroup-6-2" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../operating/manage-compliance/compliance-feature-overview.html">Compliance feature overview</a></li>
+                  <li><a class="" href="../operating/manage-compliance/using-openshift-compliance.html">Using OpenShift compliance</a></li>              </ul>
+            </li>
+            <li><a class="" href="../operating/evaluate-security-risks.html">Evaluating security risks</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-6-4"><span id="sgSpan-6-4" class="fa fa-caret-right"></span>&nbsp;Using policies to provide security</a>
+              <ul id="topicSubGroup-6-4" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../operating/manage_security_policies/about-security-policies.html">About policies in RHACS</a></li>
+                  <li><a class="" href="../operating/manage_security_policies/use-admission-controller-enforcement.html">Using admission controller enforcement</a></li>
+                  <li><a class="" href="../operating/manage_security_policies/configuring-file-activity-monitoring.html">Configuring file activity monitoring</a></li>
+                  <li><a class="" href="../operating/manage_security_policies/custom-security-policies.html">Creating and modifying security policies</a></li>
+                  <li><a class="" href="../operating/manage_security_policies/managing-policies-as-code.html">Managing policies as code</a></li>
+                  <li><a class="" href="../operating/manage_security_policies/security-policy-reference.html">Security policy reference</a></li>              </ul>
+            </li>
+            <li><a class="" href="../operating/manage-network-policies.html">Managing network policies</a></li>
+            <li><a class="" href="../operating/build-time-network-policy-tools.html">Build-time network policy tools</a></li>
+            <li><a class="" href="../operating/visualizing-external-entities.html">Visualizing external entities</a></li>
+            <li><a class="" href="../operating/using-collector-runtime-configuration.html">Using Collector runtime configuration</a></li>
+            <li><a class="" href="../operating/audit-listening-endpoints.html">Auditing listening endpoints</a></li>
+            <li><a class="" href="../operating/review-cluster-configuration.html">Reviewing cluster configuration</a></li>
+            <li><a class="" href="../operating/examine-images-for-vulnerabilities.html">Examining images for vulnerabilities</a></li>
+            <li><a class="" href="../operating/verify-image-signatures.html">Verifying image signatures</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-6-13"><span id="sgSpan-6-13" class="fa fa-caret-right"></span>&nbsp;Managing vulnerabilities</a>
+              <ul id="topicSubGroup-6-13" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../operating/manage-vulnerabilities/vulnerability-management.html">Vulnerability management overview</a></li>
+                  <li><a class="" href="../operating/manage-vulnerabilities/common-vuln-management-tasks.html">Viewing and addressing vulnerabilities</a></li>
+                  <li><a class="" href="../operating/manage-vulnerabilities/vulnerability-reporting.html">Vulnerability reporting</a></li>
+                  <li><a class="" href="../operating/manage-vulnerabilities/vulnerability-management-dashboard.html">Using the vulnerability management dashboard (deprecated)</a></li>
+                  <li><a class="" href="../operating/manage-vulnerabilities/scan-rhcos-node-host.html">Scanning RHCOS node hosts</a></li>
+                  <li><a class="" href="../operating/manage-vulnerabilities/scanner-generate-sbom.html">Generating SBOMs from scanned images</a></li>              </ul>
+            </li>
+            <li><a class="" href="../operating/respond-to-violations.html">Responding to violations</a></li>
+            <li><a class="" href="../operating/create-use-collections.html">Using deployment collections</a></li>
+            <li><a class="" href="../operating/search-filter.html">Searching and filtering</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-6-17"><span id="sgSpan-6-17" class="fa fa-caret-right"></span>&nbsp;Managing user access</a>
+              <ul id="topicSubGroup-6-17" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../operating/manage-user-access/manage-role-based-access-control-3630.html">Managing RBAC in Red Hat Advanced Cluster Security for Kubernetes</a></li>
+                  <li><a class="" href="../operating/manage-user-access/enable-pki-authentication.html">Enabling PKI authentication</a></li>
+                  <li><a class="" href="../operating/manage-user-access/understanding-authentication-providers.html">Understanding authentication providers</a></li>
+                <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubSubGroup-6-17-3"><span id="ssgSpan-6-17-3" class="fa fa-caret-right"></span>&nbsp;Configuring identity providers</a>
+                  <ul id="topicSubSubGroup-6-17-3" class="nav-tertiary list-unstyled collapse">
+
+                    <li><a class="" href="../operating/manage-user-access/configuring-identity-providers/configure-okta-identity-cloud.html" style="padding-left: 70px;">Configuring Okta Identity Cloud as a SAML 2.0 identity provider</a></li>
+                    <li><a class="" href="../operating/manage-user-access/configuring-identity-providers/configure-google-workspace-identity.html" style="padding-left: 70px;">Configuring Google Workspace as an OIDC identity provider</a></li>
+                    <li><a class="" href="../operating/manage-user-access/configuring-identity-providers/configure-ocp-oauth.html" style="padding-left: 70px;">Configuring OpenShift Container Platform OAuth server as an identity provider</a></li>
+                    <li><a class="" href="../operating/manage-user-access/configuring-identity-providers/connecting-azure-ad-to-rhacs-using-sso-configuration.html" style="padding-left: 70px;">Connecting Azure AD to RHACS using SSO configuration</a></li>                  </ul>
+                  </li>
+
+                  <li><a class="" href="../operating/manage-user-access/remove-admin-user.html">Removing the admin user</a></li>
+                  <li><a class="" href="../operating/manage-user-access/configure-short-lived-access.html">Configuring short-lived access</a></li>
+                  <li><a class="" href="../operating/manage-user-access/understanding-multi-tenancy.html">Understanding multi-tenancy</a></li>              </ul>
+            </li>
+            <li><a class="" href="../operating/use-system-health-dashboard.html">Using the system health dashboard</a></li>
+            <li><a class="" href="../operating/using-the-administration-events-page.html">Using the administration events page</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup7"><span id="tgSpan7" class="fa fa-angle-right"></span>Integrating</a>
+      <ul id="topicGroup7" class="collapse  list-unstyled">
+            <li><a class="" href="../integration/integrate-with-image-registries.html">Integrating with image registries</a></li>
+            <li><a class="" href="../integration/integrate-with-ci-systems.html">Integrating with CI systems</a></li>
+            <li><a class="" href="../integration/integrate-with-pagerduty.html">Integrating with PagerDuty</a></li>
+            <li><a class="" href="../integration/integrate-with-slack.html">Integrating with Slack</a></li>
+            <li><a class="" href="../integration/integrate-using-generic-webhooks.html">Integrating by using generic webhooks</a></li>
+            <li><a class="" href="../integration/integrate-with-qradar.html">Integrating with QRadar</a></li>
+            <li><a class="" href="../integration/integrate-with-servicenow.html">Integrating with ServiceNow</a></li>
+            <li><a class="" href="../integration/integrate-with-sumologic.html">Integrating with Sumo Logic</a></li>
+            <li><a class="" href="../integration/integrate-with-google-cloud-storage.html">Integrating with Google Cloud Storage</a></li>
+            <li><a class="" href="../integration/integrate-using-syslog-protocol.html">Integrating by using the syslog protocol</a></li>
+            <li><a class="" href="../integration/integrate-with-amazon-s3.html">Integrating with Amazon S3</a></li>
+            <li><a class="" href="../integration/integrate-with-odf-s3.html">Integrating with OpenShift Data Foundation S3</a></li>
+            <li><a class="" href="../integration/integrate-with-s3-api-compatible-services.html">Integrating with S3 API compatible services</a></li>
+            <li><a class="" href="../integration/integrate-with-google-cloud-scc.html">Integrating with Google Cloud Security Command Center</a></li>
+            <li><a class="" href="../integration/integrate-with-splunk.html">Integrating with Splunk</a></li>
+            <li><a class="" href="../integration/integrate-with-image-vulnerability-scanners.html">Integrating with image vulnerability scanners</a></li>
+            <li><a class="" href="../integration/integrate-with-jira.html">Integrating with Jira</a></li>
+            <li><a class="" href="../integration/integrate-with-email.html">Integrating with email</a></li>
+            <li><a class="" href="../integration/integrate-with-cloud-management-platforms.html">Integrating with cloud management platforms</a></li>
+            <li><a class="" href="../integration/integrate-using-short-lived-tokens.html">Integrating using short-lived tokens</a></li>
+            <li><a class="" href="../integration/integrating-with-microsoft-sentinel-notifier.html">Integrating with Microsoft Sentinel notifier</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup8"><span id="tgSpan8" class="fa fa-angle-right"></span>Backup and restore</a>
+      <ul id="topicGroup8" class="collapse  list-unstyled">
+            <li><a class="" href="../backup_and_restore/backing-up-acs.html">Backing up Red Hat Advanced Cluster Security for Kubernetes</a></li>
+            <li><a class="" href="../backup_and_restore/restore-acs.html">Restoring from a backup</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup9"><span id="tgSpan9" class="fa fa-angle-right"></span>Upgrading</a>
+      <ul id="topicGroup9" class="collapse  list-unstyled">
+            <li><a class="" href="../upgrading/upgrade-operator.html">Upgrading using the Operator</a></li>
+            <li><a class="" href="../upgrading/upgrade-helm.html">Upgrading using Helm charts</a></li>
+            <li><a class="" href="../upgrading/upgrade-roxctl.html">Upgrading using the roxctl CLI</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup10"><span id="tgSpan10" class="fa fa-angle-right"></span>roxctl CLI</a>
+      <ul id="topicGroup10" class="collapse  list-unstyled">
+            <li><a class="" href="../cli/installing-the-roxctl-cli.html">Installing the roxctl CLI</a></li>
+            <li><a class="" href="../cli/using-the-roxctl-cli.html">Using the roxctl CLI</a></li>
+            <li><a class="" href="../cli/managing-secured-clusters.html">Managing secured clusters</a></li>
+            <li><a class="" href="../cli/checking-policy-compliance.html">Checking policy compliance</a></li>
+            <li><a class="" href="../cli/debugging-issues.html">Debugging issues</a></li>
+            <li><a class="" href="../cli/image-scanning-by-using-the-roxctl-cli.html">Image scanning by using the roxctl CLI</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-10-6"><span id="sgSpan-10-6" class="fa fa-caret-right"></span>&nbsp;roxctl CLI command reference</a>
+              <ul id="topicSubGroup-10-6" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../cli/command-reference/roxctl.html">roxctl</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-central.html">roxctl central</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-cluster.html">roxctl cluster</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-collector.html">roxctl collector</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-completion.html">roxctl completion</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-declarative-config.html">roxctl declarative-config</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-deployment.html">roxctl deployment</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-helm.html">roxctl helm</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-image.html">roxctl image</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-netpol.html">roxctl netpol</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-scanner.html">roxctl scanner</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-sensor.html">roxctl sensor</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-version.html">roxctl version</a></li>              </ul>
+            </li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup11"><span id="tgSpan11" class="fa fa-angle-right"></span>Troubleshooting Collector</a>
+      <ul id="topicGroup11" class="collapse  list-unstyled">
+            <li><a class="" href="../troubleshooting/retrieving-and-analyzing-the-collector-logs-and-pod-status.html">Retrieving and analyzing the Collector logs and pod status</a></li>
+            <li><a class="" href="../troubleshooting/commonly-occurring-error-conditions.html">Commonly occurring error conditions</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup12"><span id="tgSpan12" class="fa fa-angle-right"></span>Troubleshooting Central</a>
+      <ul id="topicGroup12" class="collapse  list-unstyled">
+            <li><a class="" href="../troubleshooting_central/backing-up-central-database-by-using-the-roxctl-cli.html">Backing up Central database by using the roxctl CLI</a></li>
+            <li><a class="" href="../troubleshooting_central/restoring-central-database-by-using-the-roxctl-cli.html">Restoring Central database by using the roxctl CLI</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup13"><span id="tgSpan13" class="fa fa-angle-right"></span>Telemetry</a>
+      <ul id="topicGroup13" class="collapse  list-unstyled">
+            <li><a class="" href="../telemetry/about-telemetry.html">About Telemetry</a></li>
+            <li><a class="" href="../telemetry/opting-out-of-telemetry.html">Opting out of Telemetry</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup14"><span id="tgSpan14" class="fa fa-angle-right"></span>Support</a>
+      <ul id="topicGroup14" class="collapse  list-unstyled">
+            <li><a class="" href="../support/getting-support.html">Getting support for Red Hat Advanced Cluster Security for Kubernetes</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup15"><span id="tgSpan15" class="fa fa-angle-right"></span>API reference</a>
+      <ul id="topicGroup15" class="collapse  list-unstyled">
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-0"><span id="sgSpan-15-0" class="fa fa-caret-right"></span>&nbsp;Administration Event Service</a>
+              <ul id="topicSubGroup-15-0" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/AdministrationEventService/AdministrationEventService.html">Administration Event Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-1"><span id="sgSpan-15-1" class="fa fa-caret-right"></span>&nbsp;Administration Usage Service</a>
+              <ul id="topicSubGroup-15-1" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/AdministrationUsageService/AdministrationUsageService.html">Administration Usage Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-2"><span id="sgSpan-15-2" class="fa fa-caret-right"></span>&nbsp;Alert Service</a>
+              <ul id="topicSubGroup-15-2" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/AlertService/AlertService.html">Alert Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-3"><span id="sgSpan-15-3" class="fa fa-caret-right"></span>&nbsp;APIToken Service</a>
+              <ul id="topicSubGroup-15-3" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/APITokenService/APITokenService.html">A P I Token Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-4"><span id="sgSpan-15-4" class="fa fa-caret-right"></span>&nbsp;Auth Provider Service</a>
+              <ul id="topicSubGroup-15-4" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/AuthProviderService/AuthProviderService.html">Auth Provider Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-5"><span id="sgSpan-15-5" class="fa fa-caret-right"></span>&nbsp;Auth Service</a>
+              <ul id="topicSubGroup-15-5" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/AuthService/AuthService.html">Auth Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-6"><span id="sgSpan-15-6" class="fa fa-caret-right"></span>&nbsp;Base Image Service V2</a>
+              <ul id="topicSubGroup-15-6" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/BaseImageServiceV2/BaseImageServiceV2.html">Base Image Service V2</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-7"><span id="sgSpan-15-7" class="fa fa-caret-right"></span>&nbsp;Central Health Service</a>
+              <ul id="topicSubGroup-15-7" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/CentralHealthService/CentralHealthService.html">Central Health Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-8"><span id="sgSpan-15-8" class="fa fa-caret-right"></span>&nbsp;Cloud Sources Service</a>
+              <ul id="topicSubGroup-15-8" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/CloudSourcesService/CloudSourcesService.html">Cloud Sources Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-9"><span id="sgSpan-15-9" class="fa fa-caret-right"></span>&nbsp;Cluster CVEService</a>
+              <ul id="topicSubGroup-15-9" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ClusterCVEService/ClusterCVEService.html">Cluster C V E Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-10"><span id="sgSpan-15-10" class="fa fa-caret-right"></span>&nbsp;Cluster Init Service</a>
+              <ul id="topicSubGroup-15-10" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ClusterInitService/ClusterInitService.html">Cluster Init Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-11"><span id="sgSpan-15-11" class="fa fa-caret-right"></span>&nbsp;Clusters Service</a>
+              <ul id="topicSubGroup-15-11" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ClustersService/ClustersService.html">Clusters Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-12"><span id="sgSpan-15-12" class="fa fa-caret-right"></span>&nbsp;Collection Service</a>
+              <ul id="topicSubGroup-15-12" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/CollectionService/CollectionService.html">Collection Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-13"><span id="sgSpan-15-13" class="fa fa-caret-right"></span>&nbsp;Compliance Integration Service</a>
+              <ul id="topicSubGroup-15-13" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ComplianceIntegrationService/ComplianceIntegrationService.html">Compliance Integration Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-14"><span id="sgSpan-15-14" class="fa fa-caret-right"></span>&nbsp;Compliance Management Service</a>
+              <ul id="topicSubGroup-15-14" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ComplianceManagementService/ComplianceManagementService.html">Compliance Management Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-15"><span id="sgSpan-15-15" class="fa fa-caret-right"></span>&nbsp;Compliance Profile Service</a>
+              <ul id="topicSubGroup-15-15" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ComplianceProfileService/ComplianceProfileService.html">Compliance Profile Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-16"><span id="sgSpan-15-16" class="fa fa-caret-right"></span>&nbsp;Compliance Results Service</a>
+              <ul id="topicSubGroup-15-16" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ComplianceResultsService/ComplianceResultsService.html">Compliance Results Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-17"><span id="sgSpan-15-17" class="fa fa-caret-right"></span>&nbsp;Compliance Results Stats Service</a>
+              <ul id="topicSubGroup-15-17" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ComplianceResultsStatsService/ComplianceResultsStatsService.html">Compliance Results Stats Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-18"><span id="sgSpan-15-18" class="fa fa-caret-right"></span>&nbsp;Compliance Rule Service</a>
+              <ul id="topicSubGroup-15-18" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ComplianceRuleService/ComplianceRuleService.html">Compliance Rule Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-19"><span id="sgSpan-15-19" class="fa fa-caret-right"></span>&nbsp;Compliance Scan Configuration Service</a>
+              <ul id="topicSubGroup-15-19" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ComplianceScanConfigurationService/ComplianceScanConfigurationService.html">Compliance Scan Configuration Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-20"><span id="sgSpan-15-20" class="fa fa-caret-right"></span>&nbsp;Compliance Service</a>
+              <ul id="topicSubGroup-15-20" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ComplianceService/ComplianceService.html">Compliance Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-21"><span id="sgSpan-15-21" class="fa fa-caret-right"></span>&nbsp;Config Service</a>
+              <ul id="topicSubGroup-15-21" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ConfigService/ConfigService.html">Config Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-22"><span id="sgSpan-15-22" class="fa fa-caret-right"></span>&nbsp;Credential Expiry Service</a>
+              <ul id="topicSubGroup-15-22" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/CredentialExpiryService/CredentialExpiryService.html">Credential Expiry Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-23"><span id="sgSpan-15-23" class="fa fa-caret-right"></span>&nbsp;DBService</a>
+              <ul id="topicSubGroup-15-23" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/DBService/DBService.html">D B Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-24"><span id="sgSpan-15-24" class="fa fa-caret-right"></span>&nbsp;Debug Service</a>
+              <ul id="topicSubGroup-15-24" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/DebugService/DebugService.html">Debug Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-25"><span id="sgSpan-15-25" class="fa fa-caret-right"></span>&nbsp;Declarative Config Health Service</a>
+              <ul id="topicSubGroup-15-25" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/DeclarativeConfigHealthService/DeclarativeConfigHealthService.html">Declarative Config Health Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-26"><span id="sgSpan-15-26" class="fa fa-caret-right"></span>&nbsp;Delegated Registry Config Service</a>
+              <ul id="topicSubGroup-15-26" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/DelegatedRegistryConfigService/DelegatedRegistryConfigService.html">Delegated Registry Config Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-27"><span id="sgSpan-15-27" class="fa fa-caret-right"></span>&nbsp;Deployment Service</a>
+              <ul id="topicSubGroup-15-27" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/DeploymentService/DeploymentService.html">Deployment Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-28"><span id="sgSpan-15-28" class="fa fa-caret-right"></span>&nbsp;Detection Service</a>
+              <ul id="topicSubGroup-15-28" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/DetectionService/DetectionService.html">Detection Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-29"><span id="sgSpan-15-29" class="fa fa-caret-right"></span>&nbsp;Discovered Clusters Service</a>
+              <ul id="topicSubGroup-15-29" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/DiscoveredClustersService/DiscoveredClustersService.html">Discovered Clusters Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-30"><span id="sgSpan-15-30" class="fa fa-caret-right"></span>&nbsp;External Backup Service</a>
+              <ul id="topicSubGroup-15-30" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ExternalBackupService/ExternalBackupService.html">External Backup Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-31"><span id="sgSpan-15-31" class="fa fa-caret-right"></span>&nbsp;Feature Flag Service</a>
+              <ul id="topicSubGroup-15-31" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/FeatureFlagService/FeatureFlagService.html">Feature Flag Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-32"><span id="sgSpan-15-32" class="fa fa-caret-right"></span>&nbsp;Group Service</a>
+              <ul id="topicSubGroup-15-32" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/GroupService/GroupService.html">Group Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-33"><span id="sgSpan-15-33" class="fa fa-caret-right"></span>&nbsp;GRPCPreferences Service</a>
+              <ul id="topicSubGroup-15-33" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/GRPCPreferencesService/GRPCPreferencesService.html">G R P C Preferences Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-34"><span id="sgSpan-15-34" class="fa fa-caret-right"></span>&nbsp;Image Integration Service</a>
+              <ul id="topicSubGroup-15-34" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ImageIntegrationService/ImageIntegrationService.html">Image Integration Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-35"><span id="sgSpan-15-35" class="fa fa-caret-right"></span>&nbsp;Image Service</a>
+              <ul id="topicSubGroup-15-35" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ImageService/ImageService.html">Image Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-36"><span id="sgSpan-15-36" class="fa fa-caret-right"></span>&nbsp;Integration Health Service</a>
+              <ul id="topicSubGroup-15-36" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/IntegrationHealthService/IntegrationHealthService.html">Integration Health Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-37"><span id="sgSpan-15-37" class="fa fa-caret-right"></span>&nbsp;Listening Endpoints Service</a>
+              <ul id="topicSubGroup-15-37" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ListeningEndpointsService/ListeningEndpointsService.html">Listening Endpoints Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-38"><span id="sgSpan-15-38" class="fa fa-caret-right"></span>&nbsp;Metadata Service</a>
+              <ul id="topicSubGroup-15-38" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/MetadataService/MetadataService.html">Metadata Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-39"><span id="sgSpan-15-39" class="fa fa-caret-right"></span>&nbsp;Mitre Attack Service</a>
+              <ul id="topicSubGroup-15-39" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/MitreAttackService/MitreAttackService.html">Mitre Attack Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-40"><span id="sgSpan-15-40" class="fa fa-caret-right"></span>&nbsp;Namespace Service</a>
+              <ul id="topicSubGroup-15-40" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/NamespaceService/NamespaceService.html">Namespace Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-41"><span id="sgSpan-15-41" class="fa fa-caret-right"></span>&nbsp;Network Baseline Service</a>
+              <ul id="topicSubGroup-15-41" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/NetworkBaselineService/NetworkBaselineService.html">Network Baseline Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-42"><span id="sgSpan-15-42" class="fa fa-caret-right"></span>&nbsp;Network Graph Service</a>
+              <ul id="topicSubGroup-15-42" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/NetworkGraphService/NetworkGraphService.html">Network Graph Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-43"><span id="sgSpan-15-43" class="fa fa-caret-right"></span>&nbsp;Network Policy Service</a>
+              <ul id="topicSubGroup-15-43" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/NetworkPolicyService/NetworkPolicyService.html">Network Policy Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-44"><span id="sgSpan-15-44" class="fa fa-caret-right"></span>&nbsp;Node CVEService</a>
+              <ul id="topicSubGroup-15-44" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/NodeCVEService/NodeCVEService.html">Node C V E Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-45"><span id="sgSpan-15-45" class="fa fa-caret-right"></span>&nbsp;Node Service</a>
+              <ul id="topicSubGroup-15-45" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/NodeService/NodeService.html">Node Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-46"><span id="sgSpan-15-46" class="fa fa-caret-right"></span>&nbsp;Notifier Service</a>
+              <ul id="topicSubGroup-15-46" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/NotifierService/NotifierService.html">Notifier Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-47"><span id="sgSpan-15-47" class="fa fa-caret-right"></span>&nbsp;Ping Service</a>
+              <ul id="topicSubGroup-15-47" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/PingService/PingService.html">Ping Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-48"><span id="sgSpan-15-48" class="fa fa-caret-right"></span>&nbsp;Pod Service</a>
+              <ul id="topicSubGroup-15-48" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/PodService/PodService.html">Pod Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-49"><span id="sgSpan-15-49" class="fa fa-caret-right"></span>&nbsp;Policy Category Service</a>
+              <ul id="topicSubGroup-15-49" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/PolicyCategoryService/PolicyCategoryService.html">Policy Category Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-50"><span id="sgSpan-15-50" class="fa fa-caret-right"></span>&nbsp;Policy Service</a>
+              <ul id="topicSubGroup-15-50" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/PolicyService/PolicyService.html">Policy Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-51"><span id="sgSpan-15-51" class="fa fa-caret-right"></span>&nbsp;Probe Upload Service</a>
+              <ul id="topicSubGroup-15-51" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ProbeUploadService/ProbeUploadService.html">Probe Upload Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-52"><span id="sgSpan-15-52" class="fa fa-caret-right"></span>&nbsp;Process Baseline Service</a>
+              <ul id="topicSubGroup-15-52" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ProcessBaselineService/ProcessBaselineService.html">Process Baseline Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-53"><span id="sgSpan-15-53" class="fa fa-caret-right"></span>&nbsp;Process Service</a>
+              <ul id="topicSubGroup-15-53" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ProcessService/ProcessService.html">Process Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-54"><span id="sgSpan-15-54" class="fa fa-caret-right"></span>&nbsp;Rbac Service</a>
+              <ul id="topicSubGroup-15-54" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/RbacService/RbacService.html">Rbac Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-55"><span id="sgSpan-15-55" class="fa fa-caret-right"></span>&nbsp;Report Configuration Service</a>
+              <ul id="topicSubGroup-15-55" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ReportConfigurationService/ReportConfigurationService.html">Report Configuration Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-56"><span id="sgSpan-15-56" class="fa fa-caret-right"></span>&nbsp;Report Service</a>
+              <ul id="topicSubGroup-15-56" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ReportService/ReportService.html">Report Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-57"><span id="sgSpan-15-57" class="fa fa-caret-right"></span>&nbsp;Role Service</a>
+              <ul id="topicSubGroup-15-57" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/RoleService/RoleService.html">Role Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-58"><span id="sgSpan-15-58" class="fa fa-caret-right"></span>&nbsp;Search Service</a>
+              <ul id="topicSubGroup-15-58" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/SearchService/SearchService.html">Search Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-59"><span id="sgSpan-15-59" class="fa fa-caret-right"></span>&nbsp;Secret Service</a>
+              <ul id="topicSubGroup-15-59" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/SecretService/SecretService.html">Secret Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-60"><span id="sgSpan-15-60" class="fa fa-caret-right"></span>&nbsp;Sensor Upgrade Service</a>
+              <ul id="topicSubGroup-15-60" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/SensorUpgradeService/SensorUpgradeService.html">Sensor Upgrade Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-61"><span id="sgSpan-15-61" class="fa fa-caret-right"></span>&nbsp;Service Account Service</a>
+              <ul id="topicSubGroup-15-61" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ServiceAccountService/ServiceAccountService.html">Service Account Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-62"><span id="sgSpan-15-62" class="fa fa-caret-right"></span>&nbsp;Service Identity Service</a>
+              <ul id="topicSubGroup-15-62" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ServiceIdentityService/ServiceIdentityService.html">Service Identity Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-63"><span id="sgSpan-15-63" class="fa fa-caret-right"></span>&nbsp;Signature Integration Service</a>
+              <ul id="topicSubGroup-15-63" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/SignatureIntegrationService/SignatureIntegrationService.html">Signature Integration Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-64"><span id="sgSpan-15-64" class="fa fa-caret-right"></span>&nbsp;Telemetry Service</a>
+              <ul id="topicSubGroup-15-64" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/TelemetryService/TelemetryService.html">Telemetry Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-65"><span id="sgSpan-15-65" class="fa fa-caret-right"></span>&nbsp;User Service</a>
+              <ul id="topicSubGroup-15-65" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/UserService/UserService.html">User Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-66"><span id="sgSpan-15-66" class="fa fa-caret-right"></span>&nbsp;Virtual Machine Service</a>
+              <ul id="topicSubGroup-15-66" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/VirtualMachineService/VirtualMachineService.html">Virtual Machine Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-67"><span id="sgSpan-15-67" class="fa fa-caret-right"></span>&nbsp;Virtual Machine V2Service</a>
+              <ul id="topicSubGroup-15-67" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/VirtualMachineV2Service/VirtualMachineV2Service.html">Virtual Machine V2 Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-68"><span id="sgSpan-15-68" class="fa fa-caret-right"></span>&nbsp;Vulnerability Exception Service</a>
+              <ul id="topicSubGroup-15-68" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/VulnerabilityExceptionService/VulnerabilityExceptionService.html">Vulnerability Exception Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-69"><span id="sgSpan-15-69" class="fa fa-caret-right"></span>&nbsp;Vuln Mgmt Service</a>
+              <ul id="topicSubGroup-15-69" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/VulnMgmtService/VulnMgmtService.html">Vuln Mgmt Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-70"><span id="sgSpan-15-70" class="fa fa-caret-right"></span>&nbsp;Common Object Reference</a>
+              <ul id="topicSubGroup-15-70" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/CommonObjectReference/CommonObjectReference.html">Common Object Reference</a></li>              </ul>
+            </li>
+      </ul>
+    </li>
+</ul>
+      </div>
+      <div id="hc-search-modal">
+        <div id="hc-modal-content">
+          <span id="hc-modal-close">&times;</span>
+          <div id="hc-search-results-wrapper">
+            <div id="hc-search-results"></div>
+            <div id="hc-search-progress-indicator" class="text-center search-progress-indicator"><i class="fa fa-circle-o-notch fa-spin" style="font-size:42px"></i></div>
+            <div class="text-center">
+              <button id="hc-search-more-btn">Show more results</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="print-logo" style="display:none;">
+        <img src="https://www.redhat.com/cms/managed-files/Logo-Red_Hat-OpenShift-A-Standard-RGB_0_0.svg" alt="print logo"/>
+      </div>
+      <div class="col-xs-12 col-sm-9 col-md-9 main">
+        <div class="page-header">
+          <h1>
+            Monitoring RHACS
+          </h1>
+        </div>
+        
+        
+        <div id="preamble">
+<div class="sectionbody">
+<div id="toc" class="toc">
+<div id="toctitle" class="title"></div>
+<ul class="sectlevel1">
+<li><a href="#monitoring-overview_monitor-acs">Monitoring options for RHACS</a></li>
+<li><a href="#monitoring-osp_monitor-acs">Monitoring with Red&#160;Hat OpenShift</a></li>
+<li><a href="#monitoring-custom-prometheus_monitor-acs">Monitoring with custom Prometheus</a>
+<ul class="sectlevel2">
+<li><a href="#monitor-osp-disable-operator_monitor-acs">Disabling Red&#160;Hat OpenShift monitoring for Central services by using the RHACS Operator</a></li>
+<li><a href="#monitor-osp-disable-helm_monitor-acs">Disabling Red&#160;Hat OpenShift monitoring for Central services by using Helm</a></li>
+<li><a href="#enable-monitoring-central-operator_monitor-acs">Monitoring Central services by using the RHACS Operator</a></li>
+<li><a href="#enable-monitoring-central-helm_monitor-acs">Monitoring Central services by using Helm</a></li>
+<li><a href="#prometheus-service-monitor-example_monitor-acs">Monitoring Central by using Prometheus service monitor</a></li>
+</ul>
+</li>
+<li><a href="#custom-prometheus-metrics_monitor-acs">Custom Prometheus metrics</a>
+<ul class="sectlevel2">
+<li><a href="#custom-metric-categories_monitor-acs">Custom metric categories</a></li>
+<li><a href="#configure-custom-prometheus-metrics_monitor-acs">Configure custom Prometheus metrics</a></li>
+<li><a href="#setting-up-a-prometheus-server-scraping-from-central-service_monitor-acs">Setting up a Prometheus server scraping from Central service</a></li>
+<li><a href="#prometheus-server-example_monitor-acs">Setting up a Perses dashboard in OpenShift Container Platform to monitor RHACS</a></li>
+<li><a href="#metric-categories-for-custom-metrics_monitor-acs">Metric categories for custom metrics</a></li>
+<li><a href="#predefined-metrics_monitor-acs">Predefined metrics</a></li>
+<li><a href="#system-metrics-and-labels_monitor-acs">System metrics and labels</a></li>
+</ul>
+</li>
+<li><a href="#additional-resources_monitoring-acs">Additional resources</a></li>
+</ul>
+</div>
+<div class="paragraph _abstract">
+<p>Learn how to monitor Red&#160;Hat Advanced Cluster Security for Kubernetes (RHACS) by using Red&#160;Hat OpenShift monitoring or custom Prometheus.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="monitoring-overview_monitor-acs"><a class="anchor" href="#monitoring-overview_monitor-acs"></a>Monitoring options for RHACS</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>You can monitor Red&#160;Hat Advanced Cluster Security for Kubernetes (RHACS) by using the built-in monitoring for Red&#160;Hat OpenShift or by using custom Prometheus monitoring.</p>
+</div>
+<div class="paragraph">
+<p>If you use RHACS with Red&#160;Hat OpenShift, OpenShift Container Platform includes a preconfigured, preinstalled, and self-updating monitoring stack that provides monitoring for core platform components. RHACS exposes metrics to Red&#160;Hat OpenShift monitoring through an encrypted and authenticated endpoint.</p>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="https://docs.openshift.com/container-platform/4.13/monitoring/monitoring-overview.html">OpenShift Container Platform monitoring overview</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="monitoring-osp_monitor-acs"><a class="anchor" href="#monitoring-osp_monitor-acs"></a>Monitoring with Red&#160;Hat OpenShift</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>Monitoring with Red&#160;Hat OpenShift is enabled by default. No configuration is required for this default behavior.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>If you have previously configured monitoring with the Prometheus Operator, consider removing your custom <code>ServiceMonitor</code> resources. RHACS ships with a pre-configured <code>ServiceMonitor</code> for Red&#160;Hat OpenShift monitoring. Multiple <code>ServiceMonitors</code> might result in duplicated scraping.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Monitoring with Red&#160;Hat OpenShift is not supported by Scanner. If you want to monitor Scanner, you must first disable the default Red&#160;Hat OpenShift monitoring. Then, configure custom Prometheus monitoring.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="monitoring-custom-prometheus_monitor-acs"><a class="anchor" href="#monitoring-custom-prometheus_monitor-acs"></a>Monitoring with custom Prometheus</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>Prometheus is an open-source monitoring and alerting platform.
+You can use it to monitor health and availability of Central and Sensor components of RHACS. When you enable monitoring, RHACS creates a new monitoring service on port number 9090 and a network policy allowing inbound connections to that port.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>This monitoring service exposes an endpoint that TLS does not encrypt and has no authorization.
+Use this only when you do not want to use Red&#160;Hat OpenShift monitoring.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>Before you can use custom Prometheus monitoring, if you have Red&#160;Hat OpenShift, you must disable the default monitoring. If you are using Kubernetes, you do not need to perform this step.</p>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="https://prometheus.io/">Prometheus documentation</a></p>
+</li>
+</ul>
+</div>
+<div class="sect2">
+<h3 id="monitor-osp-disable-operator_monitor-acs"><a class="anchor" href="#monitor-osp-disable-operator_monitor-acs"></a>Disabling Red&#160;Hat OpenShift monitoring for Central services by using the RHACS Operator</h3>
+<div class="paragraph _abstract">
+<p>To disable the default monitoring by using the Operator, change the configuration of the <code>Central</code> custom resource as shown in the following example.</p>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>On the OpenShift Container Platform web console, go to the <strong>Ecosystem</strong> &#8594; <strong>Installed Operators</strong> page.</p>
+</li>
+<li>
+<p>Select the RHACS Operator from the list of installed Operators.</p>
+</li>
+<li>
+<p>Click on the <strong>Central</strong> tab.</p>
+</li>
+<li>
+<p>From the list of Central instances, click on a Central instance for which you want to enable monitoring.</p>
+</li>
+<li>
+<p>Click on the <strong>YAML</strong> tab and update the YAML configuration as shown in the following example:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="yaml"><span class="na">monitoring</span><span class="pi">:</span>
+    <span class="na">openshift</span><span class="pi">:</span>
+        <span class="na">enabled</span><span class="pi">:</span> <span class="no">false</span></code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="monitor-osp-disable-helm_monitor-acs"><a class="anchor" href="#monitor-osp-disable-helm_monitor-acs"></a>Disabling Red&#160;Hat OpenShift monitoring for Central services by using Helm</h3>
+<div class="paragraph _abstract">
+<p>To disable the default monitoring by using Helm, change the configuration options in the <code>central-services</code> Helm chart.</p>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Update the configuration file with the following value:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="yaml"><span class="s">monitoring.openshift.enabled</span><span class="pi">:</span> <span class="no">false</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Run the <code>helm upgrade</code> command and specify the configuration files.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="enable-monitoring-central-operator_monitor-acs"><a class="anchor" href="#enable-monitoring-central-operator_monitor-acs"></a>Monitoring Central services by using the RHACS Operator</h3>
+<div class="paragraph _abstract">
+<p>You can monitor Central services, Central and Scanner, by changing the configuration of the <code>Central</code> custom resource.</p>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>On the OpenShift Container Platform web console, go to the <strong>Ecosystem</strong> &#8594; <strong>Installed Operators</strong> page.</p>
+</li>
+<li>
+<p>Select the Red Hat Advanced Cluster Security for Kubernetes Operator from the list of installed Operators.</p>
+</li>
+<li>
+<p>Click on the <strong>Central</strong> tab.</p>
+</li>
+<li>
+<p>From the list of Central instances, click on a Central instance for which you want to enable monitoring for.</p>
+</li>
+<li>
+<p>Click on the <strong>YAML</strong> tab and update the YAML configuration:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>For monitoring Central, enable the <code>central.monitoring.exposeEndpoint</code> configuration option for the <code>Central</code> custom resource.</p>
+</li>
+<li>
+<p>For monitoring Scanner, enable the <code>scanner.monitoring.exposeEndpoint</code> configuration option for the <code>Central</code> custom resource.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Click <strong>Save</strong>.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="enable-monitoring-central-helm_monitor-acs"><a class="anchor" href="#enable-monitoring-central-helm_monitor-acs"></a>Monitoring Central services by using Helm</h3>
+<div class="paragraph _abstract">
+<p>You can monitor Central services, Central and Scanner, by changing the configuration options in the <code>central-services</code> Helm chart.</p>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Update the <code>values-public.yaml</code> configuration file with the following values:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="yaml"><span class="s">central.exposeMonitoring</span><span class="pi">:</span> <span class="no">true</span>
+<span class="s">scanner.exposeMonitoring</span><span class="pi">:</span> <span class="no">true</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Run the <code>helm upgrade</code> command and specify the configuration files.</p>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="prometheus-service-monitor-example_monitor-acs"><a class="anchor" href="#prometheus-service-monitor-example_monitor-acs"></a>Monitoring Central by using Prometheus service monitor</h3>
+<div class="paragraph _abstract">
+<p>If you are using the Prometheus Operator, you can use a service monitor to scrape the metrics from Red&#160;Hat Advanced Cluster Security for Kubernetes (RHACS).</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="ulist">
+<ul>
+<li>
+<p>If you are not using the Prometheus operator, you must edit the Prometheus configuration files to receive the data from RHACS.</p>
+</li>
+<li>
+<p>If you use Kubernetes, enter <code>kubectl</code> instead of <code>oc</code>.</p>
+</li>
+</ul>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Create a new <code>servicemonitor.yaml</code> file with the following content:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="yaml"><span class="na">apiVersion</span><span class="pi">:</span> <span class="s">monitoring.coreos.com/v1</span>
+<span class="na">kind</span><span class="pi">:</span> <span class="s">ServiceMonitor</span>
+<span class="na">metadata</span><span class="pi">:</span>
+  <span class="na">name</span><span class="pi">:</span> <span class="s">prometheus-stackrox</span>
+  <span class="na">namespace</span><span class="pi">:</span> <span class="s">stackrox</span>
+<span class="na">spec</span><span class="pi">:</span>
+  <span class="na">endpoints</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">interval</span><span class="pi">:</span> <span class="s">30s</span>
+      <span class="na">port</span><span class="pi">:</span> <span class="s">monitoring</span>
+      <span class="na">scheme</span><span class="pi">:</span> <span class="s">http</span>
+  <span class="na">selector</span><span class="pi">:</span>
+    <span class="na">matchLabels</span><span class="pi">:</span>
+      <span class="s">app.kubernetes.io/name</span><span class="pi">:</span> <span class="s">&lt;stackrox-service&gt;</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>where:</p>
+</div>
+<div class="openblock">
+<div class="content">
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>app.kubernetes.io/name:&lt;stackrox-service&gt;</code></dt>
+<dd>
+<p>Specifies the name of the service to monitor. The label must match with the <code>Service</code> resource that you want to monitor. For example, <code>central</code> or <code>scanner</code>.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+</li>
+<li>
+<p>Apply the YAML to the cluster:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc apply <span class="nt">-f</span> servicemonitor.yaml</code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+<div class="ulist">
+<div class="title">Verification</div>
+<ul>
+<li>
+<p>Run the following command to check the status of service monitor:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>oc get servicemonitor <span class="nt">--namespace</span> stackrox</code></pre>
+</div>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="custom-prometheus-metrics_monitor-acs"><a class="anchor" href="#custom-prometheus-metrics_monitor-acs"></a>Custom Prometheus metrics</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>You can enable some Red&#160;Hat Advanced Cluster Security for Kubernetes (RHACS) product metrics and scrape them with a dedicated Prometheus server in order to display them in a visualization application such as Perses or Grafana.</p>
+</div>
+<div class="paragraph">
+<p>You can use a tool such as Perses to display charts based on these metrics. For example, you can create a Perses dashboard to use in the OpenShift Container Platform console that displays RHACS data.</p>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="https://perses.dev/perses/docs/overview/">Perses documentation</a></p>
+</li>
+</ul>
+</div>
+<div class="sect2">
+<h3 id="custom-metric-categories_monitor-acs"><a class="anchor" href="#custom-metric-categories_monitor-acs"></a>Custom metric categories</h3>
+<div class="paragraph _abstract">
+<p>You can enable specific Prometheus metrics that you want to expose on the <code>/metrics</code> path of the central API endpoint.</p>
+</div>
+<div class="paragraph">
+<p>The following table lists the available metric categories, their configurability, and default status:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 1. Metric category and configuration status</caption>
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Metric category</th>
+<th class="tableblock halign-left valign-top">Configurable</th>
+<th class="tableblock halign-left valign-top">Default status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Image vulnerabilities</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Disabled by default</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Node vulnerabilities</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Disabled by default</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Policy violations</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Disabled by default</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Total policy numbers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Enabled by default</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cluster health</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Enabled by default</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Certificate expiry</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Enabled by default</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Each category is configured with a data gathering period and a list of metrics. A metric is associated with a set of labels and their include and exclude filters. The label filters are regular expressions, applied to the values before calculating totals.</p>
+</div>
+<div class="paragraph">
+<p>You can use the filters to reduce the /metrics output to relevant records. Use include filters to count only values that match and exclude filters to ignore values that do not match. For example, include filter <code>ACTIVE</code> for label "State" to total only active policy violation alerts, or exclude filter <code>false</code> for label "IsPlatformWorkload" to exclude platform workload vulnerabilities.</p>
+</div>
+<div class="paragraph">
+<p>Include filters are applied before exclude filters.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The <code>/metrics</code> path is accessible for API tokens with Administration resource view permissions. The value of the labels are subject to scoped access control.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="configure-custom-prometheus-metrics_monitor-acs"><a class="anchor" href="#configure-custom-prometheus-metrics_monitor-acs"></a>Configure custom Prometheus metrics</h3>
+<div class="paragraph _abstract">
+<p>You can configure custom Prometheus metrics for Red&#160;Hat Advanced Cluster Security for Kubernetes (RHACS) by using the API or RHACS portal. You can view the Prometheus metrics that are exposed on the API endpoint at the <code>/metrics</code> path. Use the <code>/v1/config</code> API to configure metrics with custom names and labels. You can enable or disable one or more of the predefined metrics in the <strong>System Configuration</strong> page.</p>
+</div>
+<div class="paragraph">
+<p>Collecting and exposing metrics is resource intensive in large environments. The output size depends on the selected labels. For example, selecting only the <code>Cluster</code> and <code>Severity</code> labels for an image vulnerability metric produces up to five times the number of clusters in records. Adding labels such as <code>Namespace</code> increases the output proportionally. Choose labels carefully to avoid unnecessary load.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Scrape requests require permissions to view the Administration resources and are subject for the scoped access control.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="sect3">
+<h4 id="configuring-custom-prometheus-metrics-by-using-the-api_monitor-acs"><a class="anchor" href="#configuring-custom-prometheus-metrics-by-using-the-api_monitor-acs"></a>Configuring custom Prometheus metrics by using the API</h4>
+<div class="paragraph _abstract">
+<p>You can configure custom Prometheus metrics for Red&#160;Hat Advanced Cluster Security for Kubernetes (RHACS) by using the API. The metrics configuration is a part of the private config section of the <code>/v1/config</code> service request or response payload.</p>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>To get the current configuration, run the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>curl <span class="s2">"</span><span class="nv">$ROX_API_ENDPOINT</span><span class="s2">/v1/config"</span> <span class="nt">-H</span> <span class="s2">"Authorization: Bearer </span><span class="nv">$ROX_API_TOKEN</span><span class="s2">"</span> | jq</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>jq</code> command formats and displays the JSON response from the API in a readable way.</p>
+</div>
+<div class="paragraph">
+<p>The following is an example output:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="go">{
+  "publicConfig": { ... }
+  "privateConfig": { ... }
+}</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>To add a policy violation metric named <code>component_severity</code>, which includes only component and severity labels, to the configuration, run the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="text">$ curl "$ROX_API_ENDPOINT/v1/config" -H "Authorization: Bearer $ROX_API_TOKEN" | \
+  jq '.privateConfig.metrics.policyViolations.descriptors += {
+        component_severity: { labels: [ "Component", "Severity" ] }
+      } |
+      { config: . }' | \
+  curl -X PUT "$ROX_API_ENDPOINT/v1/config" -H "Authorization: Bearer $ROX_API_TOKEN" --data-binary @-</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>jq</code> command adds a new <code>component_severity</code> metric descriptor with the labels <code>Component</code> and <code>Severity</code> to the <code>policyViolations</code> configuration, then wraps the result in a <code>config</code> object for the update request.</p>
+</div>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect3">
+<h4 id="configuring-custom-prometheus-metrics-by-using-the-rhacs-portal_monitor-acs"><a class="anchor" href="#configuring-custom-prometheus-metrics-by-using-the-rhacs-portal_monitor-acs"></a>Configuring custom Prometheus metrics by using the RHACS portal</h4>
+<div class="paragraph _abstract">
+<p>You can configure custom Prometheus metrics for Red&#160;Hat Advanced Cluster Security for Kubernetes (RHACS) by using the RHACS portal.</p>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>In the RHACS portal, click <strong>Platform Configuration</strong> &#8594; <strong>System Configuration</strong>.</p>
+</li>
+<li>
+<p>Click <strong>Edit</strong>.</p>
+</li>
+<li>
+<p>Scroll down to the <strong>Prometheus metrics configuration</strong> section, and do any of the following tasks:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>To enable metrics gathering:</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Enter a positive integer for the gathering period in minutes. You can adjust the number by using the up and down arrows in the spin button.</p>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Use a larger value to reduce how often Central gathers metrics, as the process is resource intensive.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</li>
+<li>
+<p>Select one or more predefined metrics from the list of metrics.</p>
+</li>
+</ol>
+</div>
+</li>
+<li>
+<p>To disable metrics gathering, enter <code>0</code>.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Click <strong>Save</strong>.</p>
+</li>
+</ol>
+</div>
+<div class="ulist">
+<div class="title">Verification</div>
+<ul>
+<li>
+<p>To verify that the predefined metric that you enabled is being exposed by Central, run the following command:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="terminal"><span class="gp">$</span><span class="w"> </span>curl <span class="s2">"</span><span class="nv">$ROX_API_ENDPOINT</span><span class="s2">/metrics"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Authorization: Bearer </span><span class="nv">$ROX_API_TOKEN</span><span class="s2">"</span> <span class="se">\</span>
+  <span class="nt">-s</span> | <span class="nb">grep</span> &lt;metric_name&gt; | <span class="nb">head</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>where:</p>
+</div>
+<div class="openblock">
+<div class="content">
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>&lt;metric_name&gt;</code></dt>
+<dd>
+<p>Specifies the predefined metric that you enabled. For example, <code>rox_central_image_vuln_deployment_severity</code>.</p>
+<div class="paragraph">
+<p>The <code>grep</code> command filters the output for the predefined metric.</p>
+</div>
+<div class="paragraph">
+<p>The <code>head</code> command limits the output to the first few matching lines for readability.</p>
+</div>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="paragraph">
+<p>The output shows the predefined metric aggregated by cluster, namespace, and severity, indicating the number of vulnerabilities for each combination.</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="setting-up-a-prometheus-server-scraping-from-central-service_monitor-acs"><a class="anchor" href="#setting-up-a-prometheus-server-scraping-from-central-service_monitor-acs"></a>Setting up a Prometheus server scraping from Central service</h3>
+<div class="paragraph _abstract">
+<p>Before connecting Perses or other monitoring tools, configure Prometheus to scrape metrics from the Central service. For example, configure the machine access integration for the Kubernetes service account by creating a service account, performing role mapping, and assigning the necessary permissions. This ensures that Prometheus can securely access Central API data for monitoring and visualization purposes.</p>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Perform role mapping to ensure that the Prometheus server can access the Central API with a service account token:</p>
+<div class="olist loweralpha">
+<ol class="loweralpha" type="a">
+<li>
+<p>Create and assign a role with the appropriate permission set and scope.</p>
+</li>
+<li>
+<p>Add a role mapping to the machine access configuration by using the following service account information:</p>
+<div class="hdlist">
+<table>
+<tr>
+<td class="hdlist1">
+<code>type</code>
+</td>
+<td class="hdlist2">
+<p><code>KUBE_SERVICE_ACCOUNT</code></p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+<code>key</code>
+</td>
+<td class="hdlist2">
+<p><code>sub</code></p>
+</td>
+</tr>
+<tr>
+<td class="hdlist1">
+<code>value</code>
+</td>
+<td class="hdlist2">
+<p><code>system:serviceaccount:stackrox:prometheus-server</code></p>
+</td>
+</tr>
+</table>
+</div>
+</li>
+</ol>
+</div>
+</li>
+<li>
+<p>Verify that the Prometheus custom resource (CR) contains the following information:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="yaml"><span class="c1"># ...</span>
+  <span class="na">serviceAccountName</span><span class="pi">:</span> <span class="s">prometheus-server</span>
+  <span class="na">volumes</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">prometheus-token</span>
+    <span class="na">projected</span><span class="pi">:</span>
+      <span class="na">sources</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="na">serviceAccountToken</span><span class="pi">:</span>
+          <span class="na">path</span><span class="pi">:</span> <span class="s">token</span>
+          <span class="na">expirationSeconds</span><span class="pi">:</span> <span class="m">3600</span>
+  <span class="na">volumeMounts</span><span class="pi">:</span>
+  <span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">prometheus-token</span>
+    <span class="na">mountPath</span><span class="pi">:</span> <span class="s">/var/run/secrets/tokens</span>
+    <span class="na">readOnly</span><span class="pi">:</span> <span class="no">true</span>
+  <span class="na">additionalScrapeConfigs</span><span class="pi">:</span>
+    <span class="na">name</span><span class="pi">:</span> <span class="s">prometheus-additional-scrape-configs</span>
+    <span class="na">key</span><span class="pi">:</span> <span class="s">prometheus-additional.yaml</span>
+<span class="c1"># ...</span></code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>Create the additional scrape configuration secret by using the following content, for example:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="yaml"><span class="na">apiVersion</span><span class="pi">:</span> <span class="s">v1</span>
+<span class="na">kind</span><span class="pi">:</span> <span class="s">Secret</span>
+<span class="na">metadata</span><span class="pi">:</span>
+  <span class="na">name</span><span class="pi">:</span> <span class="s">prometheus-additional-scrape-configs</span>
+  <span class="na">namespace</span><span class="pi">:</span> <span class="s">stackrox</span>
+<span class="na">stringData</span><span class="pi">:</span>
+  <span class="s">prometheus-additional.yaml</span><span class="pi">:</span> <span class="pi">|</span>
+    <span class="s">- job_name: 'central-metrics'</span>
+      <span class="s">scheme: https</span>
+      <span class="s">metrics_path: /metrics</span>
+      <span class="s">bearer_token_file: /var/run/secrets/tokens/token</span>
+      <span class="s">tls_config:</span>
+        <span class="s">insecure_skip_verify: true</span>
+      <span class="s">static_configs:</span>
+      <span class="s">- targets: ['central.stackrox.svc.cluster.local:443']</span></code></pre>
+</div>
+</div>
+</li>
+</ol>
+</div>
+</div>
+<div class="sect2">
+<h3 id="prometheus-server-example_monitor-acs"><a class="anchor" href="#prometheus-server-example_monitor-acs"></a>Setting up a Perses dashboard in OpenShift Container Platform to monitor RHACS</h3>
+<div class="paragraph _abstract">
+<p>You can configure an in-cluster Prometheus server to work with Red&#160;Hat Advanced Cluster Security for Kubernetes (RHACS). You can then use a tool such as Perses running in OpenShift Container Platform or externally to monitor RHACS.</p>
+</div>
+<div class="paragraph">
+<p>To view a sample Perses configuration, go to the <code>monitoring-examples</code> repository in the <code>stackrox</code> organization on GitHub, select the <code>main</code> branch, and then open the <code>perses</code> directory.</p>
+</div>
+<div class="ulist">
+<div class="title">Prerequisites</div>
+<ul>
+<li>
+<p>You have configured Prometheus to scrape metrics from the Central service.</p>
+</li>
+</ul>
+</div>
+<div class="olist arabic">
+<div class="title">Procedure</div>
+<ol class="arabic">
+<li>
+<p>Create the Perses data source by using the following content, for example:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="yaml"><span class="na">apiVersion</span><span class="pi">:</span> <span class="s">perses.dev/v1alpha1</span>
+<span class="na">kind</span><span class="pi">:</span> <span class="s">PersesDatasource</span>
+<span class="na">metadata</span><span class="pi">:</span>
+  <span class="na">name</span><span class="pi">:</span> <span class="s">rhacs-datasource</span>
+  <span class="na">namespace</span><span class="pi">:</span> <span class="s">stackrox</span>
+<span class="na">spec</span><span class="pi">:</span>
+  <span class="na">client</span><span class="pi">:</span>
+    <span class="na">tls</span><span class="pi">:</span>
+      <span class="na">caCert</span><span class="pi">:</span>
+        <span class="na">certPath</span><span class="pi">:</span> <span class="s">/ca/service-ca.crt</span>
+        <span class="na">type</span><span class="pi">:</span> <span class="s">file</span>
+      <span class="na">enable</span><span class="pi">:</span> <span class="no">true</span>
+  <span class="na">config</span><span class="pi">:</span>
+    <span class="na">default</span><span class="pi">:</span> <span class="no">true</span>
+    <span class="na">display</span><span class="pi">:</span>
+      <span class="na">name</span><span class="pi">:</span> <span class="s">RHACS Prometheus Datasource</span>
+    <span class="na">plugin</span><span class="pi">:</span>
+      <span class="na">kind</span><span class="pi">:</span> <span class="s">PrometheusDatasource</span>
+      <span class="na">spec</span><span class="pi">:</span>
+        <span class="na">proxy</span><span class="pi">:</span>
+          <span class="na">kind</span><span class="pi">:</span> <span class="s">HTTPProxy</span>
+          <span class="na">spec</span><span class="pi">:</span>
+            <span class="na">url</span><span class="pi">:</span> <span class="s1">'</span><span class="s">http://&lt;PROMETHEUS_SERVICE_HOSTNAME&gt;:&lt;PROMETHEUS_SERVICE_PORT&gt;'</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>where:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>&lt;PROMETHEUS_SERVICE_HOSTNAME&gt;</code></dt>
+<dd>
+<p>Specifies the hostname of the Prometheus service in your cluster.</p>
+<div class="ulist">
+<ul>
+<li>
+<p>If Prometheus is installed by using the monitoring stack, the hostname might be, for example, <code>prometheus-operated.stackrox.svc.cluster.local</code>.</p>
+</li>
+<li>
+<p>If Prometheus in installed by using the Prometheus Operator or another installation, the hostname might be something different.</p>
+</li>
+</ul>
+</div>
+</dd>
+<dt class="hdlist1"><code>&lt;PROMETHEUS_SERVICE_PORT&gt;</code></dt>
+<dd>
+<p>Specifies the port of the Prometheus service in your cluster. For example, <code>9090</code>.</p>
+</dd>
+</dl>
+</div>
+</li>
+<li>
+<p>Create a Perses dashboard by using the following content, for example:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="yaml"><span class="na">apiVersion</span><span class="pi">:</span> <span class="s">perses.dev/v1alpha1</span>
+<span class="na">kind</span><span class="pi">:</span> <span class="s">PersesDashboard</span>
+<span class="na">metadata</span><span class="pi">:</span>
+  <span class="na">name</span><span class="pi">:</span> <span class="s">sample-stackrox-dashboard-mini</span>
+  <span class="na">namespace</span><span class="pi">:</span> <span class="s">stackrox</span>
+<span class="na">spec</span><span class="pi">:</span>
+  <span class="na">display</span><span class="pi">:</span>
+    <span class="na">name</span><span class="pi">:</span> <span class="s">Advanced Cluster Security / Sample</span>
+  <span class="na">panels</span><span class="pi">:</span>
+    <span class="s2">"</span><span class="s">total_policy_violations"</span><span class="pi">:</span>
+      <span class="na">kind</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Panel"</span>
+      <span class="na">spec</span><span class="pi">:</span>
+        <span class="na">display</span><span class="pi">:</span>
+          <span class="na">name</span><span class="pi">:</span> <span class="s2">"</span><span class="s">Total</span><span class="nv"> </span><span class="s">policy</span><span class="nv"> </span><span class="s">violations"</span>
+        <span class="na">plugin</span><span class="pi">:</span>
+          <span class="na">kind</span><span class="pi">:</span> <span class="s2">"</span><span class="s">StatChart"</span>
+          <span class="na">spec</span><span class="pi">:</span>
+            <span class="na">calculation</span><span class="pi">:</span> <span class="s2">"</span><span class="s">last"</span>
+        <span class="na">queries</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="na">kind</span><span class="pi">:</span> <span class="s2">"</span><span class="s">TimeSeriesQuery"</span>
+            <span class="na">spec</span><span class="pi">:</span>
+              <span class="na">plugin</span><span class="pi">:</span>
+                <span class="na">kind</span><span class="pi">:</span> <span class="s2">"</span><span class="s">PrometheusTimeSeriesQuery"</span>
+                <span class="na">spec</span><span class="pi">:</span>
+                  <span class="na">query</span><span class="pi">:</span> <span class="s">sum(rox_central_policy_violation_namespace_severity{Cluster=~'$Cluster',Namespace=~'$Namespace'})</span>
+
+  <span class="na">layouts</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">kind</span><span class="pi">:</span> <span class="s">Grid</span>
+      <span class="na">spec</span><span class="pi">:</span>
+        <span class="na">display</span><span class="pi">:</span>
+          <span class="na">title</span><span class="pi">:</span> <span class="s">Policies</span>
+          <span class="na">collapse</span><span class="pi">:</span>
+            <span class="na">open</span><span class="pi">:</span> <span class="no">true</span>
+        <span class="na">items</span><span class="pi">:</span>
+          <span class="pi">-</span> <span class="na">content</span><span class="pi">:</span>
+              <span class="s">$ref</span><span class="pi">:</span> <span class="s2">"</span><span class="s">#/spec/panels/total_policy_violations"</span>
+            <span class="s2">"</span><span class="s">x"</span><span class="pi">:</span> <span class="m">0</span>
+            <span class="s2">"</span><span class="s">y"</span><span class="pi">:</span> <span class="m">0</span>
+            <span class="s2">"</span><span class="s">width"</span><span class="pi">:</span> <span class="m">6</span>
+            <span class="s2">"</span><span class="s">height"</span><span class="pi">:</span> <span class="m">3</span>
+
+  <span class="na">variables</span><span class="pi">:</span>
+    <span class="pi">-</span> <span class="na">kind</span><span class="pi">:</span> <span class="s">ListVariable</span>
+      <span class="na">spec</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">Cluster</span>
+        <span class="na">allowMultiple</span><span class="pi">:</span> <span class="no">true</span>
+        <span class="na">allowAllValue</span><span class="pi">:</span> <span class="no">true</span>
+        <span class="na">plugin</span><span class="pi">:</span>
+          <span class="na">kind</span><span class="pi">:</span> <span class="s">PrometheusLabelValuesVariable</span>
+          <span class="na">spec</span><span class="pi">:</span>
+            <span class="na">labelName</span><span class="pi">:</span> <span class="s">Cluster</span>
+
+    <span class="pi">-</span> <span class="na">kind</span><span class="pi">:</span> <span class="s">ListVariable</span>
+      <span class="na">spec</span><span class="pi">:</span>
+        <span class="na">name</span><span class="pi">:</span> <span class="s">Namespace</span>
+        <span class="na">allowMultiple</span><span class="pi">:</span> <span class="no">true</span>
+        <span class="na">allowAllValue</span><span class="pi">:</span> <span class="no">true</span>
+        <span class="na">plugin</span><span class="pi">:</span>
+          <span class="na">kind</span><span class="pi">:</span> <span class="s">PrometheusLabelValuesVariable</span>
+          <span class="na">spec</span><span class="pi">:</span>
+            <span class="na">labelName</span><span class="pi">:</span> <span class="s">Namespace</span>
+  <span class="na">duration</span><span class="pi">:</span> <span class="s">30d</span>
+  <span class="na">refreshInterval</span><span class="pi">:</span> <span class="s">1m</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This YAML creates a Perses dashboard in the <code>stackrox</code> namespace that shows a status panel for the total policy violations over the last 30 days, with variables for <code>Cluster</code> and <code>Namespace</code>, that refreshes every minute.</p>
+</div>
+</li>
+</ol>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="../configuration/monitor-acs.html#setting-up-a-prometheus-server-scraping-from-central-service_monitor-acs">Setting up a Prometheus server scraping from Central service</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="metric-categories-for-custom-metrics_monitor-acs"><a class="anchor" href="#metric-categories-for-custom-metrics_monitor-acs"></a>Metric categories for custom metrics</h3>
+<div class="paragraph _abstract">
+<p>You can configure the Prometheus custom metrics by specifying a set of labels for each metric category. When using the API, you need to define the metric category for your custom metric.</p>
+</div>
+<div class="paragraph">
+<p>The following are the supported metric categories:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>imageVulnerabilities</code></p>
+</li>
+<li>
+<p><code>nodeVulnerabilities</code></p>
+</li>
+<li>
+<p><code>policyViolations</code></p>
+</li>
+<li>
+<p><code>administrativeEvents</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The following example shows the API request body for configuring a custom metric:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="rouge highlight nowrap"><code data-lang="yaml"><span class="pi">{</span>
+<span class="c1"># ...</span>
+
+  <span class="s2">"</span><span class="s">metrics"</span><span class="pi">:</span> <span class="pi">{</span>
+    <span class="s2">"</span><span class="s">imageVulnerabilities"</span><span class="pi">:</span> <span class="pi">{</span>
+      <span class="s2">"</span><span class="s">gatheringPeriodMinutes"</span><span class="pi">:</span> <span class="nv">60</span><span class="pi">,</span>
+      <span class="s2">"</span><span class="s">descriptors"</span><span class="pi">:</span> <span class="pi">{</span>
+        <span class="s2">"</span><span class="s">&lt;metric_name&gt;"</span><span class="pi">:</span> <span class="pi">{</span>
+          <span class="s2">"</span><span class="s">labels"</span><span class="pi">:</span> <span class="pi">[</span> <span class="s2">"</span><span class="s">&lt;Labels&gt;"</span> <span class="pi">]</span>
+        <span class="pi">}</span>
+      <span class="pi">}</span>
+    <span class="pi">}</span>
+  <span class="pi">}</span>
+
+<span class="c1"># ...</span>
+<span class="pi">}</span></code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>where:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1"><code>metrics.imageVulnerabilities.descriptors.&lt;metric_name&gt;</code></dt>
+<dd>
+<p>Specifies the name of a custom metric descriptor.</p>
+</dd>
+<dt class="hdlist1"><code>metrics.imageVulnerabilities.descriptors.&lt;metric name&gt;.labels</code></dt>
+<dd>
+<p>Specifies the one or more labels separated by a comma used to total and filter the metric data.</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>Each metric descriptor defines the labels to collect for that metric within the chosen category.</p>
+</div>
+<div class="paragraph">
+<p>The following table lists the labels for image vulnerabilities, node vulnerabilities, and policy violations:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 2. Metric categories and labels</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Metric category</th>
+<th class="tableblock halign-left valign-top">Labels</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Image vulnerabilities</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cluster</code>, <code>Namespace</code>, <code>Deployment</code>, <code>Type</code>, <code>IsActive</code>, <code>IsSuppressed</code>, <code>IsPlatformWorkload</code>, <code>ImageID</code>, <code>ImageRegistry</code>, <code>ImageRemote</code>, <code>ImageTag</code>, <code>Component</code>, <code>ComponentVersion</code>, <code>OperatingSystem</code>, <code>CVE</code>, <code>CVSS</code>, <code>Severity</code>, <code>EPSSPercentile</code>, <code>EPSSProbability</code>, <code>IsFixable</code>, <code>Origin</code>, <code>FixAvailable</code>, <code>HasCisaKev</code>, <code>Published</code>, <code>FirstImageOccurrence</code>, <code>FirstSystemOccurrence</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Node vulnerabilities</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cluster</code>, <code>Node</code>, <code>Kernel</code>, <code>OperatingSystem</code>, <code>OSImage</code>, <code>Component</code>, <code>ComponentVersion</code>, <code>CVE</code>, <code>CVSS</code>, <code>Severity</code>, <code>EPSSPercentile</code>, <code>EPSSProbability</code>, <code>IsFixable</code>, <code>IsSnoozed</code>, <code>HasCisaKev</code>, <code>Published</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Policy violations</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cluster</code>, <code>Namespace</code>, <code>Resource</code>, <code>Deployment</code>, <code>IsDeploymentActive</code>, <code>IsPlatformComponent</code>, <code>Policy</code>, <code>Categories</code>, <code>Severity</code>, <code>Action</code>, <code>Message</code>, <code>Stage</code>, <code>State</code>, <code>Entity</code>, <code>EntityName</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Administrative events</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Type</code>, <code>Level</code>, <code>Domain</code>, <code>ResourceType</code>, <code>ResourceName</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect2">
+<h3 id="predefined-metrics_monitor-acs"><a class="anchor" href="#predefined-metrics_monitor-acs"></a>Predefined metrics</h3>
+<div class="paragraph _abstract">
+<p>Enable configurable metric categories to expose predefined gauge metrics on the Central API&#8217;s /metrics endpoint.</p>
+</div>
+<div class="paragraph">
+<p>These gauge metrics report counts grouped by label values. For example, <code>rox_central_admin_event_domain_occurrences</code> metric reports the number of administrative event occurrences for each combination of <code>Type</code>, <code>Level</code>, and <code>Domain</code>.</p>
+</div>
+<div class="paragraph">
+<p>Predefined metric names use the following pattern, where the prefix identifies the metric category:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>rox_central_image_vuln_&lt;metric&gt;</code> for image vulnerabilities</p>
+</li>
+<li>
+<p><code>rox_central_node_vuln_&lt;metric&gt;</code> for node vulnerabilities</p>
+</li>
+<li>
+<p><code>rox_central_policy_violation_&lt;metric&gt;</code> for policy violations</p>
+</li>
+<li>
+<p><code>rox_central_admin_event_&lt;metric&gt;</code> for administrative events</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The following tables list the predefined metrics for each category, what each metric measures, and the labels that are collected by default.</p>
+</div>
+<div class="paragraph">
+<p>You cannot change the labels or filters of an existing metric. To use a different set of labels or filters, delete the metric and create a new one. If you use the configuration API to create a metric with a name that matches a predefined metric but with a different set of labels or filters, your custom metric hides the matching predefined metric.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 3. Image vulnerability metrics</caption>
+<colgroup>
+<col style="width: 30%;">
+<col style="width: 40%;">
+<col style="width: 30%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Metric name</th>
+<th class="tableblock halign-left valign-top">What it measures</th>
+<th class="tableblock halign-left valign-top">Default labels</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>rox_central_image_vuln_namespace_severity</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The number of image vulnerabilities in each namespace, grouped by severity and fixability.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cluster</code>, <code>Namespace</code>, <code>IsPlatformWorkload</code>, <code>IsFixable</code>, <code>Severity</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>rox_central_image_vuln_deployment_severity</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The number of image vulnerabilities in each deployment, grouped by severity and fixability.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cluster</code>, <code>Namespace</code>, <code>Deployment</code>, <code>IsPlatformWorkload</code>, <code>IsFixable</code>, <code>Severity</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>rox_central_image_vuln_cve_severity</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The number of image vulnerabilities for each CVE, grouped by severity and fixability.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cluster</code>, <code>CVE</code>, <code>IsPlatformWorkload</code>, <code>IsFixable</code>, <code>Severity</code></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 4. Node vulnerability metrics</caption>
+<colgroup>
+<col style="width: 30%;">
+<col style="width: 40%;">
+<col style="width: 30%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Metric name</th>
+<th class="tableblock halign-left valign-top">What it measures</th>
+<th class="tableblock halign-left valign-top">Default labels</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>rox_central_node_vuln_node_severity</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The number of node vulnerabilities on each node, grouped by severity and fixability.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cluster</code>, <code>Node</code>, <code>IsFixable</code>, <code>Severity</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>rox_central_node_vuln_component_severity</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The number of node vulnerabilities in each node component, such as an operating system package, grouped by severity and fixability.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cluster</code>, <code>Node</code>, <code>Component</code>, <code>IsFixable</code>, <code>Severity</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>rox_central_node_vuln_cve_severity</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The number of node vulnerabilities for each CVE, grouped by severity and fixability.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cluster</code>, <code>CVE</code>, <code>IsFixable</code>, <code>Severity</code></p></td>
+</tr>
+</tbody>
+</table>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 5. Policy violation metrics</caption>
+<colgroup>
+<col style="width: 30%;">
+<col style="width: 40%;">
+<col style="width: 30%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Metric name</th>
+<th class="tableblock halign-left valign-top">What it measures</th>
+<th class="tableblock halign-left valign-top">Default labels</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>rox_central_policy_violation_namespace_severity</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The number of active policy violations in each namespace, grouped by policy severity and enforcement action.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cluster</code>, <code>Namespace</code>, <code>IsPlatformComponent</code>, <code>Action</code>, <code>Severity</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>rox_central_policy_violation_deployment_severity</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The number of active policy violations in each deployment, grouped by policy severity and enforcement action.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cluster</code>, <code>Namespace</code>, <code>Deployment</code>, <code>IsPlatformComponent</code>, <code>Action</code>, <code>Severity</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The policy violation metrics count only active violations by using a default include filter of <code>ACTIVE</code> on the <code>State</code> label. The <code>State</code> label is used for filtering and is not exposed as a metric label.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 6. Administrative event metrics</caption>
+<colgroup>
+<col style="width: 30%;">
+<col style="width: 40%;">
+<col style="width: 30%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Metric name</th>
+<th class="tableblock halign-left valign-top">What it measures</th>
+<th class="tableblock halign-left valign-top">Default labels</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>rox_central_admin_event_domain_occurrences</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The number of administrative event occurrences in each domain, grouped by event type and level.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Type</code>, <code>Level</code>, <code>Domain</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>rox_central_admin_event_resource_occurrences</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The number of administrative event occurrences for each resource, grouped by event type, level, and domain.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Type</code>, <code>Level</code>, <code>Domain</code>, <code>ResourceType</code>, <code>ResourceName</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Some labels use a fixed set of values. The following table lists the possible values for these labels:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 7. Label values</caption>
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 30%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Label</th>
+<th class="tableblock halign-left valign-top">Applies to</th>
+<th class="tableblock halign-left valign-top">Possible values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Severity</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Image and node vulnerability metrics</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>UNKNOWN_VULNERABILITY_SEVERITY</code>, <code>LOW_VULNERABILITY_SEVERITY</code>, <code>MODERATE_VULNERABILITY_SEVERITY</code>, <code>IMPORTANT_VULNERABILITY_SEVERITY</code>, <code>CRITICAL_VULNERABILITY_SEVERITY</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Severity</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Policy violation metrics</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>UNSET_SEVERITY</code>, <code>LOW_SEVERITY</code>, <code>MEDIUM_SEVERITY</code>, <code>HIGH_SEVERITY</code>, <code>CRITICAL_SEVERITY</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Action</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Policy violation metrics</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>UNSET_ENFORCEMENT</code>, <code>SCALE_TO_ZERO_ENFORCEMENT</code>, <code>UNSATISFIABLE_NODE_CONSTRAINT_ENFORCEMENT</code>, <code>KILL_POD_ENFORCEMENT</code>, <code>FAIL_BUILD_ENFORCEMENT</code>, <code>FAIL_KUBE_REQUEST_ENFORCEMENT</code>, <code>FAIL_DEPLOYMENT_CREATE_ENFORCEMENT</code>, <code>FAIL_DEPLOYMENT_UPDATE_ENFORCEMENT</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Type</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Administrative event metrics</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ADMINISTRATION_EVENT_TYPE_UNKNOWN</code>, <code>ADMINISTRATION_EVENT_TYPE_GENERIC</code>, <code>ADMINISTRATION_EVENT_TYPE_LOG_MESSAGE</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Level</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Administrative event metrics</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ADMINISTRATION_EVENT_LEVEL_UNKNOWN</code>, <code>ADMINISTRATION_EVENT_LEVEL_INFO</code>, <code>ADMINISTRATION_EVENT_LEVEL_SUCCESS</code>, <code>ADMINISTRATION_EVENT_LEVEL_WARNING</code>, <code>ADMINISTRATION_EVENT_LEVEL_ERROR</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>IsFixable</code>, <code>IsPlatformWorkload</code>, <code>IsPlatformComponent</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Metrics that include these labels</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>true</code>, <code>false</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The <code>Severity</code> label uses different values for vulnerability metrics than for policy violation metrics.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+<p>For administrative event metrics, the <code>Domain</code> label is a free-form string. Current values include <code>Authentication</code>, <code>General</code>, <code>Image Scanning</code>, and <code>Integrations</code>. The <code>ResourceType</code> and <code>ResourceName</code> labels are also free-form strings that are derived from the event resource.</p>
+</div>
+<div class="paragraph">
+<p>The following examples show how to query predefined metrics by using PromQL:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>To count the fixable critical image vulnerabilities in each namespace, use the following query:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">sum(rox_central_image_vuln_namespace_severity{Severity="CRITICAL_VULNERABILITY_SEVERITY", IsFixable="true"}) by (Cluster, Namespace)</pre>
+</div>
+</div>
+</li>
+<li>
+<p>To count the critical vulnerabilities on each node, use the following query:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">sum(rox_central_node_vuln_node_severity{Severity="CRITICAL_VULNERABILITY_SEVERITY"}) by (Node)</pre>
+</div>
+</div>
+</li>
+<li>
+<p>To count the active policy violations that have an enforcement action in each deployment, use the following query:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">sum(rox_central_policy_violation_deployment_severity{Action!="UNSET_ENFORCEMENT"}) by (Cluster, Namespace, Deployment)</pre>
+</div>
+</div>
+</li>
+<li>
+<p>To count the administrative event occurrences of each level in each domain, use the following query:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="nowrap">sum(rox_central_admin_event_domain_occurrences) by (Domain, Level)</pre>
+</div>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="system-metrics-and-labels_monitor-acs"><a class="anchor" href="#system-metrics-and-labels_monitor-acs"></a>System metrics and labels</h3>
+<div class="paragraph _abstract">
+<p>You can view additional system metrics that are exposed by default. These metrics are gathered once every hour.</p>
+</div>
+<div class="paragraph">
+<p>The following table lists the metric names and their corresponding labels:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 8. Metric names and labels</caption>
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 28.5714%;">
+<col style="width: 42.8572%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Metric category</th>
+<th class="tableblock halign-left valign-top">Metric name</th>
+<th class="tableblock halign-left valign-top">Labels</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Total policy numbers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>rox_central_cfg_total_policies</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Enabled</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cluster health</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>rox_central_health_cluster_info</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Cluster</code>, <code>Type</code>, <code>Status</code>, <code>Upgradability</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Certificate expiry</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>rox_central_cert_exp_hours</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Component</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The Certificate expiry metric requires permission to view the integrations.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1 _additional-resources">
+<h2 id="additional-resources_monitoring-acs"><a class="anchor" href="#additional-resources_monitoring-acs"></a>Additional resources</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../installing/installing_ocp/install-central-config-options-ocp.html#install-central-config-options-ocp">Central configuration options using the Operator</a></p>
+</li>
+<li>
+<p><a href="../installing/installing_other/install-central-other.html#change-config-options-after-deployment-central-services_install-central-other">Changing configuration options after deploying the central-services Helm chart</a></p>
+</li>
+<li>
+<p><a href="https://helm.sh/docs/helm/helm_install/#synopsis">Helm documentation</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+      </div>
+    </div>
+  </div>
+  <script src="https://assets.openshift.net/content/modernizr.js" type="text/javascript"></script>
+  <script src="https://assets.openshift.net/content/subdomain.js" type="text/javascript"></script>
+  <script src="https://assets.openshift.net/content/nav-tertiary.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/bootstrap-offcanvas.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/reformat-html.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/hc-search.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/page-loader.js" type="text/javascript"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/clipboard.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/collapsible.js" type="text/javascript"></script>
+  <script>
+  var dk = 'openshift-acs';
+  var version = 'Branch Build';
+
+  var distros = {
+    'openshift-origin': ['docs_origin', version],
+    // specific labels are used for OSD instead of the URL filter, due to its unusual URL structure; assume v4
+    'openshift-dedicated': ['docs_dedicated_v4'],
+    'openshift-online': ['docs_online', version],
+    'openshift-enterprise': ['docs_cp', version],
+    'openshift-telco': ['docs_telco', version],
+    'openshift-aro' : ['docs_aro', version],
+    'openshift-rosa' : ['docs_rosa'],
+    'openshift-acs' : ['docs_acs', version],
+    'openshift-serverless' : ['docs_serverless', version],
+    'openshift-pipelines' : ['docs_pipelines', version],
+    'openshift-builds' : ['docs_builds', version],
+    'openshift-gitops' : ['docs_gitops', version],
+    'openshift-lightspeed' : ['docs_lightspeed', version],
+    'openshift-service-mesh' : ['docs_service_mesh', version]
+  };
+
+  // only OSD v3 docs have the version variable specified
+  if (dk == "openshift-dedicated" && version == "3") {
+    distros['openshift-dedicated'] = ['docs_dedicated_v3']
+  }
+
+  distros[dk] ? hcSearchCategory.apply(null, distros[dk]) : hcSearchCategory("docs");
+  </script>
+  <script type="text/javascript">
+  /*<![CDATA[*/
+  $(document).ready(function() {
+    $("[id^='topicGroup']").on('show.bs.collapse', function(event) {
+      if (!($(event.target).attr('id').match(/^topicSubGroup/))) {
+        $(this).parent().find("[id^='tgSpan']").toggleClass("fa-angle-right fa-angle-down");
+      }
+    });
+    $("[id^='topicGroup']").on('hide.bs.collapse', function(event) {
+      if (!($(event.target).attr('id').match(/^topicSubGroup/))) {
+        $(this).parent().find("[id^='tgSpan']").toggleClass("fa-angle-right fa-angle-down");
+      }
+    });
+    $("[id^='topicSubGroup']").on('show.bs.collapse', function() {
+      $(this).parent().find("[id^='sgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubGroup']").on('hide.bs.collapse', function() {
+      $(this).parent().find("[id^='sgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubSubGroup']").on('show.bs.collapse', function() {
+      $(this).parent().find("[id^='ssgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubSubGroup']").on('hide.bs.collapse', function() {
+      $(this).parent().find("[id^='ssgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+
+    const collapsibleContent = document.getElementsByTagName("details");
+    for (var i = 0; i < collapsibleContent.length; i++) {
+      collapsibleContent[i].setAttribute("open", "");
+    }
+
+  });
+  /*]]>*/
+  </script>
+
+  <footer id="rh">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-2">
+                <img src="https://assets.openshift.com/hubfs/images/logos/Logo-RedHat-A-Reverse-RGB.svg" class="img-fluid" alt="Red Hat" style="height: 30px;">
+            </div>
+
+            <div class="col-sm-3">
+                <p class="text-nowrap">Copyright © 2021 Red Hat, Inc.</span></p>
+            </div>
+
+            <div class="col">
+                <nav class="nav">
+                    <a target="_blank" href="https://www.redhat.com/en/about/privacy-policy" class="nav-link">Privacy statement</a>
+                    <a target="_blank" href="https://www.openshift.com/legal/terms/" class="nav-link">Terms of use</a>
+                    <a target="_blank" href="https://www.redhat.com/en/about/all-policies-guidelines" class="nav-link">All policies and guidelines</a>
+                </nav>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Adobe DTM -->
+<script type="text/javascript">
+if (("undefined" !== typeof _satellite) && ("function" === typeof _satellite.pageBottom)) {
+   _satellite.pageBottom();
+}
+</script>
+<!-- End Adobe DTM -->
+
+  <!-- adjust page css based on breadcrumb and/or resize -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      if ($(window).width() >= 1008) {
+        adjustSide();
+        adjustToc();
+        adjustMain();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if ($(window).width() >= 1008) {
+        adjustSide();
+        adjustToc();
+        adjustMain();
+      } else if ($(window).width() < 1008) {
+        sidebar.classList.remove('wide');
+        document.querySelector('#hc-search').classList.remove('wide');
+        if (sidebar.classList.contains('open')) {
+          sidebar.style.display = 'block';
+        } else {
+          sidebar.style.display = 'none';
+        }
+        document.querySelector('.main').style.paddingTop = '0px';
+      }
+    });
+
+    function adjustSide() {
+      sidebar.classList.add('wide');
+      document.querySelector('#hc-search').classList.add('wide');
+      sidebar.style.display = 'block';
+      document.querySelector('.sidebar').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 125), 10) + "px";
+      document.querySelector('#hc-search').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 95), 10) + "px";
+    }
+
+    function adjustToc() {
+      if (document.querySelector('#toc') !== null) {
+        document.querySelector('#toc').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 90), 10) + "px";
+      }
+    }
+
+    function adjustMain() {
+      document.querySelector('html').style.scrollPaddingTop = parseInt((document.querySelector('.breadcrumb').offsetHeight + 90), 10) + "px";
+      document.querySelector('.main').style.paddingTop = parseInt((document.querySelector('.breadcrumb').offsetHeight - 70), 10) + "px";
+    }
+
+  </script>
+
+  <!-- remove toc active class when page is loaded -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      var tocItems = $("#toc a");
+
+      for (let i = 0; i < tocItems.length; i++) {
+        tocItems[i].classList.remove("toc-active");
+      }
+    })
+  </script>
+
+  <!-- maintain sidebar scroll position between page loads -->
+  <script type="text/javascript">
+    let sidebar = document.querySelector(".sidebar");
+    let scrolltop = localStorage.getItem("sidebar-scroll");
+
+    if (scrolltop == null) {
+      sidebar.scrollTop = parseInt(top, 10);
+    }
+
+    window.addEventListener("beforeunload", () => {
+      localStorage.setItem("sidebar-scroll", sidebar.scrollTop);
+    });
+
+    window.addEventListener('load', () => {
+      sidebar.scrollTo(0, scrolltop)
+    })
+  </script>
+
+  <!-- open/close the nav -->
+  <script type="text/javascript">
+    function closeNav() {
+      let sidebar = document.querySelector(".sidebar");
+      sidebar.style.display = "none";
+      sidebar.classList.remove('open');
+    }
+
+    function openNav() {
+      let sidebar = document.querySelector(".sidebar");
+      let hc_search = document.querySelector('#hc-search');
+      sidebar.style.display = "block";
+      sidebar.style.top = "0px";
+      hc_search.style.top = 'unset';
+      sidebar.classList.add('open');
+    }
+  </script>
+
+  <!-- clear and add toc-active to clicked toc link -->
+  <script type="text/javascript">
+  $("#toc a").click(function() {
+    var tocItems = $("#toc a");
+    for (let i = 0; i < tocItems.length; i++) {
+      tocItems[i].classList.remove("toc-active");
+    }
+    this.classList.add("toc-active");
+  });
+  </script>
+
+  <!-- update active toc class when mouse scrolls -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      window.addEventListener("wheel", () => {
+
+        const ioConfiguration = {
+          "rootMargin": "-120px 0px -400px 0px",
+          "threshold": 0
+        };
+
+        const observer = new IntersectionObserver(setCurrent, ioConfiguration, entries => {
+          entries.forEach(entry => {
+            var id = entry.target.getAttribute('id');
+            //fight with js
+            document.querySelector(`#toc li a[href="#${id}"]`).classList.remove('toc-active');
+          });
+        });
+
+        //track all h1-4 headings that have an id
+        document.querySelectorAll('.main h2[id], .main h3[id]').forEach((h) => {
+          observer.observe(h);
+        });
+
+        //runs when the IntersectionObserver fires
+        function setCurrent(e) {
+          var allTocLinks = document.querySelectorAll("#toc li a");
+          if (allTocLinks !== undefined) {
+            e.map(i => {
+              if (i.isIntersecting && i.intersectionRatio >= 1) {
+                allTocLinks.forEach(link => link.classList.remove("toc-active"));
+                document.querySelector(`#toc li a[href="#${i.target.id}"]`).classList.add('toc-active')
+              }
+            })
+          }
+        };
+
+        //make clicked toc item active and stop IntersectionObserver
+        $("#toc a").click(function() {
+          //stop tracking all h1-4 headings that have an id
+          document.querySelectorAll('.main h2[id], .main h3[id]').forEach((h) => {
+            observer.unobserve(h);
+          });
+          var tocItems = $("#toc a");
+          if (tocItems !== undefined) {
+            for (let i = 0; i < tocItems.length; i++) {
+              tocItems[i].classList.remove("toc-active");
+            };
+            this.classList.add("toc-active");
+          }
+        })
+      })
+    })
+  </script>
+
+  <!--handle page scroll top and bottom, add toc-active -->
+  <script type="text/javascript">
+    document.addEventListener('scroll', () => {
+      //scroll to bottom
+      if(document.documentElement.scrollHeight === window.pageYOffset + window.innerHeight) {
+        var tocItems = $("#toc a");
+        for (let i = 0; i < tocItems.length; i++) {
+          tocItems[i].classList.remove("toc-active")
+          };
+          tocItems[tocItems.length - 1].classList.add("toc-active");
+        };
+      //scroll to top
+      if(window.pageYOffset === 0) {
+        var tocItems = $("#toc a");
+        for (let i = 0; i < tocItems.length; i++) {
+          tocItems[i].classList.remove("toc-active");
+          };
+          tocItems[0].classList.add("toc-active");
+        };
+      })
+  </script>
+
+  <!-- adjust alerts on mobile -->
+  <script type="text/javascript">
+    alert = document.querySelector('#support-alert')
+    window.addEventListener("wheel", () => {
+      if ($(window).width() < 1008) {
+        //adjust alert
+        if(window.pageYOffset > 0) {
+          if(alert !== null) {
+            document.querySelector('#support-alert').style.position = "fixed";
+            document.querySelector('#support-alert').style.bottom = "0px";
+            document.querySelector('#support-alert').style.margin = "5px";
+            document.querySelector('#support-alert').style.zIndex = "9999999";
+          }
+        }
+      }
+   });
+    window.addEventListener('resize', () => {
+      if ($(window).width() >= 1008) {
+        if(alert !== null) {
+          document.querySelector('#support-alert').style.removeProperty('position');
+          document.querySelector('#support-alert').style.removeProperty('bottom');
+          document.querySelector('#support-alert').style.removeProperty('margin');
+          document.querySelector('#support-alert').style.removeProperty('zIndex');
+        }
+      }
+    })
+  </script>
+
+  <!-- hide footer after 3 seconds -->
+  <script type="text/javascript">
+    const hideFooter = () => {
+      document.querySelector('footer#rh, footer.footer-origin-docs').style.display = "none";
+    };
+
+    window.addEventListener('load', function() {
+      setTimeout(hideFooter, 3000);
+    });
+  </script>
+</body>
+</html>
