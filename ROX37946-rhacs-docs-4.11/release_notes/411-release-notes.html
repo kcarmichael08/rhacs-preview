@@ -1,0 +1,2724 @@
+
+
+<!DOCTYPE html>
+<!--[if IE 8]> <html class="ie8"> <![endif]-->
+<!--[if IE 9]> <html class="ie9"> <![endif]-->
+<!--[if gt IE 9]><!-->
+<html>
+<!--<![endif]-->
+
+<head>
+  <meta charset="utf-8">
+  <meta content="IE=edge" http-equiv="X-UA-Compatible">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  
+  
+  
+  <title>Red Hat Advanced Cluster Security for Kubernetes 4.11 | Release notes | Red Hat Advanced Cluster Security for Kubernetes Branch Build</title>
+  <link href="https://assets.openshift.net/content/subdomain.css" rel="stylesheet" type="text/css"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/search.css" rel="stylesheet" media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/autumn.css" rel="stylesheet"  media="screen"/>
+  <link href="https://assets.openshift.net/content/subdomain/touch-icon-precomposed.png" rel="apple-touch-icon-precomposed" type="image/png"/>
+  <link href="https://assets.openshift.net/content/subdomain/favicon32x32.png" rel="shortcut icon" type="text/css"/>
+  <link href="https://assets.openshift.net/content/osh-nav-footer.css" rel="stylesheet" type="text/css" media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/docs.css" rel="stylesheet"  media="screen"/>
+  <link href="https://docs.okd.io/latest/_stylesheets/print.css" rel="stylesheet" type="text/css" media="print"/>
+  <!--[if IE]><link rel="shortcut icon" href="https://assets.openshift.net/content/subdomain/favicon.ico"><![endif]-->
+  <!-- or, set /favicon.ico for IE10 win -->
+  <meta content="OpenShift" name="application-name">
+  <meta content="#000000" name="msapplication-TileColor">
+  <meta content="https://assets.openshift.net/content/subdomain/touch-icon-precomposed.png" name="msapplication-TileImage">
+
+  <!-- Adobe DTM -->
+  <script src="//www.redhat.com/dtm.js" type="text/javascript"></script>
+  <!-- End Adobe DTM -->
+
+  <script id="trustarc" src="https://static.redhat.com/libs/redhat/marketing/latest/trustarc/trustarc.js"></script>
+
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined"
+        rel="stylesheet">
+
+</head>
+
+<body onload="selectVersion('Branch Build');">
+  <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="//www.googletagmanager.com/ns.html?id=GTM-PMDVKG"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<nav id="main">
+  <div class="container">
+    <div class="row">
+      <div class="navbar navbar-default navbar-openshift" role="navigation">
+        <div class="navbar-header">
+            <a href="#nav-main" class="dropdown-toggle navbar-menu-toggle hidden visible-xs" data-toggle="collapse">
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+            </a>
+          <a class="navbar-brand" href="/"></a>
+        </div>
+        <div id="nav-main" class="navbar-collapse collapse">
+          <ul class="nav navbar-nav">
+            <li id="products" class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="true">
+                Products <span class="fa fa-angle-down"></span>
+              </a>
+              <div class="dropdown-menu">
+                <div class="row flex-column flex-md-row">
+                  <div class="col-xs-12 col-sm-3">
+                    <h3>Overview</h3>
+                    <ul class="nav flex-column">
+                      <li><a target="_blank" href="https://www.openshift.com/products/features/">Features</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/products/pricing/">Pricing</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-xs-12 col-sm-9">
+                    <h3>Featured Products</h3>
+                    <ul class="nav">
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/container-platform/">Red Hat OpenShift Container&nbsp;Platform</a>
+                        <p class="d-none d-md-block">Build, deploy and manage your applications across cloud- and on-premise infrastructure</p>
+                      </li>
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/dedicated/">Red Hat OpenShift Dedicated</a>
+                        <p class="d-none d-md-block">Single-tenant, high-availability Kubernetes clusters in the public cloud</p>
+                      </li>
+
+                      <li>
+                        <a target="_blank" href="https://www.openshift.com/products/online/">Red Hat OpenShift Online</a>
+                        <p class="d-none d-md-block">The fastest way for developers to build, host and scale applications in the public cloud</p>
+                      </li>
+
+                      <li class="nav-item">
+                        <a target="_blank" href="https://www.openshift.com/products/">All products <span class="fa fa-angle-right"></span></a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li id="learn" class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Learn <span class="fa fa-angle-down"></span>
+              </a>
+              <div class="dropdown-menu">
+                <div class="row flex-md-nowrap">
+                  <div class="col-xs-12 col-sm-6">
+                    <h3>Learn</h3>
+                    <ul class="nav">
+                      <li><a target="_blank" href="https://www.openshift.com/learn/what-is-openshift/">What is OpenShift</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/get-started/">Get started</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/partners/">Partners</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/success-stories/">Customer success stories</a></li>
+                      <li><a target="_blank" href="https://blog.openshift.com">Blog</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/resources/">Resources</a></li>
+                    </ul>
+                  </div>
+                  <div class="col-xs-12 col-sm-6">
+                    <h3>Technology Topics</h3>
+                    <ul class="nav">
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/knative/">Knative</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/security/">Security</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/kubernetes/">Kubernetes</a></li>
+                      <li><a target="_blank" href="https://www.openshift.com/learn/topics/service-brokers/">Service Brokers</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Community <span class="fa fa-angle-down"></span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a target="_blank" href="https://commons.openshift.org">OpenShift Commons</a></li>
+                <li><a target="_blank" href="https://www.okd.io">Open Source (OKD)</a></li>
+                <li><a target="_blank" href="https://www.openshift.com/community/programs/startups/">Startups</a></li>
+                <li><a target="_blank" href="https://www.openshift.com/community/programs/grants/">Grants</a></li>
+              </ul>
+            </li>
+
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                Support <span class="fa fa-angle-down"></span>
+              </a>
+              <ul class="dropdown-menu">
+                <li><a target="_blank" href="https://help.openshift.com">Help Center</a></li>
+                <li><a href="https://docs.openshift.com">OpenShift Docs</a></li>
+              </ul>
+            </li>
+
+            <li><a target="_blank" class="nav-sign-up" href="https://www.openshift.com/trial/">Free Trial</a></li>
+
+            <li><a target="_blank" href="https://manage.openshift.com" class="nav-sign-in">Log In <span class="fa fa-angle-right"></span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+  
+  <div class="container">
+    <button id="hc-open-btn" class="open-btn-sm" onclick="openNav()" aria-label="Open"><span class="fa fa-bars" /></button>
+    <ol class="breadcrumb hide-for-print">
+      
+
+      
+
+      
+
+      
+
+      
+        <span>
+          <div class="alert alert-info" role="primary" id="support-info">
+            <strong>Starting on March 12, 2025, OpenShift docs will only be available at <a href="https://docs.redhat.com/en/" style="color: #0C5460 !important" class="link-primary">docs.redhat.com</a>. From that time on, docs.openshift.com links will automatically redirect to their locations on docs.redhat.com.
+            </strong>
+          </div>
+        </span>
+      
+
+      
+
+      
+
+      
+      
+
+      
+
+      
+
+
+      
+
+      
+
+
+      
+
+      
+
+      <li class="sitename">
+        <a href="/">
+          Documentation</a>
+      </li>
+      <li class="hidden-xs active">
+        
+            <a href="https://docs.openshift.com/acs/Branch Build/welcome/index.html">
+              Red Hat Advanced Cluster Security for Kubernetes
+            </a>
+            <select id="version-selector" onchange="versionSelector(this);">
+              <option value="4.6">4.6</option>
+              <option value="4.5">4.5</option>
+              <option value="4.4">4.4</option>
+              <option value="4.3">4.3</option>
+              <option value="4.2">4.2</option>
+              <option value="4.1">4.1</option>
+              <option value="4.0">4.0</option>
+              <option value="3.74">3.74</option>
+              <option value="3.73">3.73</option>
+              <option value="3.72">3.72</option>
+              <option value="3.71">3.71</option>
+              <option value="3.70">3.70</option>
+              <option value="3.69">3.69</option>
+              <option value="3.68">3.68</option>
+              <option value="3.67">3.67</option>
+              <option value="3.66">3.66</option>
+              <option value="3.65">3.65</option>
+            </select>
+        
+      </li>
+      <li class="hidden-xs active">
+        <a href="../release_notes/411-release-notes.html">Release notes</a>
+      </li>
+      
+      
+      <li class="hidden-xs active">
+        Red Hat Advanced Cluster Security for Kubernetes 4.11
+      </li>
+      
+        <span text-align="right" style="float: right !important">
+          <a href="https://github.com/openshift/openshift-docs/commits/rhacs-docs-Branch Build/release_notes/411-release-notes.adoc">
+            <span class="material-icons-outlined" title="Page history">history
+            </span>
+          </a>
+          
+            <a href="https://issues.redhat.com/secure/CreateIssueDetails!init.jspa?pid=12331224&issuetype=1&components=12366876&priority=4&summary=[rhacs-docs-Branch Build]+Issue+in+file+release_notes/411-release-notes.adoc">
+              <span class="material-icons-outlined" title="Open an issue">bug_report
+              </span>
+            </a>
+            <a href="javascript: void(0);" onclick="window.print()">
+              <span class="material-icons-outlined" title="Print page (Save as PDF)">picture_as_pdf</span>
+            </a>
+          
+        </span>
+      
+    </ol>
+    <div class="row row-offcanvas row-offcanvas-left">
+      <div class="col-xs-8 col-sm-3 col-md-3 sidebar sidebar-offcanvas hide-for-print">
+        <div class="row-fluid">
+          <div id="btn-close">
+            <button id="hc-close-btn" onclick="closeNav()" class="close-btn-sm" aria-label="close"><span class="fa fa-times" /></button>
+          </div>
+          <div id="hc-search">
+            <input id="hc-search-input" type="text" aria-label="search">
+            <button id="hc-search-btn" aria-label="search"><span class="fa fa-search" /></button>
+          </div>
+        </div>
+        <ul class="nav nav-sidebar">
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup0"><span id="tgSpan0" class="fa fa-angle-right"></span>About</a>
+      <ul id="topicGroup0" class="collapse  list-unstyled">
+            <li><a class="" href="../welcome/index.html">Welcome</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup1"><span id="tgSpan1" class="fa fa-angle-down"></span>Release notes</a>
+      <ul id="topicGroup1" class="collapse in list-unstyled">
+            <li><a class=" active" href="../release_notes/411-release-notes.html">Red Hat Advanced Cluster Security for Kubernetes 4.11</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup2"><span id="tgSpan2" class="fa fa-angle-right"></span>RHACS Cloud Service</a>
+      <ul id="topicGroup2" class="collapse  list-unstyled">
+            <li><a class="" href="../cloud_service/rhacs-cloud-service-service-description.html">Service description</a></li>
+            <li><a class="" href="../cloud_service/acs-cloud-responsibility-matrix.html">Overview of responsibilities for RHACS Cloud Service</a></li>
+            <li><a class="" href="../cloud_service/acscs-architecture.html">RHACS Cloud Service architecture</a></li>
+            <li><a class="" href="../cloud_service/getting-started-rhacs-cloud-ocp.html">Getting started with RHACS Cloud Service</a></li>
+            <li><a class="" href="../cloud_service/acscs-default-requirements.html">Default resource requirements for RHACS Cloud Service</a></li>
+            <li><a class="" href="../cloud_service/acscs-recommended-requirements.html">Recommended resource requirements for RHACS Cloud Service</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-2-6"><span id="sgSpan-2-6" class="fa fa-caret-right"></span>&nbsp;Setting up RHACS Cloud Service with Red Hat OpenShift secured clusters</a>
+              <ul id="topicSubGroup-2-6" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../cloud_service/installing_cloud_ocp/cloud-create-instance-ocp.html">Creating a RHACS Cloud Service instance on Red Hat Cloud</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_ocp/cloud-ocp-create-project.html">Creating a project on your Red Hat OpenShift secured cluster</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_ocp/init-bundle-cloud-ocp-generate.html">Generating a cluster registration secret or init bundle for secured clusters</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_ocp/init-bundle-cloud-ocp-apply.html">Applying a cluster registration secret or init bundle for secured clusters</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_ocp/cloud-install-operator.html">Installing the RHACS Operator for RHACS Cloud Service</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_ocp/install-secured-cluster-cloud-ocp.html">Installing secured cluster services from RHACS Cloud Service</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_ocp/configuring-the-proxy-for-secured-cluster-services-in-rhacs-cloud-service.html">Configuring the proxy for secured cluster services in RHACS Cloud Service</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_ocp/verify-installation-cloud-ocp.html">Verifying installation of secured clusters</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-2-7"><span id="sgSpan-2-7" class="fa fa-caret-right"></span>&nbsp;Setting up RHACS Cloud Service with Kubernetes secured clusters</a>
+              <ul id="topicSubGroup-2-7" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../cloud_service/installing_cloud_other/cloud-create-instance-other.html">Creating a RHACS Cloud Service instance for Kubernetes clusters</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_other/init-bundle-cloud-other-generate.html">Generating a cluster registration secret or init bundle for Kubernetes secured clusters</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_other/init-bundle-cloud-other-apply.html">Applying a cluster registration secret or init bundle for Kubernetes secured clusters</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_other/install-secured-cluster-cloud-other.html">Installing secured cluster services from RHACS Cloud Service on Kubernetes clusters</a></li>
+                  <li><a class="" href="../cloud_service/installing_cloud_other/verify-installation-cloud-other.html">Verifying installation of secured clusters</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-2-8"><span id="sgSpan-2-8" class="fa fa-caret-right"></span>&nbsp;Upgrading RHACS Cloud Service</a>
+              <ul id="topicSubGroup-2-8" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../cloud_service/upgrading-cloud/upgrade-cloudsvc-operator.html">Upgrading secured clusters in RHACS Cloud Service by using the Operator</a></li>
+                  <li><a class="" href="../cloud_service/upgrading-cloud/upgrade-cloudsvc-helm.html">Upgrading secured clusters in RHACS Cloud Service by using Helm charts</a></li>
+                  <li><a class="" href="../cloud_service/upgrading-cloud/upgrade-cloudsvc-roxctl.html">Upgrading secured clusters in RHACS Cloud Service by using the roxctl CLI</a></li>              </ul>
+            </li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup3"><span id="tgSpan3" class="fa fa-angle-right"></span>Architecture</a>
+      <ul id="topicGroup3" class="collapse  list-unstyled">
+            <li><a class="" href="../architecture/acs-architecture.html">RHACS architecture</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup4"><span id="tgSpan4" class="fa fa-angle-right"></span>Installing</a>
+      <ul id="topicGroup4" class="collapse  list-unstyled">
+            <li><a class="" href="../installing/acs-high-level-overview.html">High-level RHACS installation overview</a></li>
+            <li><a class="" href="../installing/acs-default-requirements.html">Default resource requirements for RHACS</a></li>
+            <li><a class="" href="../installing/acs-recommended-requirements.html">Recommended resource requirements for RHACS</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-4-3"><span id="sgSpan-4-3" class="fa fa-caret-right"></span>&nbsp;Installing RHACS on Red Hat OpenShift</a>
+              <ul id="topicSubGroup-4-3" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../installing/installing_ocp/install-central-ocp.html">Installing Central services for RHACS on Red Hat OpenShift</a></li>
+                  <li><a class="" href="../installing/installing_ocp/install-central-config-options-ocp.html">Configuring Central configuration options for RHACS using the Operator</a></li>
+                  <li><a class="" href="../installing/installing_ocp/init-bundle-ocp.html">Generating and applying a cluster registration secret or init bundle for RHACS on Red Hat OpenShift</a></li>
+                  <li><a class="" href="../installing/installing_ocp/install-secured-cluster-ocp.html">Installing Secured Cluster services for RHACS on Red Hat OpenShift</a></li>
+                  <li><a class="" href="../installing/installing_ocp/install-secured-cluster-config-options-ocp.html">Configuring Secured Cluster services options for RHACS using the Operator</a></li>
+                  <li><a class="" href="../installing/installing_ocp/verify-installation-rhacs-ocp.html">Verifying installation of RHACS on Red Hat OpenShift</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-4-4"><span id="sgSpan-4-4" class="fa fa-caret-right"></span>&nbsp;Installing RHACS on other platforms</a>
+              <ul id="topicSubGroup-4-4" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../installing/installing_other/install-rhacs-other.html">High-level overview of installing RHACS on other platforms</a></li>
+                  <li><a class="" href="../installing/installing_other/install-central-other.html">Installing Central services for RHACS on other platforms</a></li>
+                  <li><a class="" href="../installing/installing_other/init-bundle-other.html">Generating and applying a cluster registration secret or init bundle for RHACS on other platforms</a></li>
+                  <li><a class="" href="../installing/installing_other/install-secured-cluster-other.html">Installing Secured Cluster services for RHACS on other platforms</a></li>
+                  <li><a class="" href="../installing/installing_other/verify-installation-rhacs-other.html">Verifying installation of RHACS on other platforms</a></li>              </ul>
+            </li>
+            <li><a class="" href="../installing/uninstall-acs.html">Uninstalling Red Hat Advanced Cluster Security for Kubernetes</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup5"><span id="tgSpan5" class="fa fa-angle-right"></span>Configuring</a>
+      <ul id="topicGroup5" class="collapse  list-unstyled">
+            <li><a class="" href="../configuration/add-custom-certificates.html">Adding custom certificates</a></li>
+            <li><a class="" href="../configuration/add-trusted-ca.html">Adding trusted certificate authorities</a></li>
+            <li><a class="" href="../configuration/internal-certificate-authority-rotation-for-rhacs.html">Internal certificate authority rotation for RHACS</a></li>
+            <li><a class="" href="../configuration/reissue-internal-certificates.html">Reissuing internal certificates</a></li>
+            <li><a class="" href="../configuration/add-security-notices.html">Adding security notices</a></li>
+            <li><a class="" href="../configuration/customizing-platform-components.html">Customizing platform components</a></li>
+            <li><a class="" href="../configuration/enable-offline-mode.html">Enabling offline mode</a></li>
+            <li><a class="" href="../configuration/enable-alert-data-retention.html">Enabling alert data retention</a></li>
+            <li><a class="" href="../configuration/expose-portal-over-http.html">Exposing the RHACS portal over HTTP</a></li>
+            <li><a class="" href="../configuration/configure-automatic-upgrades.html">Configuring automatic upgrades for manifest-installed secured clusters</a></li>
+            <li><a class="" href="../configuration/configure-inactive-cluster-deletion.html">Configuring automatic removal of nonactive clusters</a></li>
+            <li><a class="" href="../configuration/configure-proxy.html">Configuring a proxy for external network access</a></li>
+            <li><a class="" href="../configuration/generate-diagnostic-bundle.html">Generating a diagnostic bundle</a></li>
+            <li><a class="" href="../configuration/configure-endpoints.html">Configuring endpoints</a></li>
+            <li><a class="" href="../configuration/monitor-acs.html">Monitoring</a></li>
+            <li><a class="" href="../configuration/configure-audit-logging.html">Enabling audit logging</a></li>
+            <li><a class="" href="../configuration/configure-api-token.html">Configuring API tokens</a></li>
+            <li><a class="" href="../configuration/using-rhacs-with-gitops.html">Using RHACS with GitOps</a></li>
+            <li><a class="" href="../configuration/declarative-configuration-using.html">Using declarative configuration</a></li>
+            <li><a class="" href="../configuration/inviting-users-to-your-rhacs-instance.html">Inviting users to your RHACS instance</a></li>
+            <li><a class="" href="../configuration/managing-preview-features.html">Managing preview features</a></li>
+            <li><a class="" href="../configuration/configuring-and-integrating-the-rhacs-plugin-with-red-hat-developer-hub.html">Configuring and integrating the RHACS plugin with Red Hat Developer Hub</a></li>
+            <li><a class="" href="../configuration/accessing-vulnerability-information-in-web-console.html">Accessing vulnerability information in the OpenShift Container Platform web console</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup6"><span id="tgSpan6" class="fa fa-angle-right"></span>Operating</a>
+      <ul id="topicGroup6" class="collapse  list-unstyled">
+            <li><a class="" href="../operating/view-dashboard.html">Viewing the dashboard</a></li>
+            <li><a class="" href="../operating/compliance-operator-rhacs.html">Using Compliance Operator with RHACS</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-6-2"><span id="sgSpan-6-2" class="fa fa-caret-right"></span>&nbsp;Managing compliance</a>
+              <ul id="topicSubGroup-6-2" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../operating/manage-compliance/compliance-feature-overview.html">Compliance feature overview</a></li>
+                  <li><a class="" href="../operating/manage-compliance/using-openshift-compliance.html">Using OpenShift compliance</a></li>              </ul>
+            </li>
+            <li><a class="" href="../operating/evaluate-security-risks.html">Evaluating security risks</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-6-4"><span id="sgSpan-6-4" class="fa fa-caret-right"></span>&nbsp;Using policies to provide security</a>
+              <ul id="topicSubGroup-6-4" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../operating/manage_security_policies/about-security-policies.html">About policies in RHACS</a></li>
+                  <li><a class="" href="../operating/manage_security_policies/use-admission-controller-enforcement.html">Using admission controller enforcement</a></li>
+                  <li><a class="" href="../operating/manage_security_policies/configuring-file-activity-monitoring.html">Configuring file activity monitoring</a></li>
+                  <li><a class="" href="../operating/manage_security_policies/custom-security-policies.html">Creating and modifying security policies</a></li>
+                  <li><a class="" href="../operating/manage_security_policies/managing-policies-as-code.html">Managing policies as code</a></li>
+                  <li><a class="" href="../operating/manage_security_policies/security-policy-reference.html">Security policy reference</a></li>              </ul>
+            </li>
+            <li><a class="" href="../operating/manage-network-policies.html">Managing network policies</a></li>
+            <li><a class="" href="../operating/build-time-network-policy-tools.html">Build-time network policy tools</a></li>
+            <li><a class="" href="../operating/visualizing-external-entities.html">Visualizing external entities</a></li>
+            <li><a class="" href="../operating/using-collector-runtime-configuration.html">Using Collector runtime configuration</a></li>
+            <li><a class="" href="../operating/audit-listening-endpoints.html">Auditing listening endpoints</a></li>
+            <li><a class="" href="../operating/review-cluster-configuration.html">Reviewing cluster configuration</a></li>
+            <li><a class="" href="../operating/examine-images-for-vulnerabilities.html">Examining images for vulnerabilities</a></li>
+            <li><a class="" href="../operating/verify-image-signatures.html">Verifying image signatures</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-6-13"><span id="sgSpan-6-13" class="fa fa-caret-right"></span>&nbsp;Managing vulnerabilities</a>
+              <ul id="topicSubGroup-6-13" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../operating/manage-vulnerabilities/vulnerability-management.html">Vulnerability management overview</a></li>
+                  <li><a class="" href="../operating/manage-vulnerabilities/common-vuln-management-tasks.html">Viewing and addressing vulnerabilities</a></li>
+                  <li><a class="" href="../operating/manage-vulnerabilities/vulnerability-reporting.html">Vulnerability reporting</a></li>
+                  <li><a class="" href="../operating/manage-vulnerabilities/vulnerability-management-dashboard.html">Using the vulnerability management dashboard (deprecated)</a></li>
+                  <li><a class="" href="../operating/manage-vulnerabilities/scan-rhcos-node-host.html">Scanning RHCOS node hosts</a></li>
+                  <li><a class="" href="../operating/manage-vulnerabilities/scanner-generate-sbom.html">Generating SBOMs from scanned images</a></li>              </ul>
+            </li>
+            <li><a class="" href="../operating/respond-to-violations.html">Responding to violations</a></li>
+            <li><a class="" href="../operating/create-use-collections.html">Using deployment collections</a></li>
+            <li><a class="" href="../operating/search-filter.html">Searching and filtering</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-6-17"><span id="sgSpan-6-17" class="fa fa-caret-right"></span>&nbsp;Managing user access</a>
+              <ul id="topicSubGroup-6-17" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../operating/manage-user-access/manage-role-based-access-control-3630.html">Managing RBAC in Red Hat Advanced Cluster Security for Kubernetes</a></li>
+                  <li><a class="" href="../operating/manage-user-access/enable-pki-authentication.html">Enabling PKI authentication</a></li>
+                  <li><a class="" href="../operating/manage-user-access/understanding-authentication-providers.html">Understanding authentication providers</a></li>
+                <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubSubGroup-6-17-3"><span id="ssgSpan-6-17-3" class="fa fa-caret-right"></span>&nbsp;Configuring identity providers</a>
+                  <ul id="topicSubSubGroup-6-17-3" class="nav-tertiary list-unstyled collapse">
+
+                    <li><a class="" href="../operating/manage-user-access/configuring-identity-providers/configure-okta-identity-cloud.html" style="padding-left: 70px;">Configuring Okta Identity Cloud as a SAML 2.0 identity provider</a></li>
+                    <li><a class="" href="../operating/manage-user-access/configuring-identity-providers/configure-google-workspace-identity.html" style="padding-left: 70px;">Configuring Google Workspace as an OIDC identity provider</a></li>
+                    <li><a class="" href="../operating/manage-user-access/configuring-identity-providers/configure-ocp-oauth.html" style="padding-left: 70px;">Configuring OpenShift Container Platform OAuth server as an identity provider</a></li>
+                    <li><a class="" href="../operating/manage-user-access/configuring-identity-providers/connecting-azure-ad-to-rhacs-using-sso-configuration.html" style="padding-left: 70px;">Connecting Azure AD to RHACS using SSO configuration</a></li>                  </ul>
+                  </li>
+
+                  <li><a class="" href="../operating/manage-user-access/remove-admin-user.html">Removing the admin user</a></li>
+                  <li><a class="" href="../operating/manage-user-access/configure-short-lived-access.html">Configuring short-lived access</a></li>
+                  <li><a class="" href="../operating/manage-user-access/understanding-multi-tenancy.html">Understanding multi-tenancy</a></li>              </ul>
+            </li>
+            <li><a class="" href="../operating/use-system-health-dashboard.html">Using the system health dashboard</a></li>
+            <li><a class="" href="../operating/using-the-administration-events-page.html">Using the administration events page</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup7"><span id="tgSpan7" class="fa fa-angle-right"></span>Integrating</a>
+      <ul id="topicGroup7" class="collapse  list-unstyled">
+            <li><a class="" href="../integration/integrate-with-image-registries.html">Integrating with image registries</a></li>
+            <li><a class="" href="../integration/integrate-with-ci-systems.html">Integrating with CI systems</a></li>
+            <li><a class="" href="../integration/integrate-with-pagerduty.html">Integrating with PagerDuty</a></li>
+            <li><a class="" href="../integration/integrate-with-slack.html">Integrating with Slack</a></li>
+            <li><a class="" href="../integration/integrate-using-generic-webhooks.html">Integrating by using generic webhooks</a></li>
+            <li><a class="" href="../integration/integrate-with-qradar.html">Integrating with QRadar</a></li>
+            <li><a class="" href="../integration/integrate-with-servicenow.html">Integrating with ServiceNow</a></li>
+            <li><a class="" href="../integration/integrate-with-sumologic.html">Integrating with Sumo Logic</a></li>
+            <li><a class="" href="../integration/integrate-with-google-cloud-storage.html">Integrating with Google Cloud Storage</a></li>
+            <li><a class="" href="../integration/integrate-using-syslog-protocol.html">Integrating by using the syslog protocol</a></li>
+            <li><a class="" href="../integration/integrate-with-amazon-s3.html">Integrating with Amazon S3</a></li>
+            <li><a class="" href="../integration/integrate-with-s3-api-compatible-services.html">Integrating with S3 API compatible services</a></li>
+            <li><a class="" href="../integration/integrate-with-google-cloud-scc.html">Integrating with Google Cloud Security Command Center</a></li>
+            <li><a class="" href="../integration/integrate-with-splunk.html">Integrating with Splunk</a></li>
+            <li><a class="" href="../integration/integrate-with-image-vulnerability-scanners.html">Integrating with image vulnerability scanners</a></li>
+            <li><a class="" href="../integration/integrate-with-jira.html">Integrating with Jira</a></li>
+            <li><a class="" href="../integration/integrate-with-email.html">Integrating with email</a></li>
+            <li><a class="" href="../integration/integrate-with-cloud-management-platforms.html">Integrating with cloud management platforms</a></li>
+            <li><a class="" href="../integration/integrate-using-short-lived-tokens.html">Integrating using short-lived tokens</a></li>
+            <li><a class="" href="../integration/integrating-with-microsoft-sentinel-notifier.html">Integrating with Microsoft Sentinel notifier</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup8"><span id="tgSpan8" class="fa fa-angle-right"></span>Backup and restore</a>
+      <ul id="topicGroup8" class="collapse  list-unstyled">
+            <li><a class="" href="../backup_and_restore/backing-up-acs.html">Backing up Red Hat Advanced Cluster Security for Kubernetes</a></li>
+            <li><a class="" href="../backup_and_restore/restore-acs.html">Restoring from a backup</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup9"><span id="tgSpan9" class="fa fa-angle-right"></span>Upgrading</a>
+      <ul id="topicGroup9" class="collapse  list-unstyled">
+            <li><a class="" href="../upgrading/upgrade-operator.html">Upgrading using the Operator</a></li>
+            <li><a class="" href="../upgrading/upgrade-helm.html">Upgrading using Helm charts</a></li>
+            <li><a class="" href="../upgrading/upgrade-roxctl.html">Upgrading using the roxctl CLI</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup10"><span id="tgSpan10" class="fa fa-angle-right"></span>roxctl CLI</a>
+      <ul id="topicGroup10" class="collapse  list-unstyled">
+            <li><a class="" href="../cli/installing-the-roxctl-cli.html">Installing the roxctl CLI</a></li>
+            <li><a class="" href="../cli/using-the-roxctl-cli.html">Using the roxctl CLI</a></li>
+            <li><a class="" href="../cli/managing-secured-clusters.html">Managing secured clusters</a></li>
+            <li><a class="" href="../cli/checking-policy-compliance.html">Checking policy compliance</a></li>
+            <li><a class="" href="../cli/debugging-issues.html">Debugging issues</a></li>
+            <li><a class="" href="../cli/image-scanning-by-using-the-roxctl-cli.html">Image scanning by using the roxctl CLI</a></li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-10-6"><span id="sgSpan-10-6" class="fa fa-caret-right"></span>&nbsp;roxctl CLI command reference</a>
+              <ul id="topicSubGroup-10-6" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../cli/command-reference/roxctl.html">roxctl</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-central.html">roxctl central</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-cluster.html">roxctl cluster</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-collector.html">roxctl collector</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-completion.html">roxctl completion</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-declarative-config.html">roxctl declarative-config</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-deployment.html">roxctl deployment</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-helm.html">roxctl helm</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-image.html">roxctl image</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-netpol.html">roxctl netpol</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-scanner.html">roxctl scanner</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-sensor.html">roxctl sensor</a></li>
+                  <li><a class="" href="../cli/command-reference/roxctl-version.html">roxctl version</a></li>              </ul>
+            </li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup11"><span id="tgSpan11" class="fa fa-angle-right"></span>Troubleshooting Collector</a>
+      <ul id="topicGroup11" class="collapse  list-unstyled">
+            <li><a class="" href="../troubleshooting/retrieving-and-analyzing-the-collector-logs-and-pod-status.html">Retrieving and analyzing the Collector logs and pod status</a></li>
+            <li><a class="" href="../troubleshooting/commonly-occurring-error-conditions.html">Commonly occurring error conditions</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup12"><span id="tgSpan12" class="fa fa-angle-right"></span>Troubleshooting Central</a>
+      <ul id="topicGroup12" class="collapse  list-unstyled">
+            <li><a class="" href="../troubleshooting_central/backing-up-central-database-by-using-the-roxctl-cli.html">Backing up Central database by using the roxctl CLI</a></li>
+            <li><a class="" href="../troubleshooting_central/restoring-central-database-by-using-the-roxctl-cli.html">Restoring Central database by using the roxctl CLI</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup13"><span id="tgSpan13" class="fa fa-angle-right"></span>Telemetry</a>
+      <ul id="topicGroup13" class="collapse  list-unstyled">
+            <li><a class="" href="../telemetry/about-telemetry.html">About Telemetry</a></li>
+            <li><a class="" href="../telemetry/opting-out-of-telemetry.html">Opting out of Telemetry</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup14"><span id="tgSpan14" class="fa fa-angle-right"></span>Support</a>
+      <ul id="topicGroup14" class="collapse  list-unstyled">
+            <li><a class="" href="../support/getting-support.html">Getting support for Red Hat Advanced Cluster Security for Kubernetes</a></li>
+      </ul>
+    </li>
+    <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicGroup15"><span id="tgSpan15" class="fa fa-angle-right"></span>API reference</a>
+      <ul id="topicGroup15" class="collapse  list-unstyled">
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-0"><span id="sgSpan-15-0" class="fa fa-caret-right"></span>&nbsp;Administration Event Service</a>
+              <ul id="topicSubGroup-15-0" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/AdministrationEventService/AdministrationEventService.html">Administration Event Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-1"><span id="sgSpan-15-1" class="fa fa-caret-right"></span>&nbsp;Administration Usage Service</a>
+              <ul id="topicSubGroup-15-1" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/AdministrationUsageService/AdministrationUsageService.html">Administration Usage Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-2"><span id="sgSpan-15-2" class="fa fa-caret-right"></span>&nbsp;Alert Service</a>
+              <ul id="topicSubGroup-15-2" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/AlertService/AlertService.html">Alert Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-3"><span id="sgSpan-15-3" class="fa fa-caret-right"></span>&nbsp;APIToken Service</a>
+              <ul id="topicSubGroup-15-3" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/APITokenService/APITokenService.html">A P I Token Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-4"><span id="sgSpan-15-4" class="fa fa-caret-right"></span>&nbsp;Auth Provider Service</a>
+              <ul id="topicSubGroup-15-4" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/AuthProviderService/AuthProviderService.html">Auth Provider Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-5"><span id="sgSpan-15-5" class="fa fa-caret-right"></span>&nbsp;Auth Service</a>
+              <ul id="topicSubGroup-15-5" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/AuthService/AuthService.html">Auth Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-6"><span id="sgSpan-15-6" class="fa fa-caret-right"></span>&nbsp;Base Image Service V2</a>
+              <ul id="topicSubGroup-15-6" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/BaseImageServiceV2/BaseImageServiceV2.html">Base Image Service V2</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-7"><span id="sgSpan-15-7" class="fa fa-caret-right"></span>&nbsp;Central Health Service</a>
+              <ul id="topicSubGroup-15-7" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/CentralHealthService/CentralHealthService.html">Central Health Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-8"><span id="sgSpan-15-8" class="fa fa-caret-right"></span>&nbsp;Cloud Sources Service</a>
+              <ul id="topicSubGroup-15-8" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/CloudSourcesService/CloudSourcesService.html">Cloud Sources Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-9"><span id="sgSpan-15-9" class="fa fa-caret-right"></span>&nbsp;Cluster CVEService</a>
+              <ul id="topicSubGroup-15-9" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ClusterCVEService/ClusterCVEService.html">Cluster C V E Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-10"><span id="sgSpan-15-10" class="fa fa-caret-right"></span>&nbsp;Cluster Init Service</a>
+              <ul id="topicSubGroup-15-10" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ClusterInitService/ClusterInitService.html">Cluster Init Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-11"><span id="sgSpan-15-11" class="fa fa-caret-right"></span>&nbsp;Clusters Service</a>
+              <ul id="topicSubGroup-15-11" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ClustersService/ClustersService.html">Clusters Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-12"><span id="sgSpan-15-12" class="fa fa-caret-right"></span>&nbsp;Collection Service</a>
+              <ul id="topicSubGroup-15-12" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/CollectionService/CollectionService.html">Collection Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-13"><span id="sgSpan-15-13" class="fa fa-caret-right"></span>&nbsp;Compliance Integration Service</a>
+              <ul id="topicSubGroup-15-13" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ComplianceIntegrationService/ComplianceIntegrationService.html">Compliance Integration Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-14"><span id="sgSpan-15-14" class="fa fa-caret-right"></span>&nbsp;Compliance Management Service</a>
+              <ul id="topicSubGroup-15-14" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ComplianceManagementService/ComplianceManagementService.html">Compliance Management Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-15"><span id="sgSpan-15-15" class="fa fa-caret-right"></span>&nbsp;Compliance Profile Service</a>
+              <ul id="topicSubGroup-15-15" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ComplianceProfileService/ComplianceProfileService.html">Compliance Profile Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-16"><span id="sgSpan-15-16" class="fa fa-caret-right"></span>&nbsp;Compliance Results Service</a>
+              <ul id="topicSubGroup-15-16" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ComplianceResultsService/ComplianceResultsService.html">Compliance Results Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-17"><span id="sgSpan-15-17" class="fa fa-caret-right"></span>&nbsp;Compliance Results Stats Service</a>
+              <ul id="topicSubGroup-15-17" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ComplianceResultsStatsService/ComplianceResultsStatsService.html">Compliance Results Stats Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-18"><span id="sgSpan-15-18" class="fa fa-caret-right"></span>&nbsp;Compliance Rule Service</a>
+              <ul id="topicSubGroup-15-18" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ComplianceRuleService/ComplianceRuleService.html">Compliance Rule Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-19"><span id="sgSpan-15-19" class="fa fa-caret-right"></span>&nbsp;Compliance Scan Configuration Service</a>
+              <ul id="topicSubGroup-15-19" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ComplianceScanConfigurationService/ComplianceScanConfigurationService.html">Compliance Scan Configuration Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-20"><span id="sgSpan-15-20" class="fa fa-caret-right"></span>&nbsp;Compliance Service</a>
+              <ul id="topicSubGroup-15-20" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ComplianceService/ComplianceService.html">Compliance Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-21"><span id="sgSpan-15-21" class="fa fa-caret-right"></span>&nbsp;Config Service</a>
+              <ul id="topicSubGroup-15-21" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ConfigService/ConfigService.html">Config Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-22"><span id="sgSpan-15-22" class="fa fa-caret-right"></span>&nbsp;Credential Expiry Service</a>
+              <ul id="topicSubGroup-15-22" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/CredentialExpiryService/CredentialExpiryService.html">Credential Expiry Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-23"><span id="sgSpan-15-23" class="fa fa-caret-right"></span>&nbsp;DBService</a>
+              <ul id="topicSubGroup-15-23" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/DBService/DBService.html">D B Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-24"><span id="sgSpan-15-24" class="fa fa-caret-right"></span>&nbsp;Debug Service</a>
+              <ul id="topicSubGroup-15-24" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/DebugService/DebugService.html">Debug Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-25"><span id="sgSpan-15-25" class="fa fa-caret-right"></span>&nbsp;Declarative Config Health Service</a>
+              <ul id="topicSubGroup-15-25" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/DeclarativeConfigHealthService/DeclarativeConfigHealthService.html">Declarative Config Health Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-26"><span id="sgSpan-15-26" class="fa fa-caret-right"></span>&nbsp;Delegated Registry Config Service</a>
+              <ul id="topicSubGroup-15-26" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/DelegatedRegistryConfigService/DelegatedRegistryConfigService.html">Delegated Registry Config Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-27"><span id="sgSpan-15-27" class="fa fa-caret-right"></span>&nbsp;Deployment Service</a>
+              <ul id="topicSubGroup-15-27" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/DeploymentService/DeploymentService.html">Deployment Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-28"><span id="sgSpan-15-28" class="fa fa-caret-right"></span>&nbsp;Detection Service</a>
+              <ul id="topicSubGroup-15-28" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/DetectionService/DetectionService.html">Detection Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-29"><span id="sgSpan-15-29" class="fa fa-caret-right"></span>&nbsp;Discovered Clusters Service</a>
+              <ul id="topicSubGroup-15-29" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/DiscoveredClustersService/DiscoveredClustersService.html">Discovered Clusters Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-30"><span id="sgSpan-15-30" class="fa fa-caret-right"></span>&nbsp;External Backup Service</a>
+              <ul id="topicSubGroup-15-30" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ExternalBackupService/ExternalBackupService.html">External Backup Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-31"><span id="sgSpan-15-31" class="fa fa-caret-right"></span>&nbsp;Feature Flag Service</a>
+              <ul id="topicSubGroup-15-31" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/FeatureFlagService/FeatureFlagService.html">Feature Flag Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-32"><span id="sgSpan-15-32" class="fa fa-caret-right"></span>&nbsp;Group Service</a>
+              <ul id="topicSubGroup-15-32" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/GroupService/GroupService.html">Group Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-33"><span id="sgSpan-15-33" class="fa fa-caret-right"></span>&nbsp;GRPCPreferences Service</a>
+              <ul id="topicSubGroup-15-33" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/GRPCPreferencesService/GRPCPreferencesService.html">G R P C Preferences Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-34"><span id="sgSpan-15-34" class="fa fa-caret-right"></span>&nbsp;Image Integration Service</a>
+              <ul id="topicSubGroup-15-34" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ImageIntegrationService/ImageIntegrationService.html">Image Integration Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-35"><span id="sgSpan-15-35" class="fa fa-caret-right"></span>&nbsp;Image Service</a>
+              <ul id="topicSubGroup-15-35" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ImageService/ImageService.html">Image Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-36"><span id="sgSpan-15-36" class="fa fa-caret-right"></span>&nbsp;Integration Health Service</a>
+              <ul id="topicSubGroup-15-36" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/IntegrationHealthService/IntegrationHealthService.html">Integration Health Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-37"><span id="sgSpan-15-37" class="fa fa-caret-right"></span>&nbsp;Listening Endpoints Service</a>
+              <ul id="topicSubGroup-15-37" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ListeningEndpointsService/ListeningEndpointsService.html">Listening Endpoints Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-38"><span id="sgSpan-15-38" class="fa fa-caret-right"></span>&nbsp;Metadata Service</a>
+              <ul id="topicSubGroup-15-38" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/MetadataService/MetadataService.html">Metadata Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-39"><span id="sgSpan-15-39" class="fa fa-caret-right"></span>&nbsp;Mitre Attack Service</a>
+              <ul id="topicSubGroup-15-39" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/MitreAttackService/MitreAttackService.html">Mitre Attack Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-40"><span id="sgSpan-15-40" class="fa fa-caret-right"></span>&nbsp;Namespace Service</a>
+              <ul id="topicSubGroup-15-40" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/NamespaceService/NamespaceService.html">Namespace Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-41"><span id="sgSpan-15-41" class="fa fa-caret-right"></span>&nbsp;Network Baseline Service</a>
+              <ul id="topicSubGroup-15-41" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/NetworkBaselineService/NetworkBaselineService.html">Network Baseline Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-42"><span id="sgSpan-15-42" class="fa fa-caret-right"></span>&nbsp;Network Graph Service</a>
+              <ul id="topicSubGroup-15-42" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/NetworkGraphService/NetworkGraphService.html">Network Graph Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-43"><span id="sgSpan-15-43" class="fa fa-caret-right"></span>&nbsp;Network Policy Service</a>
+              <ul id="topicSubGroup-15-43" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/NetworkPolicyService/NetworkPolicyService.html">Network Policy Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-44"><span id="sgSpan-15-44" class="fa fa-caret-right"></span>&nbsp;Node CVEService</a>
+              <ul id="topicSubGroup-15-44" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/NodeCVEService/NodeCVEService.html">Node C V E Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-45"><span id="sgSpan-15-45" class="fa fa-caret-right"></span>&nbsp;Node Service</a>
+              <ul id="topicSubGroup-15-45" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/NodeService/NodeService.html">Node Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-46"><span id="sgSpan-15-46" class="fa fa-caret-right"></span>&nbsp;Notifier Service</a>
+              <ul id="topicSubGroup-15-46" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/NotifierService/NotifierService.html">Notifier Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-47"><span id="sgSpan-15-47" class="fa fa-caret-right"></span>&nbsp;Ping Service</a>
+              <ul id="topicSubGroup-15-47" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/PingService/PingService.html">Ping Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-48"><span id="sgSpan-15-48" class="fa fa-caret-right"></span>&nbsp;Pod Service</a>
+              <ul id="topicSubGroup-15-48" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/PodService/PodService.html">Pod Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-49"><span id="sgSpan-15-49" class="fa fa-caret-right"></span>&nbsp;Policy Category Service</a>
+              <ul id="topicSubGroup-15-49" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/PolicyCategoryService/PolicyCategoryService.html">Policy Category Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-50"><span id="sgSpan-15-50" class="fa fa-caret-right"></span>&nbsp;Policy Service</a>
+              <ul id="topicSubGroup-15-50" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/PolicyService/PolicyService.html">Policy Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-51"><span id="sgSpan-15-51" class="fa fa-caret-right"></span>&nbsp;Probe Upload Service</a>
+              <ul id="topicSubGroup-15-51" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ProbeUploadService/ProbeUploadService.html">Probe Upload Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-52"><span id="sgSpan-15-52" class="fa fa-caret-right"></span>&nbsp;Process Baseline Service</a>
+              <ul id="topicSubGroup-15-52" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ProcessBaselineService/ProcessBaselineService.html">Process Baseline Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-53"><span id="sgSpan-15-53" class="fa fa-caret-right"></span>&nbsp;Process Service</a>
+              <ul id="topicSubGroup-15-53" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ProcessService/ProcessService.html">Process Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-54"><span id="sgSpan-15-54" class="fa fa-caret-right"></span>&nbsp;Rbac Service</a>
+              <ul id="topicSubGroup-15-54" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/RbacService/RbacService.html">Rbac Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-55"><span id="sgSpan-15-55" class="fa fa-caret-right"></span>&nbsp;Report Configuration Service</a>
+              <ul id="topicSubGroup-15-55" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ReportConfigurationService/ReportConfigurationService.html">Report Configuration Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-56"><span id="sgSpan-15-56" class="fa fa-caret-right"></span>&nbsp;Report Service</a>
+              <ul id="topicSubGroup-15-56" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ReportService/ReportService.html">Report Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-57"><span id="sgSpan-15-57" class="fa fa-caret-right"></span>&nbsp;Role Service</a>
+              <ul id="topicSubGroup-15-57" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/RoleService/RoleService.html">Role Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-58"><span id="sgSpan-15-58" class="fa fa-caret-right"></span>&nbsp;Search Service</a>
+              <ul id="topicSubGroup-15-58" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/SearchService/SearchService.html">Search Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-59"><span id="sgSpan-15-59" class="fa fa-caret-right"></span>&nbsp;Secret Service</a>
+              <ul id="topicSubGroup-15-59" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/SecretService/SecretService.html">Secret Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-60"><span id="sgSpan-15-60" class="fa fa-caret-right"></span>&nbsp;Sensor Upgrade Service</a>
+              <ul id="topicSubGroup-15-60" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/SensorUpgradeService/SensorUpgradeService.html">Sensor Upgrade Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-61"><span id="sgSpan-15-61" class="fa fa-caret-right"></span>&nbsp;Service Account Service</a>
+              <ul id="topicSubGroup-15-61" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ServiceAccountService/ServiceAccountService.html">Service Account Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-62"><span id="sgSpan-15-62" class="fa fa-caret-right"></span>&nbsp;Service Identity Service</a>
+              <ul id="topicSubGroup-15-62" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/ServiceIdentityService/ServiceIdentityService.html">Service Identity Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-63"><span id="sgSpan-15-63" class="fa fa-caret-right"></span>&nbsp;Signature Integration Service</a>
+              <ul id="topicSubGroup-15-63" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/SignatureIntegrationService/SignatureIntegrationService.html">Signature Integration Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-64"><span id="sgSpan-15-64" class="fa fa-caret-right"></span>&nbsp;Telemetry Service</a>
+              <ul id="topicSubGroup-15-64" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/TelemetryService/TelemetryService.html">Telemetry Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-65"><span id="sgSpan-15-65" class="fa fa-caret-right"></span>&nbsp;User Service</a>
+              <ul id="topicSubGroup-15-65" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/UserService/UserService.html">User Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-66"><span id="sgSpan-15-66" class="fa fa-caret-right"></span>&nbsp;Virtual Machine Service</a>
+              <ul id="topicSubGroup-15-66" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/VirtualMachineService/VirtualMachineService.html">Virtual Machine Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-67"><span id="sgSpan-15-67" class="fa fa-caret-right"></span>&nbsp;Virtual Machine V2Service</a>
+              <ul id="topicSubGroup-15-67" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/VirtualMachineV2Service/VirtualMachineV2Service.html">Virtual Machine V2 Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-68"><span id="sgSpan-15-68" class="fa fa-caret-right"></span>&nbsp;Vulnerability Exception Service</a>
+              <ul id="topicSubGroup-15-68" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/VulnerabilityExceptionService/VulnerabilityExceptionService.html">Vulnerability Exception Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-69"><span id="sgSpan-15-69" class="fa fa-caret-right"></span>&nbsp;Vuln Mgmt Service</a>
+              <ul id="topicSubGroup-15-69" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/VulnMgmtService/VulnMgmtService.html">Vuln Mgmt Service</a></li>              </ul>
+            </li>
+            <li class="nav-header"><a class="" href="javascript:void(0);" data-toggle="collapse" data-target="#topicSubGroup-15-70"><span id="sgSpan-15-70" class="fa fa-caret-right"></span>&nbsp;Common Object Reference</a>
+              <ul id="topicSubGroup-15-70" class="nav-tertiary list-unstyled collapse">
+
+                  <li><a class="" href="../rest_api/CommonObjectReference/CommonObjectReference.html">Common Object Reference</a></li>              </ul>
+            </li>
+      </ul>
+    </li>
+</ul>
+      </div>
+      <div id="hc-search-modal">
+        <div id="hc-modal-content">
+          <span id="hc-modal-close">&times;</span>
+          <div id="hc-search-results-wrapper">
+            <div id="hc-search-results"></div>
+            <div id="hc-search-progress-indicator" class="text-center search-progress-indicator"><i class="fa fa-circle-o-notch fa-spin" style="font-size:42px"></i></div>
+            <div class="text-center">
+              <button id="hc-search-more-btn">Show more results</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="print-logo" style="display:none;">
+        <img src="https://www.redhat.com/cms/managed-files/Logo-Red_Hat-OpenShift-A-Standard-RGB_0_0.svg" alt="print logo"/>
+      </div>
+      <div class="col-xs-12 col-sm-9 col-md-9 main">
+        <div class="page-header">
+          <h1>
+            Red&#160;Hat Advanced Cluster Security for Kubernetes 4.11
+          </h1>
+        </div>
+        
+        
+        <div id="preamble">
+<div class="sectionbody">
+<div id="toc" class="toc">
+<div id="toctitle" class="title"></div>
+<ul class="sectlevel1">
+<li><a href="#release-dates-411_release-notes-411">Release dates</a></li>
+<li><a href="#about-this-release-411_release-notes-411">About release 4.11</a></li>
+<li><a href="#new-features_release-notes-411">New features</a>
+<ul class="sectlevel2">
+<li><a href="#enhanced-vulnerability-management-reporting_release-notes-411">Enhanced vulnerability management reporting</a></li>
+<li><a href="#red-hat-hardened-image-scanning_release-notes-411">Red Hat hardened image scanning</a>
+<ul class="sectlevel3">
+<li><a href="#known-issue-hummingbird-scan_release-notes-411">Known issue as of July 15, 2026</a></li>
+</ul>
+</li>
+<li><a href="#policy-scope-cluster-namespace-labels_release-notes-411">Policy scope support for cluster and namespace labels</a></li>
+<li><a href="#policy-detection-enforcement-oc-debug-pods-attach_release-notes-411">Policy-based detection and enforcement for oc debug and pods attach operations</a></li>
+<li><a href="#compliance-operator-tailored-profiles-scheduling_release-notes-411">Support for Compliance Operator tailored profiles scheduling and maintenance</a></li>
+<li><a href="#splunk-integration-improvements_release-notes-411">Splunk integration improvements</a></li>
+</ul>
+</li>
+<li><a href="#performance-operations_release-notes-411">Performance and operations</a>
+<ul class="sectlevel2">
+<li><a href="#image-data-model-refactoring-technical-details_release-notes-411">Image scan accuracy</a></li>
+<li><a href="#lightweight-runtime-data-collection_release-notes-411">Lightweight runtime data collection</a></li>
+<li><a href="#faster-admission-controller_release-notes-411">Faster admission controller</a></li>
+<li><a href="#api-list-performance-optimizations_release-notes-411">API list performance optimizations</a></li>
+<li><a href="#ubi9-minimal-migration_release-notes-411">Migration to UBI 9 minimal base images</a></li>
+<li><a href="#installation-method-consolidation-operator-based_release-notes-411">Installation method consolidation to Operator-based deployment</a></li>
+<li><a href="#cluster-registration-secrets-improvements_release-notes-411">Cluster registration secrets improvements</a></li>
+</ul>
+</li>
+<li><a href="#technology-preview-features_release-notes-411">Technology Preview features</a>
+<ul class="sectlevel2">
+<li><a href="#init-container-vulnerability-scanning-technology-preview_release-notes-411">Init container vulnerability scanning</a></li>
+<li><a href="#dynamic-path-support-for-file-activity-monitoring_release-notes-411">Dynamic path support for file activity monitoring</a></li>
+<li><a href="#policy-differentiation-cve-origin-base-application-layers-technology-preview_release-notes-411">Policy differentiation for CVE origin from base images or application layers</a></li>
+</ul>
+</li>
+<li><a href="#technology-preview-to-ga_release-notes-411">Technology Preview features promoted to General Availability</a>
+<ul class="sectlevel2">
+<li><a href="#rhacs-vulnerability-management-openshift-console-plugin-ga_release-notes-411">RHACS vulnerability management in OpenShift console plugin</a></li>
+<li><a href="#base-image-ga_release-notes-411">Standardized base image definition and layer detection</a></li>
+</ul>
+</li>
+<li><a href="#notable-technical-changes-411_release-notes-411">Notable technical changes</a></li>
+<li><a href="#deprecated-and-removed-features-411_release-notes-411">Deprecated and removed features</a></li>
+<li><a href="#known-issues-411_release-notes-411">Known issues in version 4.11</a></li>
+<li><a href="#bug-fixes-in-version-411_release-notes-411">Bug fixes in version 4.11</a></li>
+<li><a href="#about-this-release-4111_release-notes-411">About release 4.11.1</a>
+<ul class="sectlevel2">
+<li><a href="#bug-fixes-in-version-4111_release-notes-411">Bug fixes and security updates in version 4.11.1</a></li>
+</ul>
+</li>
+<li><a href="#about-this-release-4112_release-notes-411">About release 4.11.2</a>
+<ul class="sectlevel2">
+<li><a href="#bug-fixes-in-version-4112_release-notes-411">Bug fixes and security updates in version 4.11.2</a></li>
+</ul>
+</li>
+<li><a href="#about-this-release-4113_release-notes-411">About release 4.11.3</a>
+<ul class="sectlevel2">
+<li><a href="#bug-fixes-in-version-4113_release-notes-411">Bug fixes and security updates in version 4.11.3</a></li>
+</ul>
+</li>
+<li><a href="#about-this-release-4114_release-notes-411">About release 4.11.4</a>
+<ul class="sectlevel2">
+<li><a href="#bug-fixes-in-version-4114_release-notes-411">Bug fixes and security updates in version 4.11.4</a></li>
+</ul>
+</li>
+<li><a href="#about-this-release-4115_release-notes-411">About release 4.11.5</a>
+<ul class="sectlevel2">
+<li><a href="#bug-fixes-in-version-4115_release-notes-411">Bug fixes and security updates in version 4.11.5</a></li>
+</ul>
+</li>
+<li><a href="#about-this-release-4116_release-notes-411">About release 4.11.6</a>
+<ul class="sectlevel2">
+<li><a href="#bug-fixes-in-version-4116_release-notes-411">Bug fixes and security updates in version 4.11.6</a></li>
+</ul>
+</li>
+<li><a href="#about-this-release-4117_release-notes-411">About release 4.11.7</a>
+<ul class="sectlevel2">
+<li><a href="#bug-fixes-in-version-4117_release-notes-411">Bug fixes and security updates in version 4.11.7</a></li>
+</ul>
+</li>
+<li><a href="#about-this-release-4118_release-notes-411">About release 4.11.8</a>
+<ul class="sectlevel2">
+<li><a href="#bug-fixes-in-version-4118_release-notes-411">Bug fixes and security updates in version 4.11.8</a></li>
+</ul>
+</li>
+<li><a href="#image-versions_release-notes-411">Image versions</a></li>
+</ul>
+</div>
+<div class="paragraph _abstract">
+<p>Red&#160;Hat Advanced Cluster Security for Kubernetes (RHACS) is an enterprise-ready, Kubernetes-native container security solution that protects your vital applications across the build, deploy, and runtime stages of the application lifecycle.</p>
+</div>
+<div class="paragraph">
+<p>RHACS deploys into your infrastructure and integrates with your DevOps tools and workflows. This integration provides better security and compliance, enabling DevOps and InfoSec teams to operationalize security.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="release-dates-411_release-notes-411"><a class="anchor" href="#release-dates-411_release-notes-411"></a>Release dates</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>Review the official release dates and update schedule for RHACS 4.11.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 1. Release dates</caption>
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">RHACS version</th>
+<th class="tableblock halign-left valign-top">Released on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>4.11.0</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">15 June 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>4.11.1</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7 July 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>4.11.2</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">30 July 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>4.11.3</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">25 August 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>4.11.4</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">15 September 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>4.11.5</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">12 October 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>4.11.6</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">20 October 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>4.11.7</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4 November 2026</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>4.11.8</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1 December 2026</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect1">
+<h2 id="about-this-release-411_release-notes-411"><a class="anchor" href="#about-this-release-411_release-notes-411"></a>About release 4.11</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>RHACS 4.11 includes new features, improvements, and updates.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="new-features_release-notes-411"><a class="anchor" href="#new-features_release-notes-411"></a>New features</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>This release adds new features and enhanced functionality for existing features.</p>
+</div>
+<div class="sect2">
+<h3 id="enhanced-vulnerability-management-reporting_release-notes-411"><a class="anchor" href="#enhanced-vulnerability-management-reporting_release-notes-411"></a>Enhanced vulnerability management reporting</h3>
+<div class="paragraph _abstract">
+<p>This update includes enhancements in vulnerability management reporting that offer more data, additional filtering options, and scheduling flexibility.</p>
+</div>
+<div class="paragraph">
+<p>This release includes the following changes:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Vulnerability reports now include a column showing the current version of each affected component. This eliminates the need to manually cross-reference external inventories when examining and assigning fixable CVEs.</p>
+</li>
+<li>
+<p>Administrators can now specify an exact time of hour and minute for scheduled vulnerability report generation, replacing the earlier randomized delivery window. This provides predictable, consistent report delivery aligned with audit, compliance, and operational schedules.</p>
+</li>
+<li>
+<p>Scheduled vulnerability reports now use the same filtering options available in the Vulnerability Management workflow views. Using these options, you can now create more granular scheduled reports. You can also begin a new report configuration directly from your active workflow filters, carrying over applied filter criteria without manual re-entry.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="red-hat-hardened-image-scanning_release-notes-411"><a class="anchor" href="#red-hat-hardened-image-scanning_release-notes-411"></a>Red Hat hardened image scanning</h3>
+<div class="paragraph _abstract">
+<p>Red&#160;Hat Advanced Cluster Security Clair can scan Red&#160;Hat hardened images (Project Hummingbird) and cross-reference findings with Red&#160;Hat VEX metadata, supporting validation and ongoing monitoring of hardened image CVE posture.</p>
+</div>
+<div class="sect3">
+<h4 id="known-issue-hummingbird-scan_release-notes-411"><a class="anchor" href="#known-issue-hummingbird-scan_release-notes-411"></a>Known issue as of July 15, 2026</h4>
+<div class="paragraph _abstract">
+<p>Due to a recently identified data gap in the Red&#160;Hat VEX security data feed, RHACS version 4.11 no longer supports vulnerability reporting for Red&#160;Hat hardened images (Project Hummingbird). The Red&#160;Hat Product Security Team is working to address this data gap so that RHACS can re-introduce support for Red&#160;Hat hardened images.</p>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="policy-scope-cluster-namespace-labels_release-notes-411"><a class="anchor" href="#policy-scope-cluster-namespace-labels_release-notes-411"></a>Policy scope support for cluster and namespace labels</h3>
+<div class="paragraph _abstract">
+<p>This release expands policy scope selection capabilities, allowing you to include clusters by label.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="policy-detection-enforcement-oc-debug-pods-attach_release-notes-411"><a class="anchor" href="#policy-detection-enforcement-oc-debug-pods-attach_release-notes-411"></a>Policy-based detection and enforcement for oc debug and pods attach operations</h3>
+<div class="paragraph _abstract">
+<p>RHACS policies now cover Kubernetes pod attach requests, including <code>oc debug</code> and <code>oc debug node</code>, in addition to the existing <code>pod exec</code> and <code>port forward</code> controls. The default <code>Kubernetes Actions: Attach to Pod</code> policy alerts on interactive attach sessions and can block them when you enable enforcement.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="compliance-operator-tailored-profiles-scheduling_release-notes-411"><a class="anchor" href="#compliance-operator-tailored-profiles-scheduling_release-notes-411"></a>Support for Compliance Operator tailored profiles scheduling and maintenance</h3>
+<div class="paragraph _abstract">
+<p>RHACS now supports seamless integration of existing tailored profiles from Compliance Operator. You can now schedule and manage your custom security configurations directly from the RHACS interface. This update fully accommodates profiles with suppressed rules or multi-profile combinations and profiles that are using the latest <code>CustomRules</code> functionality.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="splunk-integration-improvements_release-notes-411"><a class="anchor" href="#splunk-integration-improvements_release-notes-411"></a>Splunk integration improvements</h3>
+<div class="paragraph _abstract">
+<p>This release updates the Splunk Technology Add On, adding support for File Activity violations and aligning with recent Splunk changes. The new version, 3.0.0, is available for download on SplunkBase.</p>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="https://splunkbase.splunk.com/app/5315">Splunkbase</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="performance-operations_release-notes-411"><a class="anchor" href="#performance-operations_release-notes-411"></a>Performance and operations</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>This release includes performance and operational improvements.</p>
+</div>
+<div class="sect2">
+<h3 id="image-data-model-refactoring-technical-details_release-notes-411"><a class="anchor" href="#image-data-model-refactoring-technical-details_release-notes-411"></a>Image scan accuracy</h3>
+<div class="paragraph _abstract">
+<p>Images are now uniquely identified by the combination of name and digest, rather than by digest alone. This new data model resolves several long-standing issues when multiple images share the same digest but have different names, for example, different registries or tags.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="lightweight-runtime-data-collection_release-notes-411"><a class="anchor" href="#lightweight-runtime-data-collection_release-notes-411"></a>Lightweight runtime data collection</h3>
+<div class="paragraph _abstract">
+<p>RHACS now uses a more efficient runtime data collection mechanism that reduces resource consumption while maintaining comprehensive security monitoring capabilities.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="faster-admission-controller_release-notes-411"><a class="anchor" href="#faster-admission-controller_release-notes-411"></a>Faster admission controller</h3>
+<div class="paragraph _abstract">
+<p>This release improves admission controller performance by keeping the image cache warm longer and eliminating image fetches for policies that do not evaluate images.
+The default memory limit of admission controller pods is now 1 Gi, which has increased from 500 Mi.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="api-list-performance-optimizations_release-notes-411"><a class="anchor" href="#api-list-performance-optimizations_release-notes-411"></a>API list performance optimizations</h3>
+<div class="paragraph _abstract">
+<p>This release improves performance and resource consumption for API list endpoints that return <code>List&lt;Type&gt;</code> objects.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="ubi9-minimal-migration_release-notes-411"><a class="anchor" href="#ubi9-minimal-migration_release-notes-411"></a>Migration to UBI 9 minimal base images</h3>
+<div class="paragraph _abstract">
+<p>All RHACS Operator and operand images are now built on UBI 9 Minimal base images. This improves your security posture by shrinking the attack surface and eliminating CVE noise from unnecessary packages.</p>
+</div>
+<div class="paragraph">
+<p>This migration provides a smaller attack surface, reduced image size, and alignment with the latest Red&#160;Hat Universal Base Image standards.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="installation-method-consolidation-operator-based_release-notes-411"><a class="anchor" href="#installation-method-consolidation-operator-based_release-notes-411"></a>Installation method consolidation to Operator-based deployment</h3>
+<div class="paragraph _abstract">
+<p>This release consolidates installation methods to focus on Operator-based deployment as the primary installation approach.</p>
+</div>
+<div class="paragraph">
+<p>This consolidation simplifies the installation experience and aligns with Kubernetes-native deployment patterns. The RHACS Operator provides a consistent, automated installation and upgrade experience across all supported platforms.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="cluster-registration-secrets-improvements_release-notes-411"><a class="anchor" href="#cluster-registration-secrets-improvements_release-notes-411"></a>Cluster registration secrets improvements</h3>
+<div class="paragraph _abstract">
+<p>Cluster registration secrets (CRSes) were generally available in an earlier release and make the bootstrapping process more secure. In this release, you can configure the CRS maximum expiration time and the maximum number of clusters that can generate and use CRSes through the RHACS web console. This flexibility provides additional hardening and strengthening for CRSes. Credential management is key to the secure functioning of your fleet application and helps prevent exfiltration attacks.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="technology-preview-features_release-notes-411"><a class="anchor" href="#technology-preview-features_release-notes-411"></a>Technology Preview features</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>This release includes Technology Preview features that offer early access to upcoming product innovations.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Technology Preview features are not supported with Red&#160;Hat production service level agreements (SLAs) and might not be functionally complete. Red&#160;Hat does not recommend using them in production. These features offer early access to upcoming product features, enabling customers to test functionality and give feedback during the development process.</p>
+</div>
+<div class="paragraph">
+<p>For more information about the support scope of Red&#160;Hat Technology Preview features, see "Technology Preview Features Support Scope".</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="https://access.redhat.com/support/offerings/techpreview/">Technology Preview Features Support Scope</a></p>
+</li>
+</ul>
+</div>
+<div class="sect2">
+<h3 id="init-container-vulnerability-scanning-technology-preview_release-notes-411"><a class="anchor" href="#init-container-vulnerability-scanning-technology-preview_release-notes-411"></a>Init container vulnerability scanning</h3>
+<div class="paragraph _abstract">
+<p>RHACS now scans images used by init containers and displays init container information, if it exists, in the deployment details.</p>
+</div>
+<div class="paragraph">
+<p>This feature is available as a Technology Preview and is disabled by default. To enable init container scanning, set the <code>ROX_INIT_CONTAINER_SUPPORT</code> feature flag to <code>true</code>.</p>
+</div>
+<div class="paragraph">
+<p>When enabled, RHACS extracts, scans, and displays init containers in the following RHACS locations:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Violations Detail view</p>
+</li>
+<li>
+<p>Network Graph sidebar</p>
+</li>
+<li>
+<p>Risk Deployment details</p>
+</li>
+<li>
+<p>Vulnerability Management</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Init containers are included in risk scores and compliance checks. However, policies do not evaluate init containers in this Technology Preview release.</p>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>Enabling this feature might increase scanner load, as deployments with init containers might require scanning additional images per deployment. Monitor scanner capacity after enabling this feature.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="dynamic-path-support-for-file-activity-monitoring_release-notes-411"><a class="anchor" href="#dynamic-path-support-for-file-activity-monitoring_release-notes-411"></a>Dynamic path support for file activity monitoring</h3>
+<div class="paragraph _abstract">
+<p>File activity monitoring now supports user-defined path specifications with wildcard patterns, enhanced filtering options, and file rename operation detection.</p>
+</div>
+<div class="paragraph">
+<p>With this feature, you can define custom paths to monitor using wildcard patterns, filter file activity based on criteria such as process name and ancestor, create policies for file rename operations, and combine process criteria with file access criteria in deployment and node policies.</p>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="../operating/manage_security_policies/configuring-file-activity-monitoring.html#configuring-file-activity-monitoring">Configuring file activity monitoring</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="policy-differentiation-cve-origin-base-application-layers-technology-preview_release-notes-411"><a class="anchor" href="#policy-differentiation-cve-origin-base-application-layers-technology-preview_release-notes-411"></a>Policy differentiation for CVE origin from base images or application layers</h3>
+<div class="paragraph _abstract">
+<p>You can use this Technology Preview feature to experiment with the planned user interface. To use this feature, you must set the feature flag ROX_POLICY_FILTERS_UI to <code>enabled</code>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="technology-preview-to-ga_release-notes-411"><a class="anchor" href="#technology-preview-to-ga_release-notes-411"></a>Technology Preview features promoted to General Availability</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>The following features were available earlier as Technology Preview and are now Generally Available (GA) in this release.</p>
+</div>
+<div class="paragraph">
+<p>GA features are fully supported and suitable for production use.</p>
+</div>
+<div class="sect2">
+<h3 id="rhacs-vulnerability-management-openshift-console-plugin-ga_release-notes-411"><a class="anchor" href="#rhacs-vulnerability-management-openshift-console-plugin-ga_release-notes-411"></a>RHACS vulnerability management in OpenShift console plugin</h3>
+<div class="paragraph _abstract">
+<p>The RHACS vulnerability management integration with the Red&#160;Hat OpenShift console plugin is now generally available.</p>
+</div>
+<div class="paragraph">
+<p>This feature provides vulnerability information directly within the OpenShift Container Platform web console, enabling platform administrators and developers to view and manage security vulnerabilities without leaving their primary workflow interface.</p>
+</div>
+<div class="paragraph">
+<p>The plugin is supported on OpenShift Container Platform versions 4.19 and later.</p>
+</div>
+<div class="ulist _additional-resources">
+<div class="title">Additional resources</div>
+<ul>
+<li>
+<p><a href="../configuration/accessing-vulnerability-information-in-web-console.html#accessing-vulnerability-information-in-web-console">Accessing vulnerability information in the OpenShift Container Platform web console</a></p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="base-image-ga_release-notes-411"><a class="anchor" href="#base-image-ga_release-notes-411"></a>Standardized base image definition and layer detection</h3>
+<div class="paragraph _abstract">
+<p>Standardized base image definition and layer detection is now generally available.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="notable-technical-changes-411_release-notes-411"><a class="anchor" href="#notable-technical-changes-411_release-notes-411"></a>Notable technical changes</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>This release includes notable technical changes.</p>
+</div>
+<div class="paragraph">
+<p>This release has the following changes:</p>
+</div>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Update to Patternfly 6</dt>
+<dd>
+<p>The RHACS web portal has been upgraded to PatternFly 6. PatternFly 6 provides an improved user experience with enhanced accessibility, better performance, and a modernized visual design.</p>
+</dd>
+<dt class="hdlist1">Security and other enhancements</dt>
+<dd>
+<div class="ulist">
+<ul>
+<li>
+<p>For security purposes, the functionality to export reports to PDF is removed. PDF report generation functionality was replaced with alternative implementations.</p>
+</li>
+<li>
+<p>Istio support in RHACS was simplified and the <code>env.istio</code> configuration parameter no longer exists. Existing instances of this variable will be ignored and Istio support is always enabled.</p>
+</li>
+</ul>
+</div>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="deprecated-and-removed-features-411_release-notes-411"><a class="anchor" href="#deprecated-and-removed-features-411_release-notes-411"></a>Deprecated and removed features</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>Identify the deprecated and removed features in RHACS 4.11 to ensure your deployment remains secure and fully functional.</p>
+</div>
+<div class="paragraph">
+<p>Some features available in earlier releases have been deprecated or removed.</p>
+</div>
+<div class="paragraph">
+<p>Deprecated functionality is still included in RHACS and continues to be supported; however, it will be removed in a future release of this product and is not recommended for new deployments.</p>
+</div>
+<div class="paragraph">
+<p>For the most recent list of major functionality deprecated and removed, see the following table.
+Information about additional removed or deprecated functionality is available after the table.</p>
+</div>
+<div class="paragraph">
+<p>In the table, features are marked with the following statuses:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>GA: General Availability</p>
+</li>
+<li>
+<p>TP: Technology Preview</p>
+</li>
+<li>
+<p>DEP: Deprecated</p>
+</li>
+<li>
+<p>REM: Removed</p>
+</li>
+<li>
+<p>NA: Not applicable</p>
+</li>
+</ul>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 2. Deprecated and removed features tracker</caption>
+<colgroup>
+<col style="width: 57.1428%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2858%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Feature</th>
+<th class="tableblock halign-left valign-top">RHACS 4.9</th>
+<th class="tableblock halign-left valign-top">RHACS 4.10</th>
+<th class="tableblock halign-left valign-top">RHACS 4.11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Admission controller configuration parameters:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>admissionControl.contactImageScanners</code></p>
+</li>
+<li>
+<p><code>admissionControl.dynamic.enforceOnCreates</code></p>
+</li>
+<li>
+<p><code>admissionControl.dynamic.enforceOnUpdates</code></p>
+</li>
+<li>
+<p>user configuration ability of <code>admissionControl.dynamic.scanInline</code></p>
+</li>
+<li>
+<p>user configuration ability of <code>admissionControl.dynamic.timeout</code></p>
+</li>
+<li>
+<p><code>admissionControl.listenOnCreates</code></p>
+</li>
+<li>
+<p><code>admissionControl.listenOnEvents</code></p>
+</li>
+<li>
+<p><code>admissionControl.listenOnUpdates</code></p>
+</li>
+<li>
+<p><code>admissionControl.timeoutSeconds</code></p>
+</li>
+</ul>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GA</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">API token authentication for Red&#160;Hat OpenShift Cluster Manager</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Collections hierarchical implementation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GA</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Compliance dashboard</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">REM</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>definitions.stackrox.io</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Google Container Registry integration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GraphQL endpoints</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GA</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kernel support packages and driver download functionality</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Reporting of Istio vulnerabilities</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>roxctl</code> admission controller parameters:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>--admission-controller-enforce-on-creates</code></p>
+</li>
+<li>
+<p><code>--admission-controller-enforce-on-updates</code></p>
+</li>
+<li>
+<p><code>--admission-controller-listen-on-creates</code></p>
+</li>
+<li>
+<p><code>--admission-controller-listen-on-updates</code></p>
+</li>
+<li>
+<p><code>--admission-controller-listen-on-events</code></p>
+</li>
+<li>
+<p><code>--admission-controller-timeout</code></p>
+</li>
+</ul>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GA</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scanner V2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>/v1/clustercves/suppress</code> APIs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>/v1/clustercves/unsuppress</code> APIs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>/v1/nodecves/suppress</code> APIs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>/v1/nodecves/unsuppress</code> APIs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vulnerability Management (1.0) menu item</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vulnerability Report Creator permission</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Init Bundle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GA</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>/v1/cluster-init/init-bundles/revoke</code> API</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GA</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>/v1/cluster-init/init-bundles</code> API</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GA</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Configuration Management Dashboard and sub-menus</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GA</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">OpenShift auth identity provider</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GA</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Compliance V1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GA</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Graph view in the Process discovery tab</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GA</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vulnerability reports using attached collections</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GA</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Vulnerability Management Dashboard (1.0) and sub-menus</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GA</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Install-time Istio integration</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GA</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kubernetes components view</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GA</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Manifest install method and the related <code>/v1/clusters</code> API</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Direct Helm chart installations (central-services and secured-cluster-services charts)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GA</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GA</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Plain text (non-TLS) endpoints configured by using the <code>ROX-PLAINTEXT_ENDPOINTS</code> environment variable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GA</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GA</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEP</p></td>
+</tr>
+</tbody>
+</table>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Deprecated features</dt>
+<dd>
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Manifest install method and related API</dt>
+<dd>
+<p>The manifest install method and the related <code>/v1/clusters</code> API, which deployed and managed clusters, is deprecated and is anticipated to be removed in a future release.</p>
+</dd>
+<dt class="hdlist1">Direct Helm chart installations</dt>
+<dd>
+<p>The direct Helm chart installations using the <code>central-services</code> and <code>secured-cluster-services</code> charts are deprecated and are anticipated to be removed in a future release. You can install RHACS by using the new Operator-based Helm chart, which deploys the RHACS Operator to manage your installation instead.</p>
+</dd>
+<dt class="hdlist1">Init Bundle</dt>
+<dd>
+<p>The Init Bundle feature, which registers secured clusters with RHACS Central, is deprecated and is anticipated to be removed in a future release. The associated APIs <code>/v1/cluster-init/init-bundles/revoke</code> and <code>/v1/cluster-init/init-bundles</code> are also deprecated. You can register new clusters by using the cluster registration secret (CRS) instead.</p>
+</dd>
+<dt class="hdlist1">Configuration Management Dashboard and sub-menus</dt>
+<dd>
+<p>The Configuration Management Dashboard and all of its sub-menus, which provided security configuration data, are deprecated and are anticipated to be removed in a future release. API access for Secrets or role-based access control (RBAC) information remains available. Security configuration data integrates directly into risk and policy management workflows to enhance visibility without relying on a standalone dashboard.</p>
+</dd>
+<dt class="hdlist1">OpenShift auth identity provider</dt>
+<dd>
+<p>The OpenShift auth identity provider, which served as an identity provider (IdP) for RHACS, is deprecated and is anticipated to be removed in a future release. You can authenticate users by using OpenID Connect (OIDC) IdP integrations instead.</p>
+</dd>
+<dt class="hdlist1">Compliance V1</dt>
+<dd>
+<p>The Compliance V1 functionality, including the Compliance Dashboard, compliance APIs, and compliance configuration management board, which provided the earlier compliance implementation, was deprecated in release 4.10. The Compliance Dashboard was removed in release 4.11.</p>
+<div class="paragraph">
+<p>NIST SP 800-190 and HIPAA benchmarks are currently not supported by the Compliance Operator and were only visible in the Compliance Dashboard, which has been removed.</p>
+</div>
+<div class="paragraph">
+<p>Additionally, Compliance support for non-OpenShift Kubernetes distributions is deprecated and is anticipated to be removed in a future release. If you rely on this functionality, you should prepare for a loss of functionality. For clusters running OpenShift, you can access improved compliance features by using the new compliance version instead.</p>
+</div>
+</dd>
+<dt class="hdlist1">Graph view in the Process discovery tab</dt>
+<dd>
+<p>The <strong>Graph</strong> view, within the <strong>Risk</strong> section of the <strong>Event Timeline</strong> in the <strong>Process discovery</strong> tab, is deprecated and is anticipated to be removed in a future release.</p>
+</dd>
+<dt class="hdlist1">Scanner V2</dt>
+<dd>
+<p>Starting with RHACS 4.6, Scanner V2, also known as StackRox Scanner is deprecated and is anticipated to be removed in a future release. To maintain supported vulnerability scanning capabilities and access the latest security features, you should migrate to Scanner V4.</p>
+</dd>
+<dt class="hdlist1">Vulnerability reports by using attached collections</dt>
+<dd>
+<p>The vulnerability reports by using attached collections, which provided report scoping through hierarchical relationships, are deprecated and are anticipated to be removed in a future release. You can prepare for future updates to the scoping mechanism by avoiding attached collections.</p>
+</dd>
+<dt class="hdlist1">Vulnerability Management Dashboard (1.0) and sub-menus</dt>
+<dd>
+<p>Starting with RHACS 4.3, the Vulnerability Management Dashboard (1.0) and all of its sub-menus, which provided traditional vulnerability management views, are deprecated and is anticipated to be removed in a future release. You can access vulnerability information by using the current Vulnerability Management Dashboard instead.</p>
+</dd>
+<dt class="hdlist1">Install-time Istio integration</dt>
+<dd>
+<p>The creation of <code>networking.istio.io/v1alpha3/DestinationRule</code> resources by RHACS installation, which automatically generated networking configurations during setup, is deprecated and is anticipated to be removed in a future release. You can manage Istio configurations by creating <code>DestinationRule</code> resources out-of-band instead.</p>
+</dd>
+<dt class="hdlist1">Kubernetes components view</dt>
+<dd>
+<p>The <strong>Kubernetes components</strong> view available in the RHACS portal at <strong>Vulnerability Management</strong> &#8594; <strong>Results</strong> &#8594; <strong>More Views</strong> is deprecated and is anticipated to be removed in a future release.</p>
+</dd>
+</dl>
+</div>
+</dd>
+<dt class="hdlist1">Plain text (non-TLS) endpoints configured by using the <code>ROX-PLAINTEXT_ENDPOINTS</code> environment variable</dt>
+<dd>
+<p>These are deprecated and will be removed in a future release. Modern load balancers and ingress controllers support TLS passthrough, making plain text endpoints unnecessary.</p>
+</dd>
+</dl>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="known-issues-411_release-notes-411"><a class="anchor" href="#known-issues-411_release-notes-411"></a>Known issues in version 4.11</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>The following known issues exist in RHACS 4.11. Review these items before deploying or upgrading to this version.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Due to a recently identified data gap in the Red Hat VEX security data feed, RHACS version 4.11 no longer supports vulnerability reporting for Red Hat hardened images (Project Hummingbird). See "Red Hat hardened image scanning" for more information.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="bug-fixes-in-version-411_release-notes-411"><a class="anchor" href="#bug-fixes-in-version-411_release-notes-411"></a>Bug fixes in version 4.11</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>This release contains bug fixes and enhancements.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>In RHACS release 4.8 through release 4.10, the timestamp for the "Days since CVE was first discovered in system" policy criteria and the "CVE Created Time" search term were not properly maintained and could be reset to a newer timestamp. This release has a fix for this issue and the timestamp will no longer be reset.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Starting with RHACS 4.11, the command <code>roxctl deployment check -f &lt;deployment.yaml&gt; --cluster &lt;cluster name or id&gt;</code> will evaluate the deployment against the policies as if the deployment is running on the cluster as specified.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Fixed an issue where the <strong>Integrations</strong> page tile layout spacing was excessively large when using the Mozilla Firefox browser. The display now uses a more uniform grid layout.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="about-this-release-4111_release-notes-411"><a class="anchor" href="#about-this-release-4111_release-notes-411"></a>About release 4.11.1</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="bug-fixes-in-version-4111_release-notes-411"><a class="anchor" href="#bug-fixes-in-version-4111_release-notes-411"></a>Bug fixes and security updates in version 4.11.1</h3>
+<div class="paragraph _abstract">
+<p>This release includes the following bug fixes:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Before this update, Scanner V4 could report the same vulnerability multiple times for a single component due to multiple entries in the OSV data source. With this release, Scanner V4 implements deduplication logic to ensure that it reports each CVE only once per component, reducing false positives and improving vulnerability report accuracy.</p>
+</li>
+<li>
+<p>Before this update, Scanner V4 did not use Red&#160;Hat VEX data to filter out packages marked as "not affected" by specific vulnerabilities. With this release, Scanner V4 supports Red&#160;Hat CSAF/VEX "not vulnerable" assertions, reducing false positives by not reporting vulnerabilities for packages that are not affected.</p>
+</li>
+<li>
+<p>Before this update, loading Compliance Operator profiles on large-scale deployments could cause Central startup to crash due to query timeouts. This release fixes this issue.</p>
+</li>
+<li>
+<p>Fixed an issue where under certain circumstances, clusters might not appear in the <strong>OpenShift Coverage</strong> section under the <strong>Compliance</strong> tab. Red&#160;Hat has improved compliance scan watcher behavior to prevent this issue.</p>
+</li>
+<li>
+<p>Before this update, the RHACS Helm chart versions in the mirror and GitHub repositories showed wrong version strings. This release corrects the Helm charts to display the proper version string.</p>
+</li>
+<li>
+<p>Before this update, the Artifactory "test" function always returned <code>true</code>, even when authentication failed. The test endpoint did not require authentication, causing confusion about integration status. With this release, the test function now performs an authenticated operation to properly validate credentials before reporting success.</p>
+</li>
+<li>
+<p>Images built with erroneous quotes in metadata can now be properly scanned by Scanner V4.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>RHACS includes fixes for the following security vulnerabilities:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Go and golang.org:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>golang.org/x/crypto/ssh: Unauthorized command execution via discarded SSH permissions (<a href="https://access.redhat.com/security/cve/CVE-2026-39828">CVE-2026-39828</a>)</p>
+</li>
+<li>
+<p>golang.org/x/crypto/ssh: Denial of service via crafted public key with excessive parameters (<a href="https://access.redhat.com/security/cve/CVE-2026-39829">CVE-2026-39829</a>)</p>
+</li>
+<li>
+<p>golang.org/x/crypto/ssh: Denial of service via resource leak from unsolicited SSH responses (<a href="https://access.redhat.com/security/cve/CVE-2026-39830">CVE-2026-39830</a>)</p>
+</li>
+<li>
+<p>golang.org/x/crypto/ssh: Denial of service via crafted SSH certificate (<a href="https://access.redhat.com/security/cve/CVE-2026-39835">CVE-2026-39835</a>)</p>
+</li>
+<li>
+<p>golang.org/x/crypto/ssh: Authorization bypass due to skipped source-address validation (<a href="https://access.redhat.com/security/cve/CVE-2026-46595">CVE-2026-46595</a>)</p>
+</li>
+<li>
+<p>golang.org/x/net/idna: Privilege escalation via incorrect Punycode label processing (<a href="https://access.redhat.com/security/cve/CVE-2026-39821">CVE-2026-39821</a>)</p>
+</li>
+<li>
+<p>golang.org/x/net/html: Arbitrary HTML parsing and rendering can permit cross-site scripting attacks (<a href="https://access.redhat.com/security/cve/CVE-2026-25681">CVE-2026-25681</a>) and (<a href="https://access.redhat.com/security/cve/CVE-2026-27136">CVE-2026-27136</a>)</p>
+</li>
+<li>
+<p>Go net package: Denial of service via long CNAME response in LookupCNAME (<a href="https://access.redhat.com/security/cve/CVE-2026-33811">CVE-2026-33811</a>)</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Flaw in RHACS potentially could allow excessive resource consumption leading to denial of service (<a href="https://access.redhat.com/security/cve/CVE-2026-9165">CVE-2026-9165</a>)</p>
+</li>
+<li>
+<p>Prototype pollution flaw in Axios (<a href="https://access.redhat.com/security/cve/CVE-2026-42264">CVE-2026-42264</a>)</p>
+</li>
+<li>
+<p>github.com/containerd: Command execution vulnerability (<a href="https://access.redhat.com/security/cve/CVE-2026-53488">CVE-2026-53488</a>)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="about-this-release-4112_release-notes-411"><a class="anchor" href="#about-this-release-4112_release-notes-411"></a>About release 4.11.2</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="bug-fixes-in-version-4112_release-notes-411"><a class="anchor" href="#bug-fixes-in-version-4112_release-notes-411"></a>Bug fixes and security updates in version 4.11.2</h3>
+<div class="paragraph _abstract">
+<p>RHACS includes fixes for the following security vulnerabilities:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Go and golang.org:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Golang MIME: Denial of Service via maliciously-crafted MIME header (<a href="https://access.redhat.com/security/cve/CVE-2026-42504">CVE-2026-42504</a>)</p>
+</li>
+<li>
+<p>Go os.Root: Symlink following vulnerability allows directory traversal (<a href="https://access.redhat.com/security/cve/CVE-2026-39822">CVE-2026-39822</a>)</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Brace-expansion: Denial of service due to exponential-time complexity (<a href="https://access.redhat.com/security/cve/CVE-2026-13149">CVE-2026-13149</a>)</p>
+</li>
+<li>
+<p>js-yaml: Denial of service via crafted YAML documents (<a href="https://access.redhat.com/security/cve/CVE-2026-59869">CVE-2026-59869</a>)</p>
+</li>
+<li>
+<p>DOMPurify: Cross-site scripting vulnerability allows code execution (<a href="https://access.redhat.com/security/cve/CVE-2026-49978">CVE-2026-49978</a>)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="about-this-release-4113_release-notes-411"><a class="anchor" href="#about-this-release-4113_release-notes-411"></a>About release 4.11.3</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="bug-fixes-in-version-4113_release-notes-411"><a class="anchor" href="#bug-fixes-in-version-4113_release-notes-411"></a>Bug fixes and security updates in version 4.11.3</h3>
+<div class="paragraph _abstract">
+<p>This release includes the following bug fixes:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Before this update, compliance scans that used CEL-scanner profiles, such as the Red&#160;Hat OpenShift Virtualization (RHOCPV) profiles, ran successfully but showed no results in the RHACS <strong>Coverage</strong> page. The scan results existed in the database but were not displayed because RHACS could not connect the results to the profile. With this release, CEL-scanner profile results now appear correctly in the <strong>Coverage</strong> view.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Before this update, the <code>NODE_EVENT</code> event source was missing from the security policy Custom Resource Definition (CRD), preventing you from configuring node-level security policies by using Kubernetes custom resources (CRs). With this release, <code>NODE_EVENT</code> is now available as an event source in the policy CRD, and you can configure node-level security policies by using CRs.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Before this update, pending view-based reports failed to reschedule automatically when Central restarted. With this release, pending reports now reschedule correctly after a Central restart.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>RHACS includes the fix for the following security vulnerability:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>brace-expansion: Denial of service via unbounded intermediate arrays (<a href="https://access.redhat.com/security/cve/CVE-2026-69152">CVE-2026-69152</a>)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="about-this-release-4114_release-notes-411"><a class="anchor" href="#about-this-release-4114_release-notes-411"></a>About release 4.11.4</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="bug-fixes-in-version-4114_release-notes-411"><a class="anchor" href="#bug-fixes-in-version-4114_release-notes-411"></a>Bug fixes and security updates in version 4.11.4</h3>
+<div class="paragraph _abstract">
+<p>This release includes the following bug fixes:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Before this update, the security policy criterion "CVE is not yet fixable" did not generate violations for deployments with unfixable CVEs. With this release, Red&#160;Hat fixed the policy matching logic. As a result, you can now create policies that detect deployments with unfixable CVEs.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Before this update, RHACS Scanner incorrectly flagged the PyPI package <code>langsmith</code> as vulnerable to CVE-2026-45134 when scanning versions where the fix version comparison failed. With this release, Red&#160;Hat corrected the ecosystem-specific version matching logic. As a result, Scanner accurately reports vulnerability status for language-ecosystem packages.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Before this update, when you applied a security policy by using a SecurityPolicy custom resource (CR) with <code>clusterlabel</code> or <code>namespacelabel</code> scope fields, RHACS ignored the scope filters because of a field name mismatch between the YAML export format and the CR definition. With this release, Red&#160;Hat aligned the field naming. As a result, cluster and namespace label scopes now work correctly in Policy-as-Code deployments.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Before this update, the Policy Management filter bar did not display available policy categories when you attempted to filter by category. With this release, Red&#160;Hat restored the category suggestions. As a result, you can now filter policies by category through the RHACS portal.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Before this update, the <code>stackrox</code> <code>ValidatingWebhookConfiguration</code> used an incorrect namespace label selector (<code>namespace.metadata.stackrox.io/name</code>) that does not exist on standard Kubernetes namespaces. This caused the admission controller to incorrectly process system namespaces such as <code>kube-system</code> and <code>kube-public</code> instead of excluding them. With this release, Red&#160;Hat updated the namespace selector to use the standard <code>kubernetes.io/metadata.name</code> label. As a result, system namespaces are now correctly excluded from admission control evaluation.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Before this update, you could not download compliance reports for node profiles on Hosted Control Plane (HCP) clusters. The report generation job would wait indefinitely and eventually fail. With this release, Red&#160;Hat fixed the report generation logic for HCP clusters. As a result, compliance reports for node profiles on HCP clusters now download successfully.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Red&#160;Hat now redacts the value of annotations known to contain plain text secrets in RHACS diagnostic bundles.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>This release also addresses the following security vulnerabilities:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>qs:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Denial of Service via improper validation in stringify function (<a href="https://access.redhat.com/security/cve/CVE-2026-82417">CVE-2026-82417</a>)</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>js-yaml:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Denial of Service vulnerability in YAML parsing (<a href="https://access.redhat.com/security/cve/CVE-2026-84375">CVE-2026-84375</a>)</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>DOMPurify:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Cross-Site Scripting via IN_PLACE sanitization (<a href="https://access.redhat.com/security/cve/CVE-2026-75838">CVE-2026-75838</a>)</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>axios:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Denial of Service via uncontrolled recursion in formDataToJSON (<a href="https://access.redhat.com/security/cve/CVE-2026-67313">CVE-2026-67313</a>)</p>
+</li>
+<li>
+<p>Denial of Service via object serialization bypass (<a href="https://access.redhat.com/security/cve/CVE-2026-67321">CVE-2026-67321</a>)</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Go and golang.org:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>golang.org/x/net/dns/dnsmessage: Denial of Service via invalid DNS record parsing (<a href="https://access.redhat.com/security/cve/CVE-2026-46600">CVE-2026-46600</a>)</p>
+</li>
+<li>
+<p>golang net/url: Denial of Service from quadratic complexity in path resolution (<a href="https://access.redhat.com/security/cve/CVE-2026-56860">CVE-2026-56860</a>)</p>
+</li>
+<li>
+<p>Go encoding/asn1: Denial of Service via excessive recursion in Unmarshal (<a href="https://access.redhat.com/security/cve/CVE-2026-33818">CVE-2026-33818</a>)</p>
+</li>
+<li>
+<p>Golang crypto/tls: Denial of Service via indefinite KeyUpdate messages (<a href="https://access.redhat.com/security/cve/CVE-2026-56862">CVE-2026-56862</a>)</p>
+</li>
+<li>
+<p>Go html/template: Cross-Site Scripting via pathological input (<a href="https://access.redhat.com/security/cve/CVE-2026-56858">CVE-2026-56858</a>)</p>
+</li>
+<li>
+<p>Go net/http: Unencrypted HTTP/2 connections vulnerable to Denial of Service (<a href="https://access.redhat.com/security/cve/CVE-2026-56853">CVE-2026-56853</a>)</p>
+</li>
+<li>
+<p>Go: Denial of Service via XML decoding recursion depth issue (<a href="https://access.redhat.com/security/cve/CVE-2026-56859">CVE-2026-56859</a>)</p>
+</li>
+<li>
+<p>golang.org/x/mod/sumdb: Supply chain compromise via malicious GOSUMDB (<a href="https://access.redhat.com/security/cve/CVE-2026-56864">CVE-2026-56864</a>)</p>
+</li>
+<li>
+<p>golang.org/x/mod/sumdb/tlog: Supply chain compromise via transparency log tile verification bypass (<a href="https://access.redhat.com/security/cve/CVE-2026-56865">CVE-2026-56865</a>)</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="about-this-release-4115_release-notes-411"><a class="anchor" href="#about-this-release-4115_release-notes-411"></a>About release 4.11.5</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="bug-fixes-in-version-4115_release-notes-411"><a class="anchor" href="#bug-fixes-in-version-4115_release-notes-411"></a>Bug fixes and security updates in version 4.11.5</h3>
+<div class="paragraph _abstract">
+<p>This release includes the following bug fixes:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Before this update, vulnerability scans failed with "unexpected status code: 403 Forbidden" errors when scanning container images that included large files. With this release, Red&#160;Hat fixed the scanning logic for large files. As a result, vulnerability scans complete successfully, regardless of file size.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Before this update, creating ad hoc vulnerability reports from the <strong>Results</strong> tab required the <code>WorkflowAdministration</code> "write" permission that is needed for users to modify or delete other users' report configurations. With this release, Red&#160;Hat separated the report creation permission from report configuration management. As a result, users can now create ad hoc reports without requiring excessive permissions.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Before this update, vulnerability counts displayed in the OpenShift Container Platform web console differed from the counts shown in the RHACS portal. With this release, Red&#160;Hat aligned the vulnerability reporting logic between the two interfaces. As a result, vulnerability counts are now consistent across the OpenShift Container Platform web console and RHACS portal.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>This release also addresses the following security vulnerabilities:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>gRPC-Go: Denial of Service through malformed RPC requests (<a href="https://access.redhat.com/security/cve/CVE-2026-84445">CVE-2026-84445</a>)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="about-this-release-4116_release-notes-411"><a class="anchor" href="#about-this-release-4116_release-notes-411"></a>About release 4.11.6</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="bug-fixes-in-version-4116_release-notes-411"><a class="anchor" href="#bug-fixes-in-version-4116_release-notes-411"></a>Bug fixes and security updates in version 4.11.6</h3>
+<div class="paragraph _abstract">
+<p>This release includes the following enhancements and bug fixes:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>With this release, Red&#160;Hat improved vulnerability reporting accuracy for Red&#160;Hat container images. Scanner V4 now prioritizes vulnerability data from Red&#160;Hat Vulnerability Exploitability eXchange (VEX) over OSV.dev data when both sources report the same vulnerability. As a result, you receive severity assessments and CVSS scores that reflect Red&#160;Hat&#8217;s product-specific security analysis.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>With this release, Red&#160;Hat improved the behavior of the <code>ROX_SCANNER_V4_RED_HAT_LAYERS_RED_HAT_VULNS_ONLY</code> flag that you can set to <code>true</code> to limit vulnerability reporting for Red&#160;Hat images to Red&#160;Hat security data only. Previously, users who configured this variable set it on the Scanner V4 matcher deployment, and that is still supported. However, to take advantage of the improvements, you must now set the flag on the Central deployment. Note that configuring this flag can lead to unintended results, such as false negatives, and Red&#160;Hat recommends configuring it only for specific situations. See the guidance in the following documentation:</p>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://access.redhat.com/solutions/7141930">Discrepancy in CVE reported in RHACS and RedHat catalog Image</a></p>
+</li>
+<li>
+<p><a href="https://access.redhat.com/solutions/7129189">Why does RHACS give OSV or NVD’s CVSS scores instead of Red Hat’s?</a></p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>With this release, Red&#160;Hat added transparency to vulnerability reporting. The vulnerability details now include a <strong>CVE Origin</strong> field. This field identifies the source of the vulnerability data. As a result, you can distinguish between Red&#160;Hat-authoritative assessments and community-sourced vulnerability data.</p>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+<div class="paragraph">
+<p>The origin field will be set to "Other" for all existing scans. After upgrading to this release, as images are re-scanned by Scanner V4, the origin field will be updated.</p>
+</div>
+</td>
+</tr>
+</table>
+</div>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Fixed a bug that caused suppression of OSV.dev data for Red&#160;Hat content to intermittently not work as expected.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Before this update, some nodes displayed stale scan timestamps even though Central continued to update the node regularly. This occurred when users created the default Scanner V4 integration before node scanning was available and it lacked the NODE_SCANNER category. With this release, Red&#160;Hat fixed the integration reconciliation logic. As a result, node scan timestamps update correctly.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>With this release, Red&#160;Hat updated the RHACS Operator metadata in OperatorHub. The documentation link now points to the correct version, and the Console Plugin is no longer labeled as Technology Preview. As a result, users installing from OperatorHub receive accurate product information.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>This release also addresses the following security vulnerabilities:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Central issues new authentication tokens in case of SAML response replay (<a href="https://access.redhat.com/security/cve/CVE-2026-103314">CVE-2026-103314</a>)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="about-this-release-4117_release-notes-411"><a class="anchor" href="#about-this-release-4117_release-notes-411"></a>About release 4.11.7</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="bug-fixes-in-version-4117_release-notes-411"><a class="anchor" href="#bug-fixes-in-version-4117_release-notes-411"></a>Bug fixes and security updates in version 4.11.7</h3>
+<div class="paragraph _abstract">
+<p>This release addresses the following security vulnerabilities:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Man-in-the-middle attacks through untrusted intermediate certificates (<a href="https://access.redhat.com/security/cve/CVE-2026-111943">CVE-2026-111943</a>)</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Distrust eMudhra intermediate CA certificates due to security concerns (<a href="https://access.redhat.com/security/cve/CVE-2026-114406">CVE-2026-114406</a>)</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>klauspost/compress: Denial of Service via crafted <code>zstd</code> compressed input (<a href="https://access.redhat.com/security/cve/CVE-2026-116591">CVE-2026-116591</a>)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="about-this-release-4118_release-notes-411"><a class="anchor" href="#about-this-release-4118_release-notes-411"></a>About release 4.11.8</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="bug-fixes-in-version-4118_release-notes-411"><a class="anchor" href="#bug-fixes-in-version-4118_release-notes-411"></a>Bug fixes and security updates in version 4.11.8</h3>
+<div class="paragraph _abstract">
+<p>This release includes the following bug fixes:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Before this update, <code>NetworkPolicy</code> YAML files viewed or exported from the RHACS portal were missing the <code>apiVersion</code> field, which made the exported YAML file invalid for use with tools such as <code>oc</code>. With this release, Red&#160;Hat fixed the <code>NetworkPolicy</code> YAML generation. As a result, users can apply exported <code>NetworkPolicy</code> YAML files directly to clusters.</p>
+</li>
+</ul>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Before this update, the Scanner V4 matcher could run out of memory and crash while loading vulnerability data on clusters with default memory limits. With this release, Red&#160;Hat reduced the memory that the Scanner V4 matcher uses to process vulnerability data. As a result, the matcher loads vulnerability data without crashing.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>This release also addresses the following security vulnerabilities:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>brotli: Out-of-bounds write in the decoder via crafted compressed input (<a href="https://access.redhat.com/security/cve/CVE-2026-111497">CVE-2026-111497</a>)</p>
+</li>
+<li>
+<p>Go and golang.org:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>net/http: HTTP response smuggling via malformed HTTP/2 framing headers (<a href="https://access.redhat.com/security/cve/CVE-2026-78660">CVE-2026-78660</a>)</p>
+</li>
+<li>
+<p>golang.org/x/net/html: Denial of Service via crafted HTML input (<a href="https://access.redhat.com/security/cve/CVE-2026-78661">CVE-2026-78661</a>)</p>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="image-versions_release-notes-411"><a class="anchor" href="#image-versions_release-notes-411"></a>Image versions</h2>
+<div class="sectionbody">
+<div class="paragraph _abstract">
+<p>You can manually pull, retag, and push Red&#160;Hat Advanced Cluster Security for Kubernetes (RHACS) images to your registry. The current version includes the following images:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<caption class="title">Table 3. Red Hat Advanced Cluster Security for Kubernetes images</caption>
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Image</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Current version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Main</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Includes Central, Sensor, Admission controller, and Compliance components. Also includes <code>roxctl</code> for use in continuous integration (CI) systems.</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>registry.redhat.io/advanced-cluster-security/rhacs-main-rhel9:4.11.8</code></p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Central DB</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PostgreSQL instance that provides the database storage for Central.</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>registry.redhat.io/advanced-cluster-security/rhacs-central-db-rhel9:4.11.8</code></p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scanner</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scans images and nodes.</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="ulist">
+<ul>
+<li>
+<p><code>registry.redhat.io/advanced-cluster-security/rhacs-scanner-rhel9:4.11.8</code></p>
+</li>
+<li>
+<p><code>registry.redhat.io/advanced-cluster-security/rhacs-scanner-slim-rhel9:4.11.8</code></p>
+</li>
+</ul>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scanner DB</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Stores image scan results and vulnerability definitions.</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>registry.redhat.io/advanced-cluster-security/rhacs-scanner-db-rhel9:4.11.8</code></p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scanner V4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scans images.</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>registry.redhat.io/advanced-cluster-security/rhacs-scanner-v4-rhel9:4.11.8</code></p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scanner V4 DB</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Stores image scan results and vulnerability definitions for Scanner V4.</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>registry.redhat.io/advanced-cluster-security/rhacs-scanner-v4-db-rhel9:4.11.8</code></p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Collector</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Collects runtime activity in Kubernetes or OpenShift Container Platform clusters.</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p><code>registry.redhat.io/advanced-cluster-security/rhacs-collector-rhel9:4.11.8</code></p>
+</div></div></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+      </div>
+    </div>
+  </div>
+  <script src="https://assets.openshift.net/content/modernizr.js" type="text/javascript"></script>
+  <script src="https://assets.openshift.net/content/subdomain.js" type="text/javascript"></script>
+  <script src="https://assets.openshift.net/content/nav-tertiary.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/bootstrap-offcanvas.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/reformat-html.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/hc-search.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/page-loader.js" type="text/javascript"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/clipboard.js" type="text/javascript"></script>
+  <script src="https://docs.okd.io/latest/_javascripts/collapsible.js" type="text/javascript"></script>
+  <script>
+  var dk = 'openshift-acs';
+  var version = 'Branch Build';
+
+  var distros = {
+    'openshift-origin': ['docs_origin', version],
+    // specific labels are used for OSD instead of the URL filter, due to its unusual URL structure; assume v4
+    'openshift-dedicated': ['docs_dedicated_v4'],
+    'openshift-online': ['docs_online', version],
+    'openshift-enterprise': ['docs_cp', version],
+    'openshift-telco': ['docs_telco', version],
+    'openshift-aro' : ['docs_aro', version],
+    'openshift-rosa' : ['docs_rosa'],
+    'openshift-acs' : ['docs_acs', version],
+    'openshift-serverless' : ['docs_serverless', version],
+    'openshift-pipelines' : ['docs_pipelines', version],
+    'openshift-builds' : ['docs_builds', version],
+    'openshift-gitops' : ['docs_gitops', version],
+    'openshift-lightspeed' : ['docs_lightspeed', version],
+    'openshift-service-mesh' : ['docs_service_mesh', version]
+  };
+
+  // only OSD v3 docs have the version variable specified
+  if (dk == "openshift-dedicated" && version == "3") {
+    distros['openshift-dedicated'] = ['docs_dedicated_v3']
+  }
+
+  distros[dk] ? hcSearchCategory.apply(null, distros[dk]) : hcSearchCategory("docs");
+  </script>
+  <script type="text/javascript">
+  /*<![CDATA[*/
+  $(document).ready(function() {
+    $("[id^='topicGroup']").on('show.bs.collapse', function(event) {
+      if (!($(event.target).attr('id').match(/^topicSubGroup/))) {
+        $(this).parent().find("[id^='tgSpan']").toggleClass("fa-angle-right fa-angle-down");
+      }
+    });
+    $("[id^='topicGroup']").on('hide.bs.collapse', function(event) {
+      if (!($(event.target).attr('id').match(/^topicSubGroup/))) {
+        $(this).parent().find("[id^='tgSpan']").toggleClass("fa-angle-right fa-angle-down");
+      }
+    });
+    $("[id^='topicSubGroup']").on('show.bs.collapse', function() {
+      $(this).parent().find("[id^='sgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubGroup']").on('hide.bs.collapse', function() {
+      $(this).parent().find("[id^='sgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubSubGroup']").on('show.bs.collapse', function() {
+      $(this).parent().find("[id^='ssgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+    $("[id^='topicSubSubGroup']").on('hide.bs.collapse', function() {
+      $(this).parent().find("[id^='ssgSpan']").toggleClass("fa-caret-right fa-caret-down");
+    });
+
+    const collapsibleContent = document.getElementsByTagName("details");
+    for (var i = 0; i < collapsibleContent.length; i++) {
+      collapsibleContent[i].setAttribute("open", "");
+    }
+
+  });
+  /*]]>*/
+  </script>
+
+  <footer id="rh">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-2">
+                <img src="https://assets.openshift.com/hubfs/images/logos/Logo-RedHat-A-Reverse-RGB.svg" class="img-fluid" alt="Red Hat" style="height: 30px;">
+            </div>
+
+            <div class="col-sm-3">
+                <p class="text-nowrap">Copyright © 2021 Red Hat, Inc.</span></p>
+            </div>
+
+            <div class="col">
+                <nav class="nav">
+                    <a target="_blank" href="https://www.redhat.com/en/about/privacy-policy" class="nav-link">Privacy statement</a>
+                    <a target="_blank" href="https://www.openshift.com/legal/terms/" class="nav-link">Terms of use</a>
+                    <a target="_blank" href="https://www.redhat.com/en/about/all-policies-guidelines" class="nav-link">All policies and guidelines</a>
+                </nav>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Adobe DTM -->
+<script type="text/javascript">
+if (("undefined" !== typeof _satellite) && ("function" === typeof _satellite.pageBottom)) {
+   _satellite.pageBottom();
+}
+</script>
+<!-- End Adobe DTM -->
+
+  <!-- adjust page css based on breadcrumb and/or resize -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      if ($(window).width() >= 1008) {
+        adjustSide();
+        adjustToc();
+        adjustMain();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if ($(window).width() >= 1008) {
+        adjustSide();
+        adjustToc();
+        adjustMain();
+      } else if ($(window).width() < 1008) {
+        sidebar.classList.remove('wide');
+        document.querySelector('#hc-search').classList.remove('wide');
+        if (sidebar.classList.contains('open')) {
+          sidebar.style.display = 'block';
+        } else {
+          sidebar.style.display = 'none';
+        }
+        document.querySelector('.main').style.paddingTop = '0px';
+      }
+    });
+
+    function adjustSide() {
+      sidebar.classList.add('wide');
+      document.querySelector('#hc-search').classList.add('wide');
+      sidebar.style.display = 'block';
+      document.querySelector('.sidebar').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 125), 10) + "px";
+      document.querySelector('#hc-search').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 95), 10) + "px";
+    }
+
+    function adjustToc() {
+      if (document.querySelector('#toc') !== null) {
+        document.querySelector('#toc').style.top = parseInt((document.querySelector('.breadcrumb').offsetHeight + 90), 10) + "px";
+      }
+    }
+
+    function adjustMain() {
+      document.querySelector('html').style.scrollPaddingTop = parseInt((document.querySelector('.breadcrumb').offsetHeight + 90), 10) + "px";
+      document.querySelector('.main').style.paddingTop = parseInt((document.querySelector('.breadcrumb').offsetHeight - 70), 10) + "px";
+    }
+
+  </script>
+
+  <!-- remove toc active class when page is loaded -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      var tocItems = $("#toc a");
+
+      for (let i = 0; i < tocItems.length; i++) {
+        tocItems[i].classList.remove("toc-active");
+      }
+    })
+  </script>
+
+  <!-- maintain sidebar scroll position between page loads -->
+  <script type="text/javascript">
+    let sidebar = document.querySelector(".sidebar");
+    let scrolltop = localStorage.getItem("sidebar-scroll");
+
+    if (scrolltop == null) {
+      sidebar.scrollTop = parseInt(top, 10);
+    }
+
+    window.addEventListener("beforeunload", () => {
+      localStorage.setItem("sidebar-scroll", sidebar.scrollTop);
+    });
+
+    window.addEventListener('load', () => {
+      sidebar.scrollTo(0, scrolltop)
+    })
+  </script>
+
+  <!-- open/close the nav -->
+  <script type="text/javascript">
+    function closeNav() {
+      let sidebar = document.querySelector(".sidebar");
+      sidebar.style.display = "none";
+      sidebar.classList.remove('open');
+    }
+
+    function openNav() {
+      let sidebar = document.querySelector(".sidebar");
+      let hc_search = document.querySelector('#hc-search');
+      sidebar.style.display = "block";
+      sidebar.style.top = "0px";
+      hc_search.style.top = 'unset';
+      sidebar.classList.add('open');
+    }
+  </script>
+
+  <!-- clear and add toc-active to clicked toc link -->
+  <script type="text/javascript">
+  $("#toc a").click(function() {
+    var tocItems = $("#toc a");
+    for (let i = 0; i < tocItems.length; i++) {
+      tocItems[i].classList.remove("toc-active");
+    }
+    this.classList.add("toc-active");
+  });
+  </script>
+
+  <!-- update active toc class when mouse scrolls -->
+  <script type="text/javascript">
+    window.addEventListener('DOMContentLoaded', () => {
+      window.addEventListener("wheel", () => {
+
+        const ioConfiguration = {
+          "rootMargin": "-120px 0px -400px 0px",
+          "threshold": 0
+        };
+
+        const observer = new IntersectionObserver(setCurrent, ioConfiguration, entries => {
+          entries.forEach(entry => {
+            var id = entry.target.getAttribute('id');
+            //fight with js
+            document.querySelector(`#toc li a[href="#${id}"]`).classList.remove('toc-active');
+          });
+        });
+
+        //track all h1-4 headings that have an id
+        document.querySelectorAll('.main h2[id], .main h3[id]').forEach((h) => {
+          observer.observe(h);
+        });
+
+        //runs when the IntersectionObserver fires
+        function setCurrent(e) {
+          var allTocLinks = document.querySelectorAll("#toc li a");
+          if (allTocLinks !== undefined) {
+            e.map(i => {
+              if (i.isIntersecting && i.intersectionRatio >= 1) {
+                allTocLinks.forEach(link => link.classList.remove("toc-active"));
+                document.querySelector(`#toc li a[href="#${i.target.id}"]`).classList.add('toc-active')
+              }
+            })
+          }
+        };
+
+        //make clicked toc item active and stop IntersectionObserver
+        $("#toc a").click(function() {
+          //stop tracking all h1-4 headings that have an id
+          document.querySelectorAll('.main h2[id], .main h3[id]').forEach((h) => {
+            observer.unobserve(h);
+          });
+          var tocItems = $("#toc a");
+          if (tocItems !== undefined) {
+            for (let i = 0; i < tocItems.length; i++) {
+              tocItems[i].classList.remove("toc-active");
+            };
+            this.classList.add("toc-active");
+          }
+        })
+      })
+    })
+  </script>
+
+  <!--handle page scroll top and bottom, add toc-active -->
+  <script type="text/javascript">
+    document.addEventListener('scroll', () => {
+      //scroll to bottom
+      if(document.documentElement.scrollHeight === window.pageYOffset + window.innerHeight) {
+        var tocItems = $("#toc a");
+        for (let i = 0; i < tocItems.length; i++) {
+          tocItems[i].classList.remove("toc-active")
+          };
+          tocItems[tocItems.length - 1].classList.add("toc-active");
+        };
+      //scroll to top
+      if(window.pageYOffset === 0) {
+        var tocItems = $("#toc a");
+        for (let i = 0; i < tocItems.length; i++) {
+          tocItems[i].classList.remove("toc-active");
+          };
+          tocItems[0].classList.add("toc-active");
+        };
+      })
+  </script>
+
+  <!-- adjust alerts on mobile -->
+  <script type="text/javascript">
+    alert = document.querySelector('#support-alert')
+    window.addEventListener("wheel", () => {
+      if ($(window).width() < 1008) {
+        //adjust alert
+        if(window.pageYOffset > 0) {
+          if(alert !== null) {
+            document.querySelector('#support-alert').style.position = "fixed";
+            document.querySelector('#support-alert').style.bottom = "0px";
+            document.querySelector('#support-alert').style.margin = "5px";
+            document.querySelector('#support-alert').style.zIndex = "9999999";
+          }
+        }
+      }
+   });
+    window.addEventListener('resize', () => {
+      if ($(window).width() >= 1008) {
+        if(alert !== null) {
+          document.querySelector('#support-alert').style.removeProperty('position');
+          document.querySelector('#support-alert').style.removeProperty('bottom');
+          document.querySelector('#support-alert').style.removeProperty('margin');
+          document.querySelector('#support-alert').style.removeProperty('zIndex');
+        }
+      }
+    })
+  </script>
+
+  <!-- hide footer after 3 seconds -->
+  <script type="text/javascript">
+    const hideFooter = () => {
+      document.querySelector('footer#rh, footer.footer-origin-docs').style.display = "none";
+    };
+
+    window.addEventListener('load', function() {
+      setTimeout(hideFooter, 3000);
+    });
+  </script>
+</body>
+</html>
